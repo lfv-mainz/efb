@@ -290,3 +290,12 @@ it('names what the manual adds for humidity and contaminated runways', () => {
   render(<TlScreen registration="D-EUKS" />);
   expect(screen.getByText(/Luftfeuchtigkeit: Start bis \+10 %.*Schnee/)).toBeVisible();
 });
+
+it('states the pressure altitude the distances are worked out for, with its source', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.queryByText(/Druckhöhe/)).toBeNull();
+  await type(/QNH/, '993');
+  // 760 ft field elevation, 20 hPa below standard
+  // The source stands beside it, in the same line.
+  expect(screen.getByText(/Druckhöhe 1\d{3} ft/).parentElement).toHaveTextContent('Platz 760 ft MSL, QNH 993');
+});

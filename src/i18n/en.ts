@@ -90,6 +90,8 @@ const words: Texts = {
     foreAtLanding: 'Centre of gravity too far forward at landing (seats fully forward)',
   },
   tl: {
+    pressure: (ft) => `Pressure altitude ${ft} ft`,
+    pressureFrom: (ft, qnh) => `Field ${ft} ft MSL, QNH ${qnh}`,
     checkValue: (field) => `Check the value: ${field}`,
     belowEmpty: 'Mass below the empty mass',
     notTaken: (problems) => `Not taken over – M&B says: ${problems}`,

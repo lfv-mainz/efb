@@ -14,6 +14,8 @@ export interface Evaluation {
   /** Why nothing can be calculated yet, or the wind the numbers were calculated with. */
   status: string;
   warning: string | null;
+  /** What the charts are read at, with what it comes from; null until QNH and elevation are known. */
+  pressure: { altitudeFt: number; elevationFt: number; qnhHpa: number } | null;
   takeoff: Row;
   landing: Row;
 }
@@ -103,6 +105,10 @@ export function evaluate(profile: string, masses: Masses, c: Conditions, emptyMa
   return {
     status: missing ?? along!.status,
     warning: along?.warning ?? null,
+    pressure:
+      !wrong && [qnh, elevationFt].every(Number.isFinite)
+        ? { altitudeFt: pressureAltitude(elevationFt, qnh), elevationFt, qnhHpa: qnh }
+        : null,
     takeoff: row(chart?.takeoff, 'takeoff', masses.takeoffKg),
     landing: row(chart?.landing, 'landing', masses.landingKg),
   };

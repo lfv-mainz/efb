@@ -40,6 +40,12 @@ function Lines({ name, row, safety }: { name: string; row: Row; safety: number }
 export function Distances({ evaluation }: { evaluation: Evaluation }) {
   return (
     <>
+      {evaluation.pressure && (
+        <p className="pressure">
+          <strong>{t().tl.pressure(Math.round(evaluation.pressure.altitudeFt))}</strong>
+          <span className="hint">{t().tl.pressureFrom(Math.round(evaluation.pressure.elevationFt), evaluation.pressure.qnhHpa)}</span>
+        </p>
+      )}
       <table className="distances">
         <thead>
           <tr>

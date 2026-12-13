@@ -88,6 +88,8 @@ export const de = {
     foreAtLanding: 'Schwerpunkt bei der Landung zu weit vorn (Sitze ganz vorn)',
   },
   tl: {
+    pressure: (ft: number) => `Druckhöhe ${ft} ft`,
+    pressureFrom: (ft: number, qnh: number) => `Platz ${ft} ft MSL, QNH ${qnh}`,
     checkValue: (field: string) => `Wert prüfen: ${field}`,
     belowEmpty: 'Masse unter der Leermasse',
     notTaken: (problems: string) => `Nicht übernommen – M&B meldet: ${problems}`,
