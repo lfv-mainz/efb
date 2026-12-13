@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import { useOnRefresh } from './refresh';
+
 const TICK_MS = 60_000;
 
 interface Source<T> {
@@ -39,6 +41,8 @@ export function useLiveData<T>({ load, cached, save, now }: Source<T>) {
     document.addEventListener('visibilitychange', onVisible);
     return () => document.removeEventListener('visibilitychange', onVisible);
   }, [refresh]);
+
+  useOnRefresh(refresh);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(now()), TICK_MS);

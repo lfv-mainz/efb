@@ -1,24 +1,26 @@
+import { PageTitle } from '../PageTitle';
+import { clock } from '../i18n/format';
+import { t } from '../i18n';
+import { ButtonLink } from '../ButtonLink';
+import { Meteogram } from './Meteogram';
 import { fetchMetar, loadMetar, saveMetar, type MetarFile } from '../metar/data';
 import { MetarSection } from '../metar/MetarSection';
 import { useLiveData } from '../useLiveData';
 import { loadReport, saveReport } from './cache';
+import { DaylightCells } from './Daylight';
 import { fetchWeather } from './fetchWeather';
 import { Readings } from './Readings';
 import { ageMinutes, isStale, type WeatherReport } from './report';
 
-const clock = (timeZone: string) =>
-  new Intl.DateTimeFormat('de-DE', { hour: '2-digit', minute: '2-digit', timeZone });
-const utc = clock('UTC');
-const local = clock('Europe/Berlin');
-
-function Observed({ report, time }: { report: WeatherReport; time: Date }) {
+/** When the values were observed; before the first ones, where they are from. */
+function Observed({ report, time }: { report: WeatherReport | null; time: Date }) {
+  if (!report) return 'Mainz-Finthen (EDFZ)';
   const observed = new Date(report.observedAt);
   return (
-    <p>
-      Stand {utc.format(observed)} UTC ({local.format(observed)} Ortszeit), vor{' '}
-      {ageMinutes(report, time)} Minuten
-      {isStale(report, time) && <strong className="stale">Veraltet</strong>}
-    </p>
+    <>
+      {t().weather.asOf(clock(observed, 'UTC'), clock(observed, 'Europe/Berlin'), ageMinutes(report, time))}
+      {isStale(report, time) && <strong className="stale">{t().weather.outdated}</strong>}
+    </>
   );
 }
 
@@ -36,34 +38,45 @@ export function WeatherScreen({ load = latestWeather, metar = latestMetar, now =
   const weather = useLiveData({ load, cached: loadReport, save: saveReport, now });
   const metars = useLiveData({ load: metar, cached: loadMetar, save: saveMetar, now });
   const { data: report, status, time } = weather;
-  const refresh = () => Promise.all([weather.refresh(), metars.refresh()]);
 
   return (
     <>
-      <div className="title">
-        <h1>Wetter</h1>
-        <button type="button" onClick={() => void refresh()} disabled={status === 'loading'}>
-          Aktualisieren
-        </button>
-      </div>
-      {status === 'failed' && report && <p role="status">Keine Verbindung – letzter bekannter Stand</p>}
+      <PageTitle title={t().weather.title}>
+        <Observed report={report} time={time} />
+      </PageTitle>
+      {status === 'failed' && report && <p role="status">{t().weather.offline}</p>}
       {status === 'failed' && !report && (
-        <p role="status">Noch keine Wetterdaten. Bitte einmal mit Internetverbindung öffnen.</p>
+        <p role="status">{t().weather.noData}</p>
       )}
       <div className="columns">
         <div>
-      {report && (
+      {report ? (
         <>
-          <Observed report={report} time={time} />
-          <Readings report={report} />
-          <p className="hint">Datenquelle: Deutscher Wetterdienst (DWD), via Bright Sky</p>
+          <Readings report={report}>
+            <DaylightCells time={time} />
+          </Readings>
+          <p className="hint">{t().weather.source}</p>
+          <div className="buttons stacked">
+            <ButtonLink
+              href="https://www.dwd.de/DE/leistungen/beobachtung/beobachtung.html"
+              icon="globe"
+              short="DWD"
+              title={t().weather.dwd}
+              wide
+            />
+          </div>
         </>
+      ) : (
+        <dl className="readings">
+          <DaylightCells time={time} />
+        </dl>
       )}
         </div>
         <div>
       <MetarSection file={metars.data} failed={metars.status === 'failed'} time={metars.time} />
         </div>
       </div>
+      <Meteogram />
     </>
   );
 }

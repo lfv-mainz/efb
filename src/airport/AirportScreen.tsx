@@ -1,37 +1,44 @@
+import { PageTitle } from '../PageTitle';
+import { fromData, t } from '../i18n';
 import { ButtonLink } from '../ButtonLink';
 import { CallButtons } from '../CallButtons';
 import data from '../generated/airport.json';
+import type { IconName } from '../navigation/Icon';
 import { Webcam } from './Webcam';
 
-function LinkList({ title, links }: { title: string; links: { title: string; url: string }[] }) {
-  return (
-    <section aria-label={title}>
-      <h2>{title}</h2>
-      <div className="buttons">
-        {links.map((item) => (
-          <ButtonLink key={item.url} href={item.url}>
-            {item.title}
-          </ButtonLink>
-        ))}
-      </div>
-    </section>
-  );
+type Link = (typeof data.online)[number];
+
+function LinkButtons({ links, wide = false }: { links: Link[]; wide?: boolean }) {
+  return links.map((item) => (
+    <ButtonLink
+      key={item.url}
+      href={item.url}
+      icon={item.icon as IconName}
+      short={fromData(item.short)}
+      title={fromData(item.title)}
+      wide={wide}
+    />
+  ));
 }
 
 export function AirportScreen() {
   return (
     <>
-      <h1>Flugplatz Mainz-Finthen (EDFZ)</h1>
-      <p>{data.address}</p>
+      <PageTitle title="Mainz-Finthen (EDFZ)">{data.address}</PageTitle>
       <div className="columns">
         <div>
-      <CallButtons />
-      <h2>Webcam</h2>
+      <CallButtons>
+        <LinkButtons links={data.online} />
+      </CallButtons>
       <Webcam />
         </div>
         <div>
-      <LinkList title="Online-Dienste" links={data.online} />
-      <LinkList title="Pilot Briefing" links={data.briefing} />
+      <section aria-label={t().airport.briefing}>
+        <h2>{t().airport.briefing}</h2>
+        <div className="buttons stacked">
+          <LinkButtons links={data.briefing} wide />
+        </div>
+      </section>
         </div>
       </div>
     </>

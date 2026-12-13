@@ -11,6 +11,14 @@ it('shows a fresh picture right away', () => {
   render(<Webcam now={() => new Date(1000)} />);
   expect(picture()).toHaveAttribute('src', `${URL_AT}1000`);
 });
+it('offers reload as a symbol on the picture, without an age note', () => {
+  render(<Webcam />);
+  const button = screen.getByRole('button', { name: 'Webcam neu laden' });
+  expect(button.querySelector('svg')).not.toBeNull();
+  expect(button).toHaveTextContent('');
+  expect(button.parentElement).toContainElement(picture());
+  expect(screen.queryByText(/Alter des Bildes/)).toBeNull();
+});
 it('replaces the old picture on reload', async () => {
   let time = 1000;
   render(<Webcam now={() => new Date(time)} />);
@@ -28,4 +36,9 @@ it('says when the picture cannot be loaded and lets the pilot retry', async () =
   time = 2000;
   await reload();
   expect(picture()).toBeVisible();
+});
+it('opens the webcam picture full screen', () => {
+  render(<Webcam />);
+  fireEvent.click(screen.getByRole('button', { name: 'Webcam Flugplatz Mainz-Finthen vergrößern' }));
+  expect(screen.getByRole('dialog', { name: 'Webcam Flugplatz Mainz-Finthen' })).toBeVisible();
 });

@@ -1,41 +1,70 @@
 # Names and roles only. Phone numbers and e-mail addresses stay in the club cloud,
 # because this repository and the app are public.
+# Public numbers only. Codes: SERA.13005; BFU number from bfu-web.de.
+emergency:
+  calls:
+    - { label: Notruf 112, short: '112', number: '112' }
+    - { label: BFU Unfallmeldung, short: BFU, number: +49 531 35480 }
+  flightPlan:
+    # AIS from ais.dfs.de; SAR from the DFS guide "Sicherer Sichtflug", March 2023.
+    - { label: AIS (DFS), short: AIS, number: +49 6103 707 5500 }
+    - { label: SAR Münster, short: SAR, number: +49 251 135757 }
+  codes:
+    - { label: Notfrequenz, value: '121,5 MHz' }
+    - { label: Transponder Notfall, value: '7700' }
+    - { label: Transponder Funkausfall, value: '7600' }
 groups:
-  - title: Motorflug
-    stand: '2026-11-01'
-    documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=%2FMotorflug
+  - title: Vorstand
+    stand: '2026-12-13'
     entries:
+      - role: 1. Vorsitzende
+        names: [Natalie Schleutermann]
+      - role: 2. Vorsitzende
+        names: [Julia Geck]
+      - role: 2. Vorsitzender
+        names: [Sebastian Gläsner]
+      - role: Schatzmeister
+        names: [Rüdiger Weber]
       - role: Beisitzer Motorflug
         names: [Ralf Schwöll]
-      - role: Referent Motorflug
-        names: [Walter Baaz]
-      - role: Flugzeugwarte Echo
-        names: [Wolfgang Dane, Jan Gilla, Peter Schott, Markus Weismüller]
+      - role: Beisitzer Ultraleichtflug
+        names: [Frank Mehler]
+      - role: Beisitzer Segelflug
+        names: [Helmut Brunner]
+      - role: Beisitzer Flugbetrieb
+        names: [Kai Behrendt]
+      - role: Ehrenvorsitzender
+        names: [Hermann Kuhn]
+  - title: Allgemein
+    stand: '2026-11-01'
+    entries:
       - role: Abrechnungswesen
         names: [Karin Zimmek, Siegrun Negrich]
       - role: Lizenzen und Medical
         names: [Robin Naundorf, Heiko Schmitt]
-      - role: Avionik-Update
-        names: [Dave Balzer]
       - role: Headsets und E-Geräte
         names: [Thomas Hertkens]
       - role: Hallenpate (Hallen 1-3)
         names: [Florian Korallus]
+  - title: Motorflug
+    stand: '2026-11-01'
+    entries:
+      - role: Referent
+        names: [Walter Baaz]
+      - role: Flugzeugwarte
+        names: [Wolfgang Dane, Jan Gilla, Peter Schott, Markus Weismüller]
+      - role: Avionik-Update
+        names: [Dave Balzer]
       - role: Schleppmaxe und Starthilfe
         names: [Wolf-Dietrich v. Issendorff]
   - title: Ultraleicht
     stand: '2024-11-10'
-    documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=%2FUltraleicht%2FOrganisation
     entries:
-      - role: 1. Vorsitzende
-        names: [Natalie Schleutermann]
-      - role: UL-Referent
+      - role: Referent
         names: [Renate Langer]
-      - role: UL-Beisitzer
-        names: [Frank Mehler]
-      - role: Flugzeugwarte UL
+      - role: Flugzeugwarte
         names: [Jörg Gerhard, Jürgen Lehmann]
       - role: ELT
         names: [Robert Hausleitner]
-      - role: Garmin
+      - role: Avionik-Update
         names: [Peter Doelker]

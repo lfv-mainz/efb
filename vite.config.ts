@@ -29,6 +29,18 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,woff2}'],
         clientsClaim: true,
+        // Local first: keep the last meteogram for offline use. It shows its own dates.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('/meteogram.svg'),
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'meteogram',
+              networkTimeoutSeconds: 5,
+              expiration: { maxEntries: 1, maxAgeSeconds: 2 * 24 * 60 * 60 },
+            },
+          },
+        ],
       },
     }),
   ],

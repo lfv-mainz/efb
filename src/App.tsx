@@ -1,11 +1,16 @@
-import { type ReactNode, useState } from 'react';
+import { useLanguage } from './i18n/language';
+import { t } from './i18n';
+import { Fragment, useEffect, useState } from 'react';
+import { RefreshButton } from './pwa/RefreshButton';
 import { Footer } from './Footer';
 import { AirportScreen } from './airport/AirportScreen';
+import { EmergencyScreen } from './emergency/EmergencyScreen';
 import { ContactsScreen } from './contacts/ContactsScreen';
 import { Icon } from './navigation/Icon';
 import { SettingsScreen } from './settings/SettingsScreen';
 import { Navigation } from './navigation/Navigation';
-import { AircraftScreen } from './aircraft/AircraftScreen';
+import { MbScreen } from './mb/MbScreen';
+import { TlScreen } from './tl/TlScreen';
 import { Disclaimer } from './disclaimer/Disclaimer';
 import { type Route, useRoute } from './route';
 import { readStored, writeStored } from './storage';
@@ -14,11 +19,12 @@ import { WeatherScreen } from './weather/WeatherScreen';
 const ACCEPTED_KEY = 'efb.disclaimer.v1';
 
 function Screen({ route }: { route: Route }) {
-  if (route.screen === 'aircraft') return <AircraftScreen />;
-  if (route.screen === 'detail') return <AircraftScreen registration={route.registration} />;
+  if (route.screen === 'mb') return <MbScreen registration={route.registration} />;
+  if (route.screen === 'tl') return <TlScreen registration={route.registration} />;
   if (route.screen === 'airport') return <AirportScreen />;
   if (route.screen === 'contacts') return <ContactsScreen />;
   if (route.screen === 'settings') return <SettingsScreen />;
+  if (route.screen === 'emergency') return <EmergencyScreen />;
   return <WeatherScreen />;
 }
 
@@ -26,15 +32,16 @@ function Header({ route }: { route: Route }) {
   return (
     <header>
       <div className="brand">
-        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="Luftfahrtverein Mainz" />
+        <img src={`${import.meta.env.BASE_URL}badge.png`} alt="Luftfahrtverein Mainz" />
         <span>Electronic Flight Bag</span>
+        <RefreshButton />
         <a
-          className="settings"
-          href="#/einstellungen"
-          aria-label="Einstellungen"
-          aria-current={route.screen === 'settings' ? 'page' : undefined}
+          className="tool emergency"
+          href="#/notfall"
+          aria-label={t().emergency.title}
+          aria-current={route.screen === 'emergency' ? 'page' : undefined}
         >
-          <Icon name="settings" />
+          <Icon name="emergency" />
         </a>
       </div>
       <Navigation route={route} />
@@ -42,7 +49,12 @@ function Header({ route }: { route: Route }) {
   );
 }
 
-export function App({ updateStatus }: { updateStatus?: ReactNode }) {
+export function App() {
+  // A new language redraws everything, so plain calls to t() are enough everywhere.
+  const lang = useLanguage();
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   const route = useRoute();
   const [accepted, setAccepted] = useState(
     () => readStored(ACCEPTED_KEY, (raw) => raw === true) === true,
@@ -54,7 +66,7 @@ export function App({ updateStatus }: { updateStatus?: ReactNode }) {
   };
 
   return (
-    <>
+    <Fragment key={lang}>
       {accepted ? (
         <>
           <Header route={route} />
@@ -65,7 +77,7 @@ export function App({ updateStatus }: { updateStatus?: ReactNode }) {
       ) : (
         <Disclaimer onAccept={accept} />
       )}
-      <Footer updateStatus={updateStatus} />
-    </>
+      <Footer />
+    </Fragment>
   );
 }

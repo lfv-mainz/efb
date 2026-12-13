@@ -1,0 +1,230 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { expect, it, vi } from 'vitest';
+import { TlScreen } from './TlScreen';
+
+const box = (name: RegExp) => screen.getByRole('textbox', { name });
+const type = (name: RegExp, value: string) => userEvent.type(box(name), value);
+const click = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }));
+// The last row of a manoeuvre is the one that counts.
+const row = (name: string) => screen.getAllByRole('row', { name: new RegExp(`^${name}`) }).at(-1)!;
+const enterConditions = async () => {
+  await type(/Startmasse/, '720');
+  await type(/Landemasse/, '660');
+  await type(/Temp\./, '18');
+  await type(/QNH/, '1013');
+};
+const saveLoading = (pilot: string) =>
+  localStorage.setItem(
+    'efb.mb.loading.v1.D-EUKS',
+    JSON.stringify({ pilotKg: pilot, passengerKg: '', baggageKg: '5', fuelL: '80', tripL: '30' }),
+  );
+
+it('offers only the aircraft whose distances are known', () => {
+  render(<TlScreen />);
+  const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
+  expect(chips.map((c) => c.textContent)).toEqual(['D-EQBK', 'D-EQRS', 'D-EUKS', 'D-EWER', 'D-EZHS']);
+  expect(chips[0]).toHaveAttribute('href', '#/tl/D-EQBK');
+});
+it('says what is missing before it shows a number', () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(row('Start')).toHaveTextContent('Masse eingeben');
+  expect(screen.getByRole('status')).toHaveTextContent('Temperatur und QNH eingeben');
+});
+const runway = (name: '07' | '25') => screen.getByRole('button', { name: `Piste ${name}` });
+
+it('shows roll, distance and whether the runway is long enough', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  for (const name of ['Start', 'Landung']) {
+    expect(row(name).textContent).toMatch(/\d{3} m.*\d{3} m.*✓/);
+  }
+  await userEvent.clear(box(/Temp\./));
+  await type(/Temp\./, '40');
+  await type(/Wind \(kt\)/, '6');
+  await type(/Wind aus/, '250');
+  await userEvent.click(runway('07'));
+  await userEvent.click(screen.getByRole('checkbox', { name: /Graspiste/ }));
+  await userEvent.click(screen.getByRole('checkbox', { name: /Nasse Piste/ }));
+  expect(row('Landung')).toHaveTextContent('✗');
+});
+it('picks the runway with the headwind, 25 when there is no wind', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(runway('25')).toHaveAttribute('aria-pressed', 'true');
+  await type(/Wind \(kt\)/, '8');
+  await type(/Wind aus/, '90');
+  expect(runway('07')).toHaveAttribute('aria-pressed', 'true');
+  expect(runway('25')).toHaveAttribute('aria-pressed', 'false');
+});
+it('keeps a tapped runway until the wind changes', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await userEvent.click(runway('07'));
+  await type(/Temp\./, '10');
+  expect(runway('07')).toHaveAttribute('aria-pressed', 'true');
+  await type(/Wind aus/, '250');
+  await type(/Wind \(kt\)/, '8');
+  expect(runway('25')).toHaveAttribute('aria-pressed', 'true');
+});
+const other = () => screen.getByRole('button', { name: 'Andere Piste' });
+const heading = () => screen.getByRole('textbox', { name: 'Richtung (°)' });
+
+it('shows runway fields only for another airfield', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.queryByRole('combobox')).toBeNull();
+  await userEvent.click(other());
+  expect(heading()).toHaveValue('');
+  expect(box(/Länge/)).toHaveValue('');
+  expect(box(/Höhe/)).toHaveValue('');
+});
+it('asks for the other runway before it shows a number', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await userEvent.click(other());
+  expect(screen.getByRole('status')).toHaveTextContent('Richtung, Länge und Höhe der Piste eingeben');
+  expect(row('Start')).not.toHaveTextContent('✓');
+});
+it('calculates with the other runway and keeps it when the wind changes', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await userEvent.click(other());
+  await userEvent.type(heading(), '90');
+  await type(/Länge/, '300');
+  await type(/Höhe/, '1200');
+  await type(/Wind \(kt\)/, '8');
+  await type(/Wind aus/, '90');
+  expect(other()).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('status')).toHaveTextContent('Gegenwind 8 kt');
+  expect(row('Start')).toHaveTextContent('✗');
+});
+it('asks for the wind direction instead of guessing', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await type(/Wind \(kt\)/, '8');
+  expect(screen.getByRole('status')).toHaveTextContent('Windrichtung eingeben');
+  await type(/Wind aus/, '250');
+  expect(screen.getByRole('status')).toHaveTextContent('Gegenwind 8 kt');
+});
+it('takes the masses over from M&B on request and notices later changes', async () => {
+  saveLoading('80');
+  const first = render(<TlScreen registration="D-EUKS" />);
+  expect(box(/Startmasse/)).toHaveValue('');
+  await click('Massen aus M&B übernehmen');
+  expect(box(/Startmasse/)).toHaveValue('668,5');
+  expect(box(/Landemasse/)).toHaveValue('646,9');
+  expect(screen.queryByText('M&B hat sich geändert')).toBeNull();
+  first.unmount();
+  saveLoading('90');
+  render(<TlScreen registration="D-EUKS" />);
+  expect(box(/Startmasse/)).toHaveValue('668,5');
+  expect(screen.getByText('M&B hat sich geändert')).toBeVisible();
+});
+it('says when M&B has nothing to hand over', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await click('Massen aus M&B übernehmen');
+  expect(screen.getByText('In M&B ist noch keine Beladung eingegeben')).toBeVisible();
+});
+it('takes over the last known weather when there is no network', async () => {
+  const measure = (value: number) => ({ value, station: 'x', distanceM: 1 });
+  localStorage.setItem(
+    'efb.weather.v1',
+    JSON.stringify({
+      observedAt: '2020-01-01T12:00:00.000Z', fetchedAt: '2020-01-01T12:00:00.000Z',
+      temperatureC: measure(-3.5), dewPointC: null, windDirectionDeg: measure(240), windSpeedKt: measure(9),
+      gustKt: null, pressureMslHpa: measure(1021.4),
+    }),
+  );
+  vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  render(<TlScreen registration="D-EUKS" />);
+  await click('Wetter übernehmen');
+  expect(box(/Temp\./)).toHaveValue('-3');
+  expect(box(/QNH/)).toHaveValue('1021');
+  expect(box(/Wind aus/)).toHaveValue('240');
+  expect(screen.getByText(/Wetter von 12:00 UTC, veraltet/)).toBeVisible();
+  vi.unstubAllGlobals();
+});
+it('keeps the entries on the device', async () => {
+  const first = render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  first.unmount();
+  render(<TlScreen registration="D-EUKS" />);
+  expect(box(/Startmasse/)).toHaveValue('720');
+  expect(box(/QNH/)).toHaveValue('1013');
+});
+it('warns that the weather is from Finthen when another airfield is chosen', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  const warning = () => screen.queryByText('„Wetter“ liefert die Werte von Mainz-Finthen');
+  expect(warning()).toBeNull();
+  await userEvent.click(other());
+  expect(warning()).toBeVisible();
+});
+it('gives heights in feet with their reference', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.getByText(/EDFZ: 1000 m, 760 ft MSL/)).toBeVisible();
+  await userEvent.click(other());
+  expect(box(/Höhe \(ft MSL\)/)).toBeVisible();
+});
+it('has both prefill buttons side by side above the fields', () => {
+  render(<TlScreen registration="D-EUKS" />);
+  const mb = screen.getByRole('button', { name: 'Massen aus M&B übernehmen' });
+  const weather = screen.getByRole('button', { name: 'Wetter übernehmen' });
+  expect(weather.parentElement).toBe(mb.parentElement);
+  expect(mb.compareDocumentPosition(box(/Startmasse/))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});
+it('counts a tailwind at 150 percent and says so', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await userEvent.click(runway('25'));
+  await type(/Wind \(kt\)/, '4');
+  await type(/Wind aus/, '72');
+  await userEvent.click(runway('25'));
+  expect(screen.getByRole('status')).toHaveTextContent('Rückenwind 4 kt, mit 150 % gerechnet');
+  const with4 = row('Start').textContent;
+  await userEvent.clear(box(/Wind \(kt\)/));
+  await type(/Wind \(kt\)/, '7');
+  await userEvent.click(runway('25'));
+  expect(row('Start')).toHaveTextContent('Rückenwind über 6 kt');
+  expect(with4).toMatch(/\d{3} m/);
+});
+it('shows the speeds from the manual', () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.getByText('Abheben 50 / in 15 m 57 KIAS')).toBeVisible();
+  expect(screen.getByText('Anflug 65 / Aufsetzen 45 KIAS')).toBeVisible();
+});
+it('shows how much runway is left, or missing', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  expect(screen.getByText(/^Start: \d{3} von 1000 m, Reserve \d{3} m$/)).toBeVisible();
+  await userEvent.click(screen.getByRole('button', { name: 'Andere Piste' }));
+  await type(/Richtung \(/, '90');
+  await type(/Länge/, '300');
+  await type(/Höhe/, '760');
+  expect(screen.getByText(/^Start: \d{3} von 300 m, es fehlen \d+ m$/)).toBeVisible();
+});
+it('labels the two prefill buttons Copy M&B and Copy Wetter', () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.getByRole('button', { name: 'Massen aus M&B übernehmen' })).toHaveTextContent('Copy M&B');
+  expect(screen.getByRole('button', { name: 'Wetter übernehmen' })).toHaveTextContent('Copy Wetter');
+});
+it('shows the value from the graph and, on its own row, the value with the safety supplement', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  const metres = (name: string) => [...screen.getByRole('row', { name: new RegExp(`^${name} \\d`) }).textContent!.matchAll(/(\d+) m/g)].map((m) => Number(m[1]));
+  const plain = metres('Start');
+  const safe = metres('Start × 1,33');
+  expect(safe[1]! / plain[1]!).toBeCloseTo(1.33, 1);
+  expect(screen.getByRole('row', { name: /^Landung × 1,43/ })).toHaveTextContent('✓');
+  await userEvent.click(screen.getByRole('checkbox', { name: /Sicherheitszuschlag/ }));
+  expect(screen.queryByRole('row', { name: /×/ })).toBeNull();
+  expect(row('Start')).toHaveTextContent('✓');
+});
+it('warns when the crosswind, gusts included, is above what the manual has shown', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await type(/Wind \(kt\)/, '12');
+  await type(/Wind aus/, '342');
+  await userEvent.click(runway('25'));
+  expect(screen.queryByRole('alert')).toBeNull();
+  await type(/Böen/, '18');
+  expect(screen.getByRole('alert')).toHaveTextContent('Seitenwind 18 kt: mehr als die nachgewiesenen 15 kt');
+});

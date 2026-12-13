@@ -1,14 +1,27 @@
 import { z } from 'zod';
 import { link, personName } from './fields';
 
-const titledLink = z.strictObject({ title: z.string().min(1), url: link });
+const titledLink = z.strictObject({
+  title: z.string().min(1),
+  short: z.string().min(1).max(12),
+  icon: z.enum(['calendar', 'form', 'weather', 'plane', 'gauge', 'noise', 'clock', 'map']),
+  url: link,
+});
+
+const call = z.strictObject({ label: z.string().min(1), short: z.string().min(1).max(8), number: z.string().regex(/^(112|\+[\d ]+)$/) });
+const emergency = z.strictObject({
+  calls: z.array(call),
+  /** Only of interest after a flight plan was filed. */
+  flightPlan: z.array(call),
+  codes: z.array(z.strictObject({ label: z.string().min(1), value: z.string().min(1) })),
+});
 
 const contacts = z.strictObject({
+  emergency,
   groups: z.array(
     z.strictObject({
       title: z.string().min(1),
       stand: z.iso.date(),
-      documentsUrl: link,
       entries: z.array(z.strictObject({ role: z.string().min(1), names: z.array(personName).min(1) })),
     }),
   ),
@@ -16,7 +29,7 @@ const contacts = z.strictObject({
 
 const airport = z.strictObject({
   address: z.string().min(1),
-  phones: z.array(z.strictObject({ label: z.string().min(1), number: z.string().regex(/^\+[\d -]+$/) })),
+  phones: z.array(z.strictObject({ label: z.string().min(1), short: z.string().min(1).max(12), number: z.string().regex(/^\+[\d -]+$/) })),
   online: z.array(titledLink),
   briefing: z.array(titledLink),
 });

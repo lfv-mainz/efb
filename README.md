@@ -19,6 +19,8 @@ The flight manual and official sources are authoritative.
 | Aircraft, document links, Paten | `data/fleet.yaml` |
 | Contact names and roles | `data/contacts.yaml` |
 | Airport phones and links | `data/airport.yaml` |
+| Mass and balance values per aircraft type (with `data/fleet.yaml` weighing) | `data/loading.yaml` |
+| Take-off and landing graphs, EDFZ runway | `data/performance.yaml` |
 
 Make changes in a pull request. A second person checks them against the source
 document before merging. This repository is public: **no private phone numbers,
@@ -43,3 +45,5 @@ start it late, and switches schedules off after 60 days without repository activ
 
 Open the address in Safari, tap Teilen, then "Zum Home-Bildschirm". Open it once
 with a connection; after that it works offline.
+
+`data/places.yaml` holds airfields around Mainz from OpenStreetMap (ODbL), for the emergency page. The page also asks OpenStreetMap's Nominatim for the street address when online.

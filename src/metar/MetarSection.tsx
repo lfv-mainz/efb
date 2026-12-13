@@ -1,30 +1,28 @@
+import { t } from '../i18n';
 import stations from '../generated/stations.json';
-import { isOld, minutesSince } from '../time';
+import { isOld } from '../time';
+import { flightCategory } from './category';
 import { useHidden } from '../useHidden';
 import type { MetarFile } from './data';
-
-const observed = new Intl.DateTimeFormat('de-DE', {
-  day: '2-digit',
-  month: '2-digit',
-  hour: '2-digit',
-  minute: '2-digit',
-  timeZone: 'UTC',
-});
 
 type Report = MetarFile['reports'][number];
 
 function ReportText({ report, time }: { report: Report | undefined; time: Date }) {
-  if (!report) return <p className="hint">Kein METAR vorhanden</p>;
+  if (!report) return <p className="hint">{t().metar.none}</p>;
+  // The time is in the report itself. Only an outdated one is marked, in yellow.
+  const outdated = isOld(report.observedAt, time);
   return (
-    <>
-      <code>{report.raw}</code>
-      <p className="hint">
-        {observed.format(new Date(report.observedAt))} UTC, vor{' '}
-        {minutesSince(report.observedAt, time)} Minuten
-        {isOld(report.observedAt, time) && <strong className="stale">Veraltet</strong>}
-      </p>
-    </>
+    <code className={outdated ? 'outdated' : undefined} title={outdated ? t().weather.outdated : undefined}>
+      {outdated && <span className="sr-only">{t().weather.outdated}</span>}
+      <span>{report.raw}</span>
+    </code>
   );
+}
+
+// An outdated report says nothing about the weather now, so it gets no category.
+function Badge({ report, time }: { report: Report | undefined; time: Date }) {
+  const category = report && !isOld(report.observedAt, time) ? flightCategory(report.raw) : null;
+  return category && <span className={`category ${category.toLowerCase()}`}>{category}</span>;
 }
 
 interface Props {
@@ -40,13 +38,16 @@ export function MetarSection({ file, failed, time }: Props) {
   return (
     <section aria-label="METAR">
       <h2>METAR</h2>
-      {failed && !file && <p role="status">METAR derzeit nicht verfügbar.</p>}
-      {failed && file && <p role="status">Nicht aktualisiert – letzter bekannter Stand</p>}
-      {shown.length === 0 && <p>Keine Station ausgewählt</p>}
+      <p className="hint">{t().metar.hint}</p>
+      <p className="hint">{t().metar.categories}</p>
+      {failed && !file && <p role="status">{t().metar.unavailable}</p>}
+      {failed && file && <p role="status">{t().metar.notUpdated}</p>}
+      {shown.length === 0 && <p>{t().metar.noStation}</p>}
       {shown.map((station) => (
         <div key={station.id} className="metar">
           <h3>
             {station.name} ({station.id})
+            <Badge report={file?.reports.find((report) => report.station === station.id)} time={time} />
           </h3>
           <ReportText
             report={file?.reports.find((report) => report.station === station.id)}
@@ -54,7 +55,6 @@ export function MetarSection({ file, failed, time }: Props) {
           />
         </div>
       ))}
-      <p className="hint">Nicht Finthen. Abruf nach Veröffentlichung, nur zwischen 06 und 20 Uhr.</p>
     </section>
   );
 }

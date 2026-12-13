@@ -1,14 +1,13 @@
-export const DISCLAIMER =
-  'Alle Daten und Ergebnisse sind nur Schätzwerte und nicht für die Flugplanung geeignet. ' +
-  'Maßgeblich sind das Flughandbuch und die amtlichen Quellen.';
+import { t } from '../i18n';
 
 export function Disclaimer({ onAccept }: { onAccept: () => void }) {
+  const words = t().disclaimer;
   return (
     <main className="disclaimer">
-      <h1>Hinweis</h1>
-      <p>{DISCLAIMER}</p>
+      <h1>{words.title}</h1>
+      <p>{words.text}</p>
       <button type="button" onClick={onAccept}>
-        Verstanden
+        {words.accept}
       </button>
     </main>
   );

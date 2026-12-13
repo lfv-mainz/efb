@@ -1,4 +1,8 @@
+import { t } from '../i18n';
 import { useState } from 'react';
+import { useOnRefresh } from '../refresh';
+import { ZoomableImage } from '../ZoomableImage';
+import { Icon } from '../navigation/Icon';
 
 const WEBCAM_URL = 'https://edfz.de/wp-content/uploads/2023/Kamera/current.jpg';
 const currentTime = () => new Date();
@@ -13,24 +17,27 @@ export function Webcam({ now = currentTime }: { now?: () => Date }) {
     setFailed(false);
     setSrc(fresh());
   };
+  useOnRefresh(reload);
 
   return (
     <section aria-label="Webcam">
-      {failed ? (
-        <p role="status">Webcam nicht erreichbar</p>
-      ) : (
-        <img
-          key={src}
-          className="webcam"
-          src={src}
-          alt="Webcam Flugplatz Mainz-Finthen"
-          onError={() => setFailed(true)}
-        />
-      )}
-      <p className="hint">Das Alter des Bildes kann die App nicht prüfen.</p>
-      <button type="button" onClick={reload}>
-        Webcam neu laden
-      </button>
+      <h2>Webcam</h2>
+      <div className="webcam-frame">
+        {failed ? (
+          <p role="status">{t().airport.webcamFailed}</p>
+        ) : (
+          <ZoomableImage
+            key={src}
+            className="webcam"
+            src={src}
+            alt={t().airport.webcamAlt}
+            onError={() => setFailed(true)}
+          />
+        )}
+        <button type="button" className="reload" onClick={reload} aria-label={t().airport.webcamReload}>
+          <Icon name="reload" />
+        </button>
+      </div>
     </section>
   );
 }

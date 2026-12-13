@@ -1,0 +1,46 @@
+import { useState } from 'react';
+import { readStored, writeStored } from '../storage';
+
+export interface Masses {
+  takeoffKg: string;
+  landingKg: string;
+  /** What M&B said when the masses were taken over; empty if they never were. */
+  fromMb: string;
+}
+export interface Conditions {
+  /** Empty: chosen by the wind. */
+  runway: string;
+  /** Only used with another airfield: magnetic heading, length and elevation. */
+  otherHeadingDeg: string;
+  otherLengthM: string;
+  otherElevationFt: string;
+  windDirectionDeg: string;
+  windKt: string;
+  gustKt: string;
+  tempC: string;
+  qnhHpa: string;
+  grass: boolean;
+  wet: boolean;
+  safety: boolean;
+}
+
+/** Accepts a stored object only if it has every field of the template, with the same type. */
+const shapedLike =
+  <T extends object>(template: T) =>
+  (raw: unknown): T | null =>
+    typeof raw === 'object' &&
+    raw !== null &&
+    Object.entries(template).every(([key, value]) => typeof (raw as Record<string, unknown>)[key] === typeof value)
+      ? (raw as T)
+      : null;
+
+export function useSaved<T extends object>(key: string, initial: T) {
+  const [value, setValue] = useState(() => readStored(key, shapedLike(initial)) ?? initial);
+  const update = (patch: Partial<T>) =>
+    setValue((previous) => {
+      const next = { ...previous, ...patch };
+      writeStored(key, next);
+      return next;
+    });
+  return [value, update] as const;
+}

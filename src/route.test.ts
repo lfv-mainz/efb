@@ -3,11 +3,18 @@ import { parseRoute } from './route';
 
 it.each([
   ['#/wetter', { screen: 'weather' }],
-  ['#/flugzeuge', { screen: 'aircraft' }],
-  ['#/flugzeuge/D-EUPS', { screen: 'detail', registration: 'D-EUPS' }],
+  ['#/mb', { screen: 'mb' }],
+  ['#/mb/D-EUPS', { screen: 'mb', registration: 'D-EUPS' }],
+  ['#/flugzeuge/D-EUPS', { screen: 'mb', registration: 'D-EUPS' }],
   ['#/flugplatz', { screen: 'airport' }],
   ['#/kontakte', { screen: 'contacts' }],
   ['#/einstellungen', { screen: 'settings' }],
+  ['#/notfall', { screen: 'emergency' }],
   ['#/nonsense', { screen: 'weather' }],
   ['', { screen: 'weather' }],
 ])('parses %j', (hash, route) => expect(parseRoute(hash)).toEqual(route));
+
+it('knows the take-off and landing page', () => {
+  expect(parseRoute('#/tl/D-EUKS')).toEqual({ screen: 'tl', registration: 'D-EUKS' });
+  expect(parseRoute('#/tl')).toEqual({ screen: 'tl' });
+});

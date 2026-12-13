@@ -5,16 +5,19 @@ export type Route =
   | { screen: 'airport' }
   | { screen: 'contacts' }
   | { screen: 'settings' }
-  | { screen: 'aircraft' }
-  | { screen: 'detail'; registration: string };
+  | { screen: 'emergency' }
+  | { screen: 'mb' | 'tl'; registration?: string };
 
 export function parseRoute(hash: string): Route {
   const [, section, registration] = hash.split('/');
   if (section === 'flugplatz') return { screen: 'airport' };
   if (section === 'kontakte') return { screen: 'contacts' };
   if (section === 'einstellungen') return { screen: 'settings' };
-  if (section !== 'flugzeuge') return { screen: 'weather' };
-  return registration ? { screen: 'detail', registration } : { screen: 'aircraft' };
+  if (section === 'notfall') return { screen: 'emergency' };
+  // "flugzeuge" is the former name of this tab; installed apps may still point there.
+  if (section !== 'mb' && section !== 'flugzeuge' && section !== 'tl') return { screen: 'weather' };
+  const screen = section === 'tl' ? 'tl' : 'mb';
+  return registration ? { screen, registration } : { screen };
 }
 
 const subscribe = (onChange: () => void) => {

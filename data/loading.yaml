@@ -1,0 +1,42 @@
+# Loading data for mass and balance. Datum: wing leading edge.
+# Sources: flight manual sections 2 and 6. A second person checks every change.
+# Empty mass and its arm come from fleet.yaml.
+- id: a210
+  registrations: [D-EWER]
+  source: Flughandbuch AT01, Rev. B.25
+  seatArmForeM: 0.515 # the seats have one position
+  seatArmAftM: 0.515
+  baggageArmM: 1.3
+  maxBaggageKg: 40
+  fuelArmM: 0.325
+  fuelKgPerL: 0.72
+  usableFuelL: 109.6
+  cgForeM: 0.427
+  cgAftM: 0.523
+  maxLandingKg: 750
+- id: a211
+  registrations: [D-EUKS, D-EQBK]
+  source: Flughandbuch AT01-100C, Rev. A09
+  seatArmForeM: 0.484
+  seatArmAftM: 0.58
+  baggageArmM: 1.3
+  maxBaggageKg: 40
+  fuelArmM: 0.325
+  fuelKgPerL: 0.72
+  usableFuelL: 109.6
+  cgForeM: 0.427
+  cgAftM: 0.523
+  maxLandingKg: 750
+- id: a211i
+  registrations: [D-EQRS, D-EZHS]
+  source: POH AT01-300A, Rev. A.01
+  seatArmForeM: 0.484
+  seatArmAftM: 0.58
+  baggageArmM: 1.3
+  maxBaggageKg: 40
+  fuelArmM: 0.325
+  fuelKgPerL: 0.72
+  usableFuelL: 97 # 48.5 l per tank, POH 2.12
+  cgForeM: 0.427
+  cgAftM: 0.523
+  maxLandingKg: 750

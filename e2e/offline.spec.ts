@@ -7,6 +7,6 @@ test('works offline after the first visit', async ({ page, context, browserName 
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);
   await page.reload();
-  await page.goto('/#/flugzeuge');
-  await expect(page.getByText('D-EUPS')).toBeVisible();
+  await page.goto('/#/mb/D-EUKS');
+  await expect(page.getByRole('heading', { name: 'D-EUKS' })).toBeVisible();
 });

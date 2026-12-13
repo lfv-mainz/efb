@@ -2,30 +2,42 @@
 address: Flugplatz Mainz, Am Flugplatz 36, 55126 Mainz
 phones:
   - label: Flugleitung
+    short: "Flug\u00ADleitung"
     number: +49 6131 55450-45
   - label: Verein
+    short: Verein
     number: +49 6131 55450-24
 online:
   - title: Reservierungssystem
+    short: Buchen
+    icon: calendar
     url: https://fly-mainz.de/
-  - title: PPR und Fliegen ohne Betriebsleiter
+  - title: PPR und FoF Portal
+    short: PPR
+    icon: form
     url: https://my.airport.software/EDFZ
-  - title: LfV-Cloud
+  - title: LFV Mainz Cloud
+    short: Cloud
+    icon: weather
     url: https://lfv-mainz.cloud/
 briefing:
-  - title: VFR An- und Abflüge
-    url: https://edfz.de/flugplatz/pilot-briefing/vfr-an-un-dabfluege/
-  - title: IFR An- und Abflüge
-    url: https://edfz.de/flugplatz/pilot-briefing/ifr-an-und-abfluege/
-  - title: Lärmschutz
-    url: https://edfz.de/flugplatz/pilot-briefing/laermschutz/
   - title: Öffnungszeiten
+    short: Zeiten
+    icon: clock
     url: https://edfz.de/flugplatz/pilot-briefing/oeffnungszeiten/
+  - title: VFR An- und Abflüge
+    short: VFR
+    icon: plane
+    url: https://edfz.de/flugplatz/pilot-briefing/vfr-an-un-dabfluege/
+  - title: Lärmschutz
+    short: Lärm
+    icon: noise
+    url: https://edfz.de/flugplatz/pilot-briefing/laermschutz/
   - title: AIP und Karten (DFS)
+    short: AIP
+    icon: map
     url: https://aip.dfs.de/basicAIP/
-  - title: "AIP: Sichtanflugkarte EDFZ"
-    url: https://aip.dfs.de/BasicVFR/pages/P00361.html
-  - title: "AIP: Flugplatzkarte EDFZ"
-    url: https://aip.dfs.de/BasicVFR/pages/P00362.html
-  - title: "AIP: Flugplatzdaten (AD) EDFZ"
-    url: https://aip.dfs.de/BasicVFR/pages/P0011D.html
+  - title: IFR An- und Abflüge
+    short: IFR
+    icon: gauge
+    url: https://edfz.de/flugplatz/pilot-briefing/ifr-an-und-abfluege/

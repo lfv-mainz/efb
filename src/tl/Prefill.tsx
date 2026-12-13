@@ -1,0 +1,53 @@
+import { t } from '../i18n';
+import { useState } from 'react';
+import type { LoadingProfile } from '../../scripts/loading-schema';
+import type { Weighed } from '../mb/calc';
+import { massesFromMb } from './fromMb';
+import { OTHER } from './runway';
+import type { Conditions, Masses } from './saved';
+import { takeOverWeather } from './takeOverWeather';
+import { TransferButton } from './TransferButton';
+
+interface Props {
+  registration: string;
+  profile: LoadingProfile;
+  weighed: Weighed | null;
+  masses: Masses;
+  onMasses: (patch: Partial<Masses>) => void;
+  conditions: Conditions;
+  onConditions: (patch: Partial<Conditions>) => void;
+}
+
+const stamp = (m: { takeoffKg: string; landingKg: string }) => `${m.takeoffKg}/${m.landingKg}`;
+
+// Fills the fields from M&B and from the weather, on request only.
+export function Prefill({ registration, profile, weighed, masses, onMasses, conditions, onConditions }: Props) {
+  const [empty, setEmpty] = useState(false);
+  const [note, setNote] = useState('');
+  const fromMb = weighed ? massesFromMb(registration, profile, weighed) : null;
+  const changed = masses.fromMb !== '' && fromMb !== null && stamp(fromMb) !== masses.fromMb;
+
+  const takeMasses = () => {
+    setEmpty(fromMb === null);
+    if (fromMb) onMasses({ ...fromMb, fromMb: stamp(fromMb) });
+  };
+  const takeWeather = async () => {
+    const { patch, note: said } = await takeOverWeather();
+    // New wind makes the choice between 07 and 25 open again; another airfield stays chosen.
+    onConditions(conditions.runway === OTHER ? patch : { ...patch, runway: '' });
+    setNote(said);
+  };
+
+  return (
+    <>
+      <div className="buttons">
+        <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().tl.copyMb} onClick={takeMasses} />
+        <TransferButton icon="weather" short={t().tl.copyWeatherShort} title={t().tl.copyWeather} onClick={() => void takeWeather()} />
+      </div>
+      {empty && <p className="hint">{t().tl.noLoading}</p>}
+      {changed && <p className="notice">{t().tl.mbChanged}</p>}
+      {conditions.runway === OTHER && <p className="notice">{t().tl.otherNotice}</p>}
+      {note && <p className="hint">{note}</p>}
+    </>
+  );
+}

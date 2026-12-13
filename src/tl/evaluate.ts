@@ -1,0 +1,87 @@
+import { t } from '../i18n';
+import type { Graph, Performance } from '../../scripts/performance-schema';
+import data from '../generated/performance.json';
+import { toNumber } from '../mb/toLoading';
+import { chartDistance, pressureAltitude, windComponents, withCorrections, type Distance, type Kind } from './calc';
+import { runwayFor } from './runway';
+import type { Conditions, Masses } from './saved';
+
+const performance = data as unknown as Performance;
+
+/** The distance that counts, and without the safety supplement if one was added. */
+export type Row = (Distance & { fits: boolean; lengthM: number; plain: Distance | null }) | { reason: string };
+export interface Evaluation {
+  /** Why nothing can be calculated yet, or the wind the numbers were calculated with. */
+  status: string;
+  warning: string | null;
+  takeoff: Row;
+  landing: Row;
+}
+
+// The graph's tailwind lines count the wind in full; taking half as much again is the usual caution.
+const TAILWIND_FACTOR = 1.5;
+
+const given = (text: string) => (text.trim() === '' ? NaN : toNumber(text));
+
+function wind(c: Conditions, heading: number) {
+  const speed = toNumber(c.windKt);
+  if (speed === 0) return { headwind: 0, status: t().tl.noWind, warning: null };
+  const direction = given(c.windDirectionDeg);
+  if (![speed, direction].every(Number.isFinite)) return null;
+  const mean = windComponents(direction, speed, heading);
+  // With a tailwind the gusts count, because they are the less favourable value.
+  const gust = windComponents(direction, Math.max(toNumber(c.gustKt) || 0, speed), heading);
+  const headwind = mean.headwindKt < 0 ? gust.headwindKt : mean.headwindKt;
+  const along = headwind < 0 ? t().tl.tailwind(-headwind) : t().tl.headwind(headwind);
+  const limit = performance.crosswindLimitKt;
+  return {
+    warning:
+      gust.crosswindKt > limit ? t().tl.crosswindOver(gust.crosswindKt, limit) : null,
+    headwind: headwind < 0 ? headwind * TAILWIND_FACTOR : headwind,
+    status: `${along}, ${t().tl.crosswind(mean.crosswindKt)}`,
+  };
+}
+
+export function evaluate(profile: string, masses: Masses, c: Conditions): Evaluation {
+  const chart = performance.charts.find((x) => x.profiles.includes(profile));
+  const temp = given(c.tempC);
+  const qnh = given(c.qnhHpa);
+  const { headingDeg, lengthM, elevationFt } = runwayFor(c);
+  const along = wind(c, headingDeg);
+  const missing = !chart
+    ? t().tl.noCharts
+    : ![headingDeg, lengthM, elevationFt].every(Number.isFinite)
+      ? t().tl.enterRunway
+      : ![temp, qnh].every(Number.isFinite)
+      ? t().tl.enterTemp
+      : !along
+        ? t().tl.enterWindFrom
+        : null;
+
+  const row = (graph: Graph | undefined, kind: Kind, massText: string): Row => {
+    const mass = given(massText);
+    if (!(mass > 0)) return { reason: t().tl.enterMass };
+    if (missing || !graph || !along) return { reason: '–' };
+    const maxTailwind = performance.tailwindKt.at(-1)!;
+    if (-along.headwind > maxTailwind) {
+      return { reason: t().tl.tailwindOver(Math.floor(maxTailwind / TAILWIND_FACTOR)) };
+    }
+    const found = chartDistance(performance, graph, kind, {
+      pressureAltitudeFt: pressureAltitude(elevationFt, qnh),
+      tempC: temp,
+      massKg: mass,
+      headwindKt: along.headwind,
+    });
+    if ('outside' in found) return { reason: found.outside };
+    const total = withCorrections(found, kind, c);
+    const plain = c.safety ? withCorrections(found, kind, { ...c, safety: false }) : null;
+    return { ...total, fits: total.distanceM <= lengthM, lengthM, plain };
+  };
+
+  return {
+    status: missing ?? along!.status,
+    warning: along?.warning ?? null,
+    takeoff: row(chart?.takeoff, 'takeoff', masses.takeoffKg),
+    landing: row(chart?.landing, 'landing', masses.landingKg),
+  };
+}

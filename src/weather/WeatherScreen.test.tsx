@@ -19,17 +19,19 @@ describe('WeatherScreen', () => {
     expect(await screen.findByText('15 kt')).toBeVisible();
     expect(screen.queryByText('Veraltet')).toBeNull();
     expect(screen.getByText(/Deutscher Wetterdienst/)).toBeVisible();
-    expect(screen.getByText('Luftdruck (NN, kein amtliches QNH)')).toBeVisible();
+    expect(screen.getByText('Luftdruck NN')).toBeVisible();
+    expect(screen.getByText(/kein amtliches QNH/)).toBeVisible();
     expect(screen.getAllByText(/Ober-Olm, 4,5 km/).length).toBeGreaterThan(0);
   });
   it('shows the calculated cloud base and says that it is not measured', async () => {
     render(<WeatherScreen load={async () => report()} now={at(10)} />);
-    expect(await screen.findByText('ca. 700 ft')).toBeVisible();
-    expect(screen.getByText(/nicht gemessen/)).toBeVisible();
+    expect((await screen.findByText('Wolkenbasis GND')).nextElementSibling).toHaveTextContent('ca. 700 ft');
+    expect(screen.getByText('Wolkenbasis MSL').nextElementSibling).toHaveTextContent('ca. 1500 ft');
+    expect(screen.getAllByText('berechnet')).toHaveLength(3);
   });
   it('has no METAR links', () => {
     render(<WeatherScreen load={async () => report()} now={at(10)} />);
-    expect(screen.queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('link', { name: /METAR/ })).toBeNull();
   });
   it('marks an old report', async () => {
     render(<WeatherScreen load={async () => report()} now={at(61)} />);
@@ -67,4 +69,25 @@ describe('WeatherScreen', () => {
       ),
     ).toBeVisible();
   });
+});
+
+it('gives the DWD link a full-width button with its whole name', () => {
+  saveReport(report());
+  vi.stubGlobal('fetch', () => new Promise<never>(() => {}));
+  render(<WeatherScreen />);
+  const link = screen.getByRole('link', { name: 'Messwerte beim DWD' });
+  expect(link).toHaveClass('wide');
+  expect(link).toHaveTextContent('Messwerte beim DWD');
+  vi.unstubAllGlobals();
+});
+
+it('shows the daylight times even without any weather', () => {
+  render(<WeatherScreen load={() => new Promise(() => {})} metar={() => new Promise(() => {})} />);
+  expect(screen.getByText('Sonnenuntergang')).toBeVisible();
+});
+
+it('has the sun times in the same table as the weather values', async () => {
+  render(<WeatherScreen load={async () => report()} metar={() => new Promise(() => {})} />);
+  const table = (await screen.findByText('Windrichtung')).closest('dl');
+  expect(screen.getByText('Sonnenuntergang').closest('dl')).toBe(table);
 });

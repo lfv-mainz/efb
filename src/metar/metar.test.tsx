@@ -10,16 +10,24 @@ const file = {
 const at = (iso: string) => new Date(iso);
 
 describe('MetarSection', () => {
-  it('shows the raw report with time and age', () => {
+  it('shows the raw report without a separate time line', () => {
     render(<MetarSection file={file} failed={false} time={at('2026-12-13T11:55:00Z')} />);
     expect(screen.getByText(file.reports[0]!.raw)).toBeVisible();
-    expect(screen.getByText(/13\.12\., 11:25 UTC, vor 30 Minuten/)).toBeVisible();
+    expect(screen.queryByText(/11:25 UTC|vor \d+ Minuten/)).toBeNull();
     expect(screen.queryByText('Veraltet')).toBeNull();
     expect(screen.getByText(/zwischen 06 und 20 Uhr/)).toBeVisible();
+    const note = screen.getByText(/zwischen 06 und 20 Uhr/);
+    const report = screen.getByText(file.reports[0]!.raw);
+    expect(note.compareDocumentPosition(report)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(screen.queryByText(/Nicht Finthen/)).toBeNull();
   });
   it('marks a report older than an hour', () => {
     render(<MetarSection file={file} failed={false} time={at('2026-12-13T12:26:00Z')} />);
-    expect(screen.getByText('Veraltet')).toBeVisible();
+    // The whole report turns yellow; the word is only there for screen readers and on hover.
+    const box = screen.getByText(file.reports[0]!.raw).closest('code')!;
+    expect(box).toHaveClass('outdated');
+    expect(box).toHaveAttribute('title', 'Veraltet');
+    expect(screen.getByText('Veraltet')).toHaveClass('sr-only');
   });
   it('says when there is none', () => {
     render(<MetarSection file={null} failed time={at('2026-12-13T12:00:00Z')} />);
@@ -54,4 +62,14 @@ describe('metar data', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     expect(loadMetar()).toBeNull();
   });
+});
+
+it('marks a current report with its flight category, but not an outdated one', () => {
+  const report = { station: 'EDDF', raw: 'METAR EDDF 131220Z 25006KT 9999 BKN030 08/07 Q1013', observedAt: '2026-12-13T12:20:00Z' };
+  const file = { fetchedAt: '2026-12-13T12:25:00Z', reports: [report] };
+  const { unmount } = render(<MetarSection file={file} failed={false} time={new Date('2026-12-13T12:30:00Z')} />);
+  expect(screen.getByText('MVFR')).toBeVisible();
+  unmount();
+  render(<MetarSection file={file} failed={false} time={new Date('2026-12-13T18:00:00Z')} />);
+  expect(screen.queryByText('MVFR')).toBeNull();
 });
