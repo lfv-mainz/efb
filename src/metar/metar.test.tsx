@@ -21,13 +21,17 @@ describe('MetarSection', () => {
     expect(note.compareDocumentPosition(report)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(screen.queryByText(/Nicht Finthen/)).toBeNull();
   });
-  it('marks a report older than an hour', () => {
-    render(<MetarSection file={file} failed={false} time={at('2026-12-13T12:26:00Z')} />);
-    // The whole report turns yellow; the word is only there for screen readers and on hover.
-    const box = screen.getByText(file.reports[0]!.raw).closest('code')!;
-    expect(box).toHaveClass('outdated');
-    expect(box).toHaveAttribute('title', 'Veraltet');
-    expect(screen.getByText('Veraltet')).toHaveClass('sr-only');
+  it('says in plain sight that a report older than an hour is outdated, and how old it is', () => {
+    render(<MetarSection file={file} failed={false} time={at('2026-12-13T13:30:00Z')} />);
+    const label = screen.getByText('Veraltet, vor 2 h 5 min');
+    expect(label).toHaveClass('stale');
+    expect(label).not.toHaveClass('sr-only');
+    expect(screen.getByText(file.reports[0]!.raw).closest('code')).toHaveClass('outdated');
+  });
+  it('no longer shows a report older than three hours', () => {
+    render(<MetarSection file={file} failed={false} time={at('2026-12-13T14:26:00Z')} />);
+    expect(screen.queryByText(file.reports[0]!.raw)).toBeNull();
+    expect(screen.getByText('Keine aktuelle METAR (letzte vor 3 h 1 min)')).toBeVisible();
   });
   it('says when there is none', () => {
     render(<MetarSection file={null} failed time={at('2026-12-13T12:00:00Z')} />);

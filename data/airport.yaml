@@ -2,7 +2,7 @@
 address: Flugplatz Mainz, Am Flugplatz 36, 55126 Mainz
 phones:
   - label: Flugleitung
-    short: "Flug\u00ADleitung"
+    short: Flugleitung
     number: +49 6131 55450-45
   - label: Verein
     short: Verein

@@ -1,6 +1,6 @@
-# LFV Mainz EFB
+# Electronic Flight Bag - LFV Mainz
 
-Installable web app for pilots of the Luftfahrtverein Mainz.
+Installable web app for pilots of LFV Mainz at Mainz-Finthen (EDFZ).
 
 **All data and results are estimates only, not for proper flight planning.**
 The flight manual and official sources are authoritative.
@@ -16,7 +16,7 @@ The flight manual and official sources are authoritative.
 
 | What | File |
 |---|---|
-| Aircraft, document links, Paten | `data/fleet.yaml` |
+| Aircraft, document links, who looks after each aircraft (Paten) | `data/fleet.yaml` |
 | Contact names and roles | `data/contacts.yaml` |
 | Airport phones and links | `data/airport.yaml` |
 | Mass and balance values per aircraft type (with `data/fleet.yaml` weighing) | `data/loading.yaml` |
@@ -35,15 +35,15 @@ settings set Pages > Source to "GitHub Actions" and the custom domain to
 
 ## METAR
 
-Stations are listed in `data/metar.yaml`; pilots can hide any of them under Einstellungen.
+Stations are listed in `data/metar.yaml`; pilots can hide any of them under Settings.
 `.github/workflows/metar.yml` fetches them shortly after each publication, between 06:00 and
-20:00 German time, and replaces the single file on the `metar-data` branch. GitHub may
+20:00 local time in Germany, and replaces the single file on the `metar-data` branch. GitHub may
 start it late, and switches schedules off after 60 days without repository activity
 (re-enable it under Actions). Locally: `npx tsx scripts/fetch-metar.ts public/metar.json --always`.
 
 ## Install on iPhone or iPad
 
-Open the address in Safari, tap Teilen, then "Zum Home-Bildschirm". Open it once
+Open the address in Safari, tap Share, then "Add to Home Screen". Open it once
 with a connection; after that it works offline.
 
-`data/places.yaml` holds airfields around Mainz from OpenStreetMap (ODbL), for the emergency page. The page also asks OpenStreetMap's Nominatim for the street address when online.
+`data/places.yaml` holds airfields, glider fields and microlight strips around Mainz from OpenStreetMap (ODbL), for the emergency page. The page also asks OpenStreetMap's Nominatim for the street address when online.

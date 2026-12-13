@@ -31,8 +31,9 @@ export function flightCategory(raw: string): Category | null {
   const cavok = /\sCAVOK\b/.test(report);
   const metres = cavok ? Infinity : visibility(report);
   const feet = ceiling(report);
+  // Either of the two is enough for the lowest category, even with the other unmeasured.
+  if ((metres !== null && metres < METRES_PER_MILE) || (feet !== null && feet < 500)) return 'LIFR';
   if (metres === null || feet === null) return null;
-  if (metres < METRES_PER_MILE || feet < 500) return 'LIFR';
   if (metres < 3 * METRES_PER_MILE || feet < 1000) return 'IFR';
   // 8000 m is how five miles are written in metres.
   if (metres <= 8000 || feet <= 3000) return 'MVFR';

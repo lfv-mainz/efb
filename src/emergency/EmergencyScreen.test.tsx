@@ -15,6 +15,7 @@ const atFinthen = () => stubLocation((ok) => ok({ coords: { latitude: 49.96853, 
 beforeEach(() => vi.stubGlobal('fetch', () => new Promise<Response>(() => {})));
 afterEach(() => vi.unstubAllGlobals());
 
+const lookUp = () => screen.getByRole('button', { name: 'Adresse nachschlagen' });
 const inFlight = () => screen.getByRole('region', { name: 'Im Flug' });
 const onGround = () => screen.getByRole('region', { name: 'Am Boden' });
 
@@ -67,6 +68,7 @@ it('adds the street address when online, and says that the position was sent for
   vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => ({ address: { road: 'Am Flugplatz', city: 'Mainz' } }) }));
   atFinthen();
   render(<EmergencyScreen />);
+  await userEvent.click(lookUp());
   expect(await screen.findByText('Am Flugplatz, Mainz')).toBeInTheDocument();
   expect(screen.getByText(/an OpenStreetMap gesendet/)).toBeInTheDocument();
 });
@@ -83,4 +85,68 @@ it('keeps the callsign out of the heading', () => {
   const line = screen.getByRole('heading', { level: 1 }).nextElementSibling!;
   expect(line).toHaveTextContent('Anrufen, funken, Standort melden');
   expect(line).not.toHaveTextContent('D-EUKS');
+});
+
+it('says when the position is old, and keeps it out of the call', async () => {
+  vi.useFakeTimers();
+  atFinthen();
+  render(<EmergencyScreen />);
+  expect(screen.queryByText(/Standort ist/)).toBeNull();
+  await act(() => vi.advanceTimersByTimeAsync(130_000));
+  expect(onGround()).toHaveTextContent('Standort ist 2 min alt');
+  expect(onGround()).toHaveTextContent("N 49° 58,11'"); // still shown, but marked
+  expect(inFlight()).toHaveTextContent('… Position');
+  vi.useRealTimers();
+});
+
+it('asks for a fresh fix, so that standing still does not look like a lost signal', async () => {
+  vi.useFakeTimers();
+  const coords = { latitude: 49.96853, longitude: 8.14797, accuracy: 8 };
+  vi.stubGlobal('navigator', {
+    language: 'de-DE',
+    geolocation: { watchPosition: (ok: Success) => (ok({ coords }), 1), getCurrentPosition: (ok: Success) => ok({ coords }), clearWatch: () => {} },
+  });
+  render(<EmergencyScreen />);
+  await act(() => vi.advanceTimersByTimeAsync(300_000));
+  expect(screen.queryByText(/Standort ist/)).toBeNull();
+  vi.useRealTimers();
+});
+
+it('credits OpenStreetMap in one line', async () => {
+  vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => ({ address: { road: 'Am Flugplatz' } }) }));
+  atFinthen();
+  render(<EmergencyScreen />);
+  await userEvent.click(lookUp());
+  await screen.findByText('Am Flugplatz');
+  expect(screen.getAllByText(/OpenStreetMap/)).toHaveLength(1);
+});
+
+it('sends the position nowhere until that was confirmed, and asks only once', async () => {
+  const fetcher = vi.fn(async () => ({ ok: true, json: async () => ({ address: { road: 'Am Flugplatz' } }) }));
+  vi.stubGlobal('fetch', fetcher);
+  atFinthen();
+  const first = render(<EmergencyScreen />);
+  expect(onGround()).toHaveTextContent('an OpenStreetMap gesendet');
+  expect(fetcher).not.toHaveBeenCalled();
+  await userEvent.click(lookUp());
+  await screen.findByText('Am Flugplatz');
+  first.unmount();
+  render(<EmergencyScreen />);
+  await screen.findByText('Am Flugplatz');
+  expect(screen.queryByRole('button', { name: 'Adresse nachschlagen' })).toBeNull();
+});
+
+it('prints every number on its button, for dialling from another phone', () => {
+  render(<EmergencyScreen />);
+  for (const number of ['+49 531 35480', '+49 6103 707 5500', '+49 251 135757', '+49 6131 55450-24']) {
+    expect(onGround()).toHaveTextContent(number);
+  }
+  for (const link of within(onGround()).getAllByRole('link')) expect(link).toHaveClass('wide');
+});
+
+it('says who reports an accident, and to use the frequency in use first', () => {
+  render(<EmergencyScreen />);
+  for (const text of ['sofort', 'BFU', 'Ultraleicht', '§ 31c']) expect(onGround()).toHaveTextContent(text);
+  expect(onGround()).toHaveTextContent('nach MAYDAY');
+  expect(inFlight()).toHaveTextContent('Zuerst auf der benutzten Frequenz');
 });

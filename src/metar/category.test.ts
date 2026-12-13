@@ -28,3 +28,7 @@ it('says nothing when visibility or cloud is missing', () => {
   expect(flightCategory('METAR EDDF 131220Z AUTO 25006KT 9999 ////// 08/07 Q1013')).toBeNull();
   expect(flightCategory('METAR EDDF 131220Z NIL')).toBeNull();
 });
+
+it('calls dense fog LIFR even when the vertical visibility is not measured', () => {
+  expect(flightCategory('METAR EDFH 131420Z 24004KT 0400 FG VV/// 02/02 Q1021')).toBe('LIFR');
+});

@@ -18,7 +18,7 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png'],
       manifest: {
-        name: 'LFV Mainz Electronic Flight Bag',
+        name: 'Electronic Flight Bag LFV Mainz',
         short_name: 'EFB',
         lang: 'de',
         display: 'standalone',
@@ -36,6 +36,7 @@ export default defineConfig({
             handler: 'NetworkFirst',
             options: {
               cacheName: 'meteogram',
+              matchOptions: { ignoreSearch: true },
               networkTimeoutSeconds: 5,
               expiration: { maxEntries: 1, maxAgeSeconds: 2 * 24 * 60 * 60 },
             },

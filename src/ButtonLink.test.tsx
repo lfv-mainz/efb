@@ -28,5 +28,5 @@ it.each([
 
 it('uses words that fit a fifth of a phone screen on every tile', () => {
   render(<ContactsScreen />);
-  for (const link of screen.getAllByRole('link')) expect(link.textContent!.replace('\u00ad', '').length).toBeLessThanOrEqual(11);
+  for (const link of screen.getAllByRole('link')) expect(link.textContent!.length).toBeLessThanOrEqual(11);
 });

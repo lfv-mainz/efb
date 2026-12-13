@@ -22,6 +22,8 @@ export interface Conditions {
   grass: boolean;
   wet: boolean;
   safety: boolean;
+  /** When wind, temperature and QNH are from (ISO); empty while none are entered. */
+  asOf: string;
 }
 
 /** Accepts a stored object only if it has every field of the template, with the same type. */

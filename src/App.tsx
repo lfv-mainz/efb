@@ -1,6 +1,7 @@
 import { useLanguage } from './i18n/language';
 import { t } from './i18n';
 import { Fragment, useEffect, useState } from 'react';
+import { OfflineStart } from './pwa/OfflineStart';
 import { RefreshButton } from './pwa/RefreshButton';
 import { Footer } from './Footer';
 import { AirportScreen } from './airport/AirportScreen';
@@ -75,7 +76,10 @@ export function App() {
           </main>
         </>
       ) : (
-        <Disclaimer onAccept={accept} />
+        <>
+          <OfflineStart />
+          <Disclaimer onAccept={accept} />
+        </>
       )}
       <Footer />
     </Fragment>

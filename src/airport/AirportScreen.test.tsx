@@ -42,5 +42,5 @@ it('has at most five tiles in a row, each with a word short enough for a fifth o
   render(<AirportScreen />);
   const row = screen.getByRole('link', { name: /Flugleitung anrufen/ }).parentElement!;
   const words = [...row.children].map((tile) => tile.textContent);
-  expect(words).toEqual(['Flug\u00adleitung', 'Verein', 'Buchen', 'PPR', 'Cloud']);
+  expect(words).toEqual(['Flugleitung', 'Verein', 'Buchen', 'PPR', 'Cloud']);
 });

@@ -630,10 +630,13 @@ header nav {
   gap: 0.5rem;
   min-height: 46px;
 }
+/* Old reports fade; the yellow label above says why. */
 .metar code.outdated {
-  border-left-color: var(--warn-ink);
-  background: var(--warn);
-  color: var(--warn-ink);
+  border-left-color: var(--line);
+  color: var(--quiet);
+}
+.metar .stale {
+  margin-left: 0;
 }
 .sr-only {
   position: absolute;
@@ -974,7 +977,20 @@ header nav .rest a[aria-current='page'] {
 .script li {
   padding-block: 0.2rem;
 }
-.tile span {
-  max-width: 100%;
-  hyphens: manual;
+/* The smallest phones: a little smaller, so that "Flugleitung" still fits its tile. */
+@media (max-width: 374px) {
+  .tile {
+    font-size: 0.55rem;
+  }
+}
+.envelope .seats {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* The number beside its label on a wide call button. */
+.dial {
+  margin-left: 0.5rem;
+  font-family: var(--text);
+  font-weight: 400;
+  white-space: nowrap;
 }

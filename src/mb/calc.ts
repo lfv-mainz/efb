@@ -24,10 +24,16 @@ export interface Point {
   armM: number;
 }
 
+/** A point for the entered seat positions, with the centre of gravity for seats fully forward and aft. */
+export interface Flown extends Point {
+  foreM: number;
+  aftM: number;
+}
+
 export interface Result {
   zeroFuel: Point;
-  takeoff: Point;
-  landing: Point;
+  takeoff: Flown;
+  landing: Flown;
   problems: string[];
 }
 
@@ -42,10 +48,12 @@ const point = (parts: Part[]): Point => {
   return { massKg, armM: moment / massKg };
 };
 
-function centreProblems(profile: LoadingProfile, aft: string, fore: string, { armM }: Point): string[] {
-  if (armM > profile.cgAftM + EPSILON) return [aft];
-  if (armM < profile.cgForeM - EPSILON) return [fore];
-  return [];
+// Where the seats are is not asked, so each limit is checked with them where it is hardest to meet.
+function centreProblems(profile: LoadingProfile, aft: string, fore: string, { aftM, foreM }: Flown): string[] {
+  return [
+    ...(aftM > profile.cgAftM + EPSILON ? [aft] : []),
+    ...(foreM < profile.cgForeM - EPSILON ? [fore] : []),
+  ];
 }
 
 export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Loading): Result {
@@ -53,16 +61,21 @@ export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Lo
   const words = t().mb;
   const seatArm = (aft: number) =>
     profile.seatArmForeM + (profile.seatArmAftM - profile.seatArmForeM) * aft;
-  const dry: Part[] = [
+  const dry = (pilotSeat: number, passengerSeat: number): Part[] => [
     [weighed.emptyMassKg, weighed.armM],
-    [pilotKg, seatArm(loading.pilotSeat)],
-    [passengerKg, seatArm(loading.passengerSeat)],
+    [pilotKg, seatArm(pilotSeat)],
+    [passengerKg, seatArm(passengerSeat)],
     [baggageKg, profile.baggageArmM],
   ];
   const fuel = (litres: number): Part => [litres * profile.fuelKgPerL, profile.fuelArmM];
-  const zeroFuel = point(dry);
-  const takeoff = point([...dry, fuel(fuelL)]);
-  const landing = point([...dry, fuel(fuelL - tripL)]);
+  const flown = (litres: number): Flown => ({
+    ...point([...dry(loading.pilotSeat, loading.passengerSeat), fuel(litres)]),
+    foreM: point([...dry(0, 0), fuel(litres)]).armM,
+    aftM: point([...dry(1, 1), fuel(litres)]).armM,
+  });
+  const zeroFuel = point(dry(loading.pilotSeat, loading.passengerSeat));
+  const takeoff = flown(fuelL);
+  const landing = flown(fuelL - tripL);
 
   const entered = [pilotKg, passengerKg, baggageKg, fuelL, tripL];
   if (entered.some((value) => !(value >= 0))) {

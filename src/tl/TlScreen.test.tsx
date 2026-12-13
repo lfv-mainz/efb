@@ -140,7 +140,7 @@ it('takes over the last known weather when there is no network', async () => {
   expect(box(/Temp\./)).toHaveValue('-3');
   expect(box(/QNH/)).toHaveValue('1021');
   expect(box(/Wind aus/)).toHaveValue('240');
-  expect(screen.getByText(/Wetter von 12:00 UTC, veraltet/)).toBeVisible();
+  expect(screen.getByRole('alert')).toHaveTextContent('Wetterwerte vom 01.01., 12:00 UTC – veraltet');
   vi.unstubAllGlobals();
 });
 it('keeps the entries on the device', async () => {
@@ -227,4 +227,66 @@ it('warns when the crosswind, gusts included, is above what the manual has shown
   expect(screen.queryByRole('alert')).toBeNull();
   await type(/Böen/, '18');
   expect(screen.getByRole('alert')).toHaveTextContent('Seitenwind 18 kt: mehr als die nachgewiesenen 15 kt');
+});
+
+it('dates typed weather values, and flags them when they are old, also after reopening', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true, now: new Date('2026-06-01T08:30:00Z') });
+  const first = render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  expect(screen.getByText('Wetterwerte vom 01.06., 08:30 UTC')).toBeVisible();
+  expect(screen.queryByRole('alert')).toBeNull();
+  first.unmount();
+  vi.setSystemTime(new Date('2026-06-02T09:00:00Z'));
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.getByRole('alert')).toHaveTextContent('Wetterwerte vom 01.06., 08:30 UTC – veraltet');
+  await click('Wetterwerte löschen');
+  for (const name of [/Temp\./, /QNH/, /Wind \(kt\)/]) expect(box(name)).toHaveValue('');
+  expect(box(/Startmasse/)).toHaveValue('720');
+  expect(screen.queryByText(/Wetterwerte vom/)).toBeNull();
+  vi.useRealTimers();
+});
+
+it('does not take over a loading that M&B rejects', async () => {
+  localStorage.setItem('efb.mb.loading.v1.D-EUKS', JSON.stringify({ pilotKg: '80', passengerKg: '', baggageKg: '', fuelL: '20', tripL: '30' }));
+  render(<TlScreen registration="D-EUKS" />);
+  await click('Massen aus M&B übernehmen');
+  expect(box(/Startmasse/)).toHaveValue('');
+  expect(screen.getByText(/Nicht übernommen.*Verbrauch größer als Kraftstoff/)).toBeVisible();
+});
+
+it.each([
+  [/Wind \(kt\)/, '-10', 'Wind (kt)'],
+  [/Wind aus/, '500', 'Wind aus (°)'],
+  [/QNH/, '10130', 'QNH (hPa)'],
+  [/Temp\./, '-500', 'Temp. (°C)'],
+])('gives no distance for an impossible value in %s', async (field, value, label) => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await type(/Wind aus/, '250');
+  await userEvent.clear(box(field));
+  await type(field, value);
+  expect(screen.getByRole('status')).toHaveTextContent(`Wert prüfen: ${label}`);
+  expect(row('Start').textContent).not.toMatch(/\d{3} m/);
+});
+
+it('gives no distance for a mass below the empty mass', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await userEvent.clear(box(/Startmasse/));
+  await type(/Startmasse/, '75');
+  expect(row('Start')).toHaveTextContent('Masse unter der Leermasse');
+});
+
+it('counts gusts also without a mean wind', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await enterConditions();
+  await type(/Böen/, '30');
+  expect(screen.getByRole('status')).toHaveTextContent('Windrichtung');
+  await type(/Wind aus/, '340');
+  expect(screen.getByRole('alert')).toHaveTextContent('30 kt');
+});
+
+it('names what the manual adds for humidity and contaminated runways', () => {
+  render(<TlScreen registration="D-EUKS" />);
+  expect(screen.getByText(/Luftfeuchtigkeit: Start bis \+10 %.*Schnee/)).toBeVisible();
 });

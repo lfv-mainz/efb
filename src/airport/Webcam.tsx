@@ -1,6 +1,7 @@
 import { t } from '../i18n';
 import { useState } from 'react';
 import { useOnRefresh } from '../refresh';
+import { useOnReturn } from '../useOnReturn';
 import { ZoomableImage } from '../ZoomableImage';
 import { Icon } from '../navigation/Icon';
 
@@ -18,6 +19,7 @@ export function Webcam({ now = currentTime }: { now?: () => Date }) {
     setSrc(fresh());
   };
   useOnRefresh(reload);
+  useOnReturn(reload);
 
   return (
     <section aria-label="Webcam">

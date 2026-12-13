@@ -11,7 +11,7 @@ const AT_KM = 0.3;
 export function fromAirfield(latitude: number, longitude: number): string {
   const words = t().emergency;
   const near = nearest({ latitude, longitude }, data);
-  const name = `${near.name} (${near.icao})`;
+  const name = near.icao ? `${near.name} (${near.icao})` : near.name;
   if (near.km < AT_KM) return words.at(name);
   return `${number(near.km / KM_PER_NM)} NM ${words.directions[near.direction]} ${name}`;
 }

@@ -1,6 +1,5 @@
-import { clock } from '../i18n/format';
 import { t } from '../i18n';
-import { isStale, type Measure, type WeatherReport } from '../weather/report';
+import { type Measure, type WeatherReport } from '../weather/report';
 import { loadReport, saveReport } from '../weather/cache';
 import { fetchWeather } from '../weather/fetchWeather';
 import type { Conditions } from './saved';
@@ -24,12 +23,13 @@ export async function takeOverWeather(): Promise<{ patch: Partial<Conditions>; n
   if (!report) return { patch: {}, note: t().tl.noWeather };
   return {
     patch: {
+      asOf: report.observedAt,
       tempC: text(report.temperatureC),
       qnhHpa: text(report.pressureMslHpa),
       windDirectionDeg: text(report.windDirectionDeg),
       windKt: text(report.windSpeedKt),
       gustKt: text(report.gustKt),
     },
-    note: t().tl.weatherTaken(clock(new Date(report.observedAt), 'UTC'), isStale(report, new Date())),
+    note: t().tl.pressureHint,
   };
 }

@@ -1,21 +1,38 @@
 import { t } from '../i18n';
 import stations from '../generated/stations.json';
-import { isOld } from '../time';
+import { isOld, minutesSince } from '../time';
 import { flightCategory } from './category';
 import { useHidden } from '../useHidden';
 import type { MetarFile } from './data';
 
 type Report = MetarFile['reports'][number];
 
+// Older than this, a report says nothing useful any more and is left out.
+const HIDE_AFTER_MIN = 180;
+
 function ReportText({ report, time }: { report: Report | undefined; time: Date }) {
-  if (!report) return <p className="hint">{t().metar.none}</p>;
-  // The time is in the report itself. Only an outdated one is marked, in yellow.
-  const outdated = isOld(report.observedAt, time);
+  const words = t().metar;
+  if (!report) return <p className="hint">{words.none}</p>;
+  if (!isOld(report.observedAt, time)) {
+    return (
+      <code>
+        <span>{report.raw}</span>
+      </code>
+    );
+  }
+  // A negative age means a wrong device clock: outdated, but no saying how much.
+  const minutes = minutesSince(report.observedAt, time);
+  const age = minutes < 0 ? null : words.age(Math.floor(minutes / 60), minutes % 60);
+  if (age && minutes > HIDE_AFTER_MIN) return <p className="hint">{words.tooOld(age)}</p>;
   return (
-    <code className={outdated ? 'outdated' : undefined} title={outdated ? t().weather.outdated : undefined}>
-      {outdated && <span className="sr-only">{t().weather.outdated}</span>}
-      <span>{report.raw}</span>
-    </code>
+    <>
+      <p>
+        <span className="stale">{age ? `${t().weather.outdated}, ${age}` : t().weather.outdated}</span>
+      </p>
+      <code className="outdated">
+        <span>{report.raw}</span>
+      </code>
+    </>
   );
 }
 

@@ -1,45 +1,101 @@
-# Airfields around Mainz, from OpenStreetMap (ODbL, (c) OpenStreetMap contributors).
-# Fetched 2026-12-13.
+# Airfields, glider fields and microlight strips around Mainz, from OpenStreetMap
+# (ODbL, (c) OpenStreetMap contributors). Fetched 2026-12-13.
 - { name: "Auchtweid", icao: EDFX, lat: 49.3250, lon: 8.5277 }
 - { name: "August-Euler-Flugplatz", icao: EDES, lat: 49.8537, lon: 8.5851 }
+- { name: "Bad Neuenahr-Ahrweiler", icao: EDRA, lat: 50.5583, lon: 7.1347 }
+- { name: "Bensheimer Stadtwiesen", lat: 49.6900, lon: 8.5845 }
 - { name: "City-Airport Mannheim", icao: EDFM, lat: 49.4746, lon: 8.5138 }
 - { name: "Coleman Barracks (European Activity Set)", icao: ETOR, lat: 49.5610, lon: 8.4645 }
 - { name: "Fliegerhorst Büchel", icao: ETSB, lat: 50.1715, lon: 7.0556 }
 - { name: "Flughafen Frankfurt am Main", icao: EDDF, lat: 50.0244, lon: 8.5448 }
+- { name: "Flugplatz Aarbergen-Michelbach", lat: 50.2318, lon: 8.0779 }
 - { name: "Flugplatz Ailertchen", icao: EDGA, lat: 50.5940, lon: 7.9452 }
 - { name: "Flugplatz Anspach", icao: EDFA, lat: 50.2889, lon: 8.5348 }
 - { name: "Flugplatz Bad Dürkheim", icao: EDRF, lat: 49.4726, lon: 8.1966 }
 - { name: "Flugplatz Breitscheid", icao: EDGB, lat: 50.6772, lon: 8.1701 }
+- { name: "Flugplatz Butzbach-Pfingstweide", lat: 50.4356, lon: 8.6213 }
 - { name: "Flugplatz Dierdorf-Wienau", icao: EDRW, lat: 50.5658, lon: 7.6533 }
 - { name: "Flugplatz Domberg", icao: EDRS, lat: 49.7913, lon: 7.6657 }
+- { name: "Flugplatz Eibinger Forstwiesen", lat: 50.0180, lon: 7.8926 }
 - { name: "Flugplatz Elz", icao: EDFY, lat: 50.4269, lon: 8.0096 }
 - { name: "Flugplatz Frankfurt-Egelsbach", icao: EDFE, lat: 49.9615, lon: 8.6407 }
 - { name: "Flugplatz Gießen-Lützellinden", icao: EDFL, lat: 50.5438, lon: 8.5912 }
 - { name: "Flugplatz Gießen-Reiskirchen", icao: EDGR, lat: 50.5669, lon: 8.8697 }
 - { name: "Flugplatz Göttschied / Idar-Oberstein", icao: EDRG, lat: 49.7322, lon: 7.3363 }
+- { name: "Flugplatz Hof (Westerwald)", lat: 50.6614, lon: 8.0221 }
 - { name: "Flugplatz Hoppstädten-Weiersbach", icao: EDRH, lat: 49.6104, lon: 7.1866 }
 - { name: "Flugplatz Imsweiler", icao: EDRQ, lat: 49.6061, lon: 7.7941 }
 - { name: "Flugplatz Koblenz-Winningen", icao: EDRK, lat: 50.3259, lon: 7.5280 }
 - { name: "Flugplatz Lilienthal", icao: EDRL, lat: 49.3306, lon: 8.2136 }
 - { name: "Flugplatz Mainz-Finthen", icao: EDFZ, lat: 49.9684, lon: 8.1484 }
+- { name: "Flugplatz Marpingen", icao: EDRC, lat: 49.4525, lon: 7.0391 }
 - { name: "Flugplatz Mendig", icao: EDRE, lat: 50.3640, lon: 7.3134 }
 - { name: "Flugplatz Michelstadt", icao: EDFO, lat: 49.6781, lon: 8.9716 }
+- { name: "Flugplatz Montabaur", lat: 50.4232, lon: 7.8270 }
+- { name: "Flugplatz Mosbach-Lohrbach", icao: EDGM, lat: 49.3995, lon: 9.1237 }
 - { name: "Flugplatz Neumagen-Dhron", icao: EDRD, lat: 49.8425, lon: 6.9171 }
 - { name: "Flugplatz Ober-Mörlen", icao: EDFP, lat: 50.3622, lon: 8.7116 }
 - { name: "Flugplatz Oppenheim", icao: EDGP, lat: 49.8407, lon: 8.3763 }
+- { name: "Flugplatz Pirmasens-Pottschütthöhe", icao: EDRP, lat: 49.2643, lon: 7.4887 }
 - { name: "Flugplatz Reichelsheim", icao: EDFB, lat: 50.3386, lon: 8.8802 }
+- { name: "Flugplatz Schotten", lat: 50.5347, lon: 9.1454 }
 - { name: "Flugplatz Speyer/Ludwigshafen", icao: EDRY, lat: 49.3022, lon: 8.4532 }
 - { name: "Flugplatz Traben-Trarbach / Mont Royal", icao: EDRM, lat: 49.9677, lon: 7.1118 }
+- { name: "Flugplatz Vielbrunn", lat: 49.7192, lon: 9.0820 }
 - { name: "Flugplatz Weinheim/Bergstraße", icao: EDGZ, lat: 49.5669, lon: 8.6118 }
 - { name: "Flugplatz Worms", icao: EDFV, lat: 49.6066, lon: 8.3689 }
+- { name: "Gundelsheim Ultraleicht", lat: 49.2906, lon: 9.1708 }
 - { name: "Hahn Airport", icao: EDFH, lat: 49.9447, lon: 7.2620 }
 - { name: "Herrenteich", icao: EDEH, lat: 49.3463, lon: 8.4886 }
+- { name: "Homberg Ohm", lat: 50.7468, lon: 9.0191 }
+- { name: "Lebach-La Motte UL", lat: 49.4087, lon: 6.8851 }
+- { name: "Motorschirmfreunde Pfalz", lat: 49.3791, lon: 8.2084 }
 - { name: "Nannhausen", icao: EDRN, lat: 49.9699, lon: 7.4775 }
+- { name: "Naunheim/Maifeld UL", lat: 50.2582, lon: 7.3322 }
 - { name: "Ramstein Air Base", icao: ETAR, lat: 49.4414, lon: 7.6000 }
+- { name: "Rothenberg", lat: 49.4854, lon: 8.9360 }
+- { name: "Schwarzenbach-Sötern", lat: 49.5923, lon: 7.0317 }
+- { name: "Segelfluggelände Altenbachtal", lat: 49.9233, lon: 9.1573 }
+- { name: "Segelfluggelände Aßlarer Hütte", lat: 50.5994, lon: 8.4450 }
+- { name: "Segelfluggelände Bexbach", icao: EDRX, lat: 49.3400, lon: 7.2530 }
+- { name: "Segelfluggelände Dannstadt", lat: 49.4112, lon: 8.3495 }
+- { name: "Segelfluggelände Eudenbach", lat: 50.6727, lon: 7.3660 }
+- { name: "Segelfluggelände Gedern", lat: 50.4327, lon: 9.1938 }
+- { name: "Segelfluggelände Hoherodskopf", lat: 50.5010, lon: 9.2213 }
+- { name: "Segelfluggelände Hörbach", lat: 50.6681, lon: 8.2603 }
+- { name: "Segelfluggelände Kusel", lat: 49.4774, lon: 7.3095 }
+- { name: "Segelfluggelände Langenselbold", lat: 50.1765, lon: 9.0650 }
+- { name: "Segelfluggelände Mönchsheide", lat: 50.5097, lon: 7.2554 }
+- { name: "Segelfluggelände Reinheim", lat: 49.8396, lon: 8.8505 }
+- { name: "Segelfluggelände Singhofen", lat: 50.2702, lon: 7.8537 }
+- { name: "Segelfluggelände Sinsheim", icao: EDTK, lat: 49.2474, lon: 8.8938 }
+- { name: "Segelfluggelände Zellhausen", lat: 50.0209, lon: 8.9832 }
+- { name: "Segelflugplatz Alsfeld", lat: 50.7509, lon: 9.2481 }
+- { name: "Segelflugplatz Braunfels", lat: 50.5254, lon: 8.3942 }
+- { name: "Segelflugplatz Daun-Senheld", lat: 50.1759, lon: 6.8581 }
+- { name: "Segelflugplatz Eßweiler", lat: 49.5623, lon: 7.5798 }
+- { name: "Segelflugplatz Gießen-Wieseck", lat: 50.6044, lon: 8.7290 }
+- { name: "Segelflugplatz Grünstadt Quirnheim", lat: 49.5861, lon: 8.1390 }
 - { name: "Segelflugplatz Heppenheim", icao: EDEP, lat: 49.6221, lon: 8.6246 }
+- { name: "Segelflugplatz Kirn Meckenbacher Höhe", lat: 49.7760, lon: 7.5202 }
+- { name: "Segelflugplatz Laufenselden", lat: 50.2221, lon: 7.9992 }
+- { name: "Segelflugplatz Nastätten", lat: 50.1978, lon: 7.8894 }
+- { name: "Segelflugplatz Nidda", lat: 50.4053, lon: 8.9878 }
+- { name: "Segelflugplatz Oberems", lat: 50.2413, lon: 8.3989 }
+- { name: "Segelflugplatz Pohlheim", lat: 50.5322, lon: 8.7339 }
+- { name: "Segelflugplatz Riedelbach", lat: 50.3021, lon: 8.3852 }
+- { name: "Segelflugplatz Schreckhof", lat: 49.3514, lon: 9.1205 }
+- { name: "Segelflugplatz Wetzlar-Garbenheim", lat: 50.5743, lon: 8.5273 }
+- { name: "Segelflugsportverein Haßloch/Pfalz e. V.", lat: 49.3552, lon: 8.2900 }
 - { name: "Siegerlandflughafen", icao: EDGS, lat: 50.7077, lon: 8.0833 }
+- { name: "Sonderlandeplatz Dauborn", lat: 50.3214, lon: 8.1944 }
+- { name: "Sonderlandeplatz Niddatal-Bönstadt", lat: 50.2855, lon: 8.8691 }
+- { name: "Sonderlandeplatz Roßberg Becherbach", lat: 49.6430, lon: 7.6845 }
 - { name: "Sportflugplatz Langenlonsheim", icao: EDEL, lat: 49.9100, lon: 7.9081 }
 - { name: "Sportflugplatz Walldorf", icao: EDGX, lat: 49.3056, lon: 8.6586 }
+- { name: "UL-Flugplatz Bell-Hundheim", lat: 50.0275, lon: 7.4217 }
+- { name: "Ultraleichtfluggelände Bürstadt", lat: 49.6556, lon: 8.4738 }
+- { name: "Ultraleichtflugplatz Weilerswist", lat: 50.7193, lon: 6.8496 }
 - { name: "Verkehrslandeplatz Aschaffenburg", icao: EDFC, lat: 49.9397, lon: 9.0617 }
 - { name: "Verkehrslandeplatz Gelnhausen", icao: EDFG, lat: 50.1970, lon: 9.1678 }
 - { name: "Verkehrslandeplatz Mainbullau", icao: EDFU, lat: 49.6948, lon: 9.1823 }

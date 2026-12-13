@@ -50,8 +50,27 @@ describe('calculate, limits', () => {
     expect(problems({ fuelL: 100 }, a211i)).toContain('Kraftstoff über 97 l ausfliegbar'));
   it('names a centre of gravity outside the range', () => {
     const aft = calculate(a211, weighing(525.9, 0.51), loading({ baggageKg: 40, fuelL: 0 }));
-    expect(aft.problems).toContain('Schwerpunkt beim Start zu weit hinten');
+    expect(aft.problems).toContain('Schwerpunkt beim Start zu weit hinten (Sitze ganz hinten)');
     const fore = calculate(a211, weighing(525.9, 0.40), loading({ fuelL: 0, pilotKg: 0 }));
-    expect(fore.problems).toContain('Schwerpunkt beim Start zu weit vorn');
+    expect(fore.problems).toContain('Schwerpunkt beim Start zu weit vorn (Sitze ganz vorn)');
+  });
+});
+
+describe('calculate, seat positions nobody entered', () => {
+  // The reviewer's case: within limits with the seats in the middle, not with them fully aft.
+  const two = () =>
+    calculate(a211, weighing(525.9, 0.461), loading({
+      pilotKg: 80, pilotSeat: 0.5, passengerKg: 80, passengerSeat: 0.5, baggageKg: 40, fuelL: 30, tripL: 15,
+    }));
+
+  it('checks the aft limit with both seats fully aft', () => {
+    expect(two().takeoff.armM).toBeLessThan(a211.cgAftM);
+    expect(two().takeoff.aftM).toBeGreaterThan(a211.cgAftM);
+    expect(two().problems).toContain('Schwerpunkt beim Start zu weit hinten (Sitze ganz hinten)');
+    expect(two().problems).toContain('Schwerpunkt bei der Landung zu weit hinten (Sitze ganz hinten)');
+  });
+  it('has no range where the seats are fixed', () => {
+    const fixed = calculate(a210, weighing(490, 0.43), loading({}));
+    expect(fixed.takeoff.foreM).toBeCloseTo(fixed.takeoff.aftM, 9);
   });
 });

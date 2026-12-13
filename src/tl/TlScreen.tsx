@@ -15,12 +15,12 @@ import { useSaved, type Conditions, type Masses } from './saved';
 const NO_MASSES: Masses = { takeoffKg: '', landingKg: '', fromMb: '' };
 const START: Conditions = {
   runway: '', otherHeadingDeg: '', otherLengthM: '', otherElevationFt: '', windDirectionDeg: '', windKt: '', gustKt: '', tempC: '', qnhHpa: '',
-  grass: false, wet: false, safety: true,
+  grass: false, wet: false, safety: true, asOf: '',
 };
 
 function Planner({ aircraft, profile }: { aircraft: Aircraft; profile: LoadingProfile }) {
   const [masses, setMasses] = useSaved(`efb.tl.masses.v1.${aircraft.registration}`, NO_MASSES);
-  const [conditions, setConditions] = useSaved('efb.tl.conditions.v3', START);
+  const [conditions, setConditions] = useSaved('efb.tl.conditions.v4', START);
 
   return (
     <div className="columns">
@@ -38,7 +38,7 @@ function Planner({ aircraft, profile }: { aircraft: Aircraft; profile: LoadingPr
         <ConditionFields conditions={conditions} onChange={setConditions} />
       </div>
       <div>
-        <Distances evaluation={evaluate(profile.id, masses, conditions)} />
+        <Distances evaluation={evaluate(profile.id, masses, conditions, aircraft.weighing?.emptyMassKg)} />
         <p className="hint">{t().tl.note}</p>
       </div>
     </div>

@@ -24,11 +24,15 @@ const stamp = (m: { takeoffKg: string; landingKg: string }) => `${m.takeoffKg}/$
 export function Prefill({ registration, profile, weighed, masses, onMasses, conditions, onConditions }: Props) {
   const [empty, setEmpty] = useState(false);
   const [note, setNote] = useState('');
-  const fromMb = weighed ? massesFromMb(registration, profile, weighed) : null;
-  const changed = masses.fromMb !== '' && fromMb !== null && stamp(fromMb) !== masses.fromMb;
+  const [refused, setRefused] = useState<string[]>([]);
+  const found = weighed ? massesFromMb(registration, profile, weighed) : null;
+  const fromMb = found && 'takeoffKg' in found ? found : null;
+  const rejected = found && 'problems' in found ? found.problems : null;
+  const changed = masses.fromMb !== '' && (rejected !== null || (fromMb !== null && stamp(fromMb) !== masses.fromMb));
 
   const takeMasses = () => {
-    setEmpty(fromMb === null);
+    setEmpty(found === null);
+    setRefused(rejected ?? []);
     if (fromMb) onMasses({ ...fromMb, fromMb: stamp(fromMb) });
   };
   const takeWeather = async () => {
@@ -45,6 +49,7 @@ export function Prefill({ registration, profile, weighed, masses, onMasses, cond
         <TransferButton icon="weather" short={t().tl.copyWeatherShort} title={t().tl.copyWeather} onClick={() => void takeWeather()} />
       </div>
       {empty && <p className="hint">{t().tl.noLoading}</p>}
+      {refused.length > 0 && <p className="notice">{t().tl.notTaken(refused.join(', '))}</p>}
       {changed && <p className="notice">{t().tl.mbChanged}</p>}
       {conditions.runway === OTHER && <p className="notice">{t().tl.otherNotice}</p>}
       {note && <p className="hint">{note}</p>}

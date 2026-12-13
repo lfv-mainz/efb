@@ -23,15 +23,33 @@ const TAILWIND_FACTOR = 1.5;
 
 const given = (text: string) => (text.trim() === '' ? NaN : toNumber(text));
 
+// Outside these a value is a typing mistake, and a distance from it would mislead.
+const RANGES = [
+  ['windDirectionDeg', 0, 360, 'windFrom'],
+  ['windKt', 0, 99, 'wind'],
+  ['gustKt', 0, 99, 'gust'],
+  ['tempC', -40, 60, 'temp'],
+  ['qnhHpa', 850, 1100, 'qnh'],
+] as const;
+
+function implausible(c: Conditions): string | null {
+  const wrong = RANGES.find(([key, low, high]) => {
+    const value = given(c[key]);
+    return c[key].trim() !== '' && !(value >= low && value <= high);
+  });
+  return wrong ? t().tl.checkValue(t().tl[wrong[3]]) : null;
+}
+
 function wind(c: Conditions, heading: number) {
   const speed = toNumber(c.windKt);
-  if (speed === 0) return { headwind: 0, status: t().tl.noWind, warning: null };
+  const gustKt = toNumber(c.gustKt);
+  if (speed === 0 && gustKt === 0) return { headwind: 0, status: t().tl.noWind, warning: null };
   const direction = given(c.windDirectionDeg);
   if (![speed, direction].every(Number.isFinite)) return null;
   const mean = windComponents(direction, speed, heading);
   // With a tailwind the gusts count, because they are the less favourable value.
-  const gust = windComponents(direction, Math.max(toNumber(c.gustKt) || 0, speed), heading);
-  const headwind = mean.headwindKt < 0 ? gust.headwindKt : mean.headwindKt;
+  const gust = windComponents(direction, Math.max(gustKt || 0, speed), heading);
+  const headwind = gust.headwindKt < 0 ? gust.headwindKt : mean.headwindKt;
   const along = headwind < 0 ? t().tl.tailwind(-headwind) : t().tl.headwind(headwind);
   const limit = performance.crosswindLimitKt;
   return {
@@ -42,15 +60,18 @@ function wind(c: Conditions, heading: number) {
   };
 }
 
-export function evaluate(profile: string, masses: Masses, c: Conditions): Evaluation {
+export function evaluate(profile: string, masses: Masses, c: Conditions, emptyMassKg = 0): Evaluation {
   const chart = performance.charts.find((x) => x.profiles.includes(profile));
   const temp = given(c.tempC);
   const qnh = given(c.qnhHpa);
   const { headingDeg, lengthM, elevationFt } = runwayFor(c);
   const along = wind(c, headingDeg);
+  const wrong = implausible(c);
   const missing = !chart
     ? t().tl.noCharts
-    : ![headingDeg, lengthM, elevationFt].every(Number.isFinite)
+    : wrong
+      ? wrong
+      : ![headingDeg, lengthM, elevationFt].every(Number.isFinite)
       ? t().tl.enterRunway
       : ![temp, qnh].every(Number.isFinite)
       ? t().tl.enterTemp
@@ -61,6 +82,7 @@ export function evaluate(profile: string, masses: Masses, c: Conditions): Evalua
   const row = (graph: Graph | undefined, kind: Kind, massText: string): Row => {
     const mass = given(massText);
     if (!(mass > 0)) return { reason: t().tl.enterMass };
+    if (mass < emptyMassKg) return { reason: t().tl.belowEmpty };
     if (missing || !graph || !along) return { reason: '–' };
     const maxTailwind = performance.tailwindKt.at(-1)!;
     if (-along.headwind > maxTailwind) {

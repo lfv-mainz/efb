@@ -1,7 +1,7 @@
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
-import type { Point, Result, Weighed } from './calc';
+import type { Flown, Result, Weighed } from './calc';
 
 const BOX = { left: 40, right: 312, top: 8, bottom: 188 };
 const MARGIN_M = 0.025;
@@ -25,8 +25,8 @@ export function Envelope({ profile, weighed, result }: Props) {
     BOX.bottom - ((clamp(mass, low, high) - low) / (high - low)) * (BOX.bottom - BOX.top);
   const masses = Array.from({ length: Math.floor((high - low) / 50) + 1 }, (_, i) => low + i * 50);
   const arms = [profile.cgForeM, (profile.cgForeM + profile.cgAftM) / 2, profile.cgAftM];
-  const inside = (p: Point) =>
-    p.armM >= profile.cgForeM && p.armM <= profile.cgAftM && p.massKg <= weighed.maxTakeoffKg;
+  const inside = (p: Flown) =>
+    p.foreM >= profile.cgForeM && p.aftM <= profile.cgAftM && p.massKg <= weighed.maxTakeoffKg;
   const marks = [
     { kind: 'start', name: t().mb.takeoff, point: result.takeoff, dy: -8 },
     { kind: 'landung', name: t().mb.landing, point: result.landing, dy: 16 },
@@ -66,6 +66,8 @@ export function Envelope({ profile, weighed, result }: Props) {
       />
       {marks.map(({ kind, name, point, dy }) => (
         <g key={kind} className={`mark ${kind}${inside(point) ? '' : ' outside'}`}>
+          {/* How far the seat positions can move the centre of gravity. */}
+          <line className="seats" x1={x(point.foreM)} x2={x(point.aftM)} y1={y(point.massKg)} y2={y(point.massKg)} />
           <circle cx={x(point.armM)} cy={y(point.massKg)} r={5} />
           <text x={x(point.armM) + 9} y={y(point.massKg) + dy}>
             {name}

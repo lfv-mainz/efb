@@ -46,6 +46,6 @@ it('has English for every German label that comes from the data files', () => {
 
 it('keeps the English tile words as short as the grid needs', () => {
   for (const item of [...airport.online, ...airport.phones]) {
-    expect((en.data[item.short] ?? item.short).replace('\u00ad', '').length).toBeLessThanOrEqual(11);
+    expect((en.data[item.short] ?? item.short).length).toBeLessThanOrEqual(11);
   }
 });

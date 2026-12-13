@@ -29,7 +29,7 @@ const contacts = z.strictObject({
 
 const airport = z.strictObject({
   address: z.string().min(1),
-  phones: z.array(z.strictObject({ label: z.string().min(1), short: z.string().min(1).max(12), number: z.string().regex(/^\+[\d -]+$/) })),
+  phones: z.array(z.strictObject({ label: z.string().min(1), short: z.string().min(1).max(11), number: z.string().regex(/^\+[\d -]+$/) })),
   online: z.array(titledLink),
   briefing: z.array(titledLink),
 });

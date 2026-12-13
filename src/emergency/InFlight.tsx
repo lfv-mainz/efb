@@ -8,7 +8,7 @@ import { fromAirfield } from './Surroundings';
 function Mayday({ position }: { position: Position }) {
   const words = t().emergency;
   const aircraft = useOwnAircraft();
-  const where = position.state === 'found' ? fromAirfield(position.latitude, position.longitude) : words.fillPosition;
+  const where = position.state === 'found' && !position.stale ? fromAirfield(position.latitude, position.longitude) : words.fillPosition;
   const callsign = aircraft ? `${aircraft.registration}, ${aircraft.type}` : words.fillCallsign;
   // The pilot fills in what starts with an ellipsis.
   const lines = [words.fillStation, callsign, words.fillNature, where, words.fillHeight, words.fillPersons];
@@ -38,6 +38,7 @@ export function InFlight({ position, active }: { position: Position; active: boo
           </div>
         ))}
       </dl>
+      <p className="hint">{words.frequencyFirst}</p>
       <Mayday position={position} />
     </section>
   );
