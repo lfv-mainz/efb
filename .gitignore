@@ -1,0 +1,10 @@
+docs-private/
+node_modules/
+dist/
+src/generated/
+.env*
+test-results/
+playwright-report/
+.superpowers/
+.DS_Store
+public/metar.json

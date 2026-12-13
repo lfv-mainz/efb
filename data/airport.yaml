@@ -1,0 +1,31 @@
+# Only stable general facts. Hours, frequencies and procedures are linked, not copied.
+address: Flugplatz Mainz, Am Flugplatz 36, 55126 Mainz
+phones:
+  - label: Flugleitung
+    number: +49 6131 55450-45
+  - label: Verein
+    number: +49 6131 55450-24
+online:
+  - title: Reservierungssystem
+    url: https://fly-mainz.de/
+  - title: PPR und Fliegen ohne Betriebsleiter
+    url: https://my.airport.software/EDFZ
+  - title: LfV-Cloud
+    url: https://lfv-mainz.cloud/
+briefing:
+  - title: VFR An- und Abflüge
+    url: https://edfz.de/flugplatz/pilot-briefing/vfr-an-un-dabfluege/
+  - title: IFR An- und Abflüge
+    url: https://edfz.de/flugplatz/pilot-briefing/ifr-an-und-abfluege/
+  - title: Lärmschutz
+    url: https://edfz.de/flugplatz/pilot-briefing/laermschutz/
+  - title: Öffnungszeiten
+    url: https://edfz.de/flugplatz/pilot-briefing/oeffnungszeiten/
+  - title: AIP und Karten (DFS)
+    url: https://aip.dfs.de/basicAIP/
+  - title: "AIP: Sichtanflugkarte EDFZ"
+    url: https://aip.dfs.de/BasicVFR/pages/P00361.html
+  - title: "AIP: Flugplatzkarte EDFZ"
+    url: https://aip.dfs.de/BasicVFR/pages/P00362.html
+  - title: "AIP: Flugplatzdaten (AD) EDFZ"
+    url: https://aip.dfs.de/BasicVFR/pages/P0011D.html

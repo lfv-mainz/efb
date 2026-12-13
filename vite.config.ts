@@ -1,0 +1,40 @@
+/// <reference types="vitest/config" />
+import react from '@vitejs/plugin-react';
+import { defineConfig } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+const icon = (size: number, purpose = 'any') => ({
+  src: `icon-${size}.png`,
+  sizes: `${size}x${size}`,
+  type: 'image/png',
+  purpose,
+});
+
+export default defineConfig({
+  base: process.env.BASE_PATH ?? '/',
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'prompt',
+      includeAssets: ['apple-touch-icon.png'],
+      manifest: {
+        name: 'LFV Mainz Electronic Flight Bag',
+        short_name: 'EFB',
+        lang: 'de',
+        display: 'standalone',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
+        icons: [icon(192), icon(512), icon(512, 'maskable')],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,png,woff2}'],
+        clientsClaim: true,
+      },
+    }),
+  ],
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./vitest.setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.ts'],
+  },
+});

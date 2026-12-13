@@ -1,0 +1,9 @@
+# METAR stations, in the order the app shows them. id = ICAO code.
+- id: ETOU
+  name: Wiesbaden Army Airfield
+- id: EDDF
+  name: Frankfurt Main
+- id: EDFH
+  name: Frankfurt-Hahn
+- id: EDFM
+  name: Mannheim City

@@ -1,0 +1,293 @@
+/* Colours and shapes follow edfz.de: navy, light blue, square blocks. */
+:root {
+  --navy: #1a2b6d;
+  --sky: #00adef;
+  --paper: #ffffff;
+  --ink: #333333;
+  --heading: var(--navy);
+  --quiet: #5c6170;
+  --line: #e4e6ee;
+  --action: var(--navy);
+  --on-action: #ffffff;
+  --warn: #f5c400;
+  --warn-ink: #1c1c1c;
+  --page: 36rem;
+  --display: Futura, 'Jost', sans-serif;
+  --text: 'Barlow', system-ui, sans-serif;
+  color-scheme: light;
+  font-family: var(--text);
+  line-height: 1.45;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+header {
+  padding-top: env(safe-area-inset-top);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+}
+.brand img {
+  height: 3.25rem;
+}
+.brand span {
+  margin-left: auto;
+  max-width: 9rem;
+  color: var(--heading);
+  font: 600 1.15rem/1.2 var(--display);
+  text-align: right;
+}
+nav {
+  display: flex;
+  max-width: var(--page);
+  margin: 0 auto;
+}
+nav a {
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.15rem;
+  min-height: 56px;
+  padding-block: 0.25rem;
+  border-bottom: 4px solid transparent;
+  color: var(--heading);
+  padding-inline: 0.2rem;
+  font: 400 min(0.95rem, 3.6vw) var(--display);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+nav a[aria-current='page'] {
+  border-bottom-color: var(--sky);
+  font-weight: 600;
+}
+main,
+footer > div {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 1rem max(1rem, env(safe-area-inset-left));
+}
+/* One band for the disclaimer and the update status. */
+footer {
+  margin-top: 1.5rem;
+  border-top: 4px solid var(--navy);
+  background: #f2f4f8;
+  color: var(--quiet);
+  font-size: 0.85rem;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+footer p {
+  margin: 0.4rem 0;
+}
+h1,
+h2,
+.callsign {
+  color: var(--heading);
+  font-family: var(--display);
+  line-height: 1.15;
+}
+/* The two-colour bar from the website, running in from the left edge. */
+h1 {
+  position: relative;
+  margin: 0.25rem 0;
+  padding-left: 0.75rem;
+  font-size: 1.9rem;
+  font-weight: 400;
+}
+h1::before {
+  content: '';
+  position: absolute;
+  inset-block: 0.05em;
+  right: 100%;
+  width: 100vw;
+  max-width: max(1rem, calc((100vw - var(--page)) / 2 + 1rem));
+  border-right: 0.5rem solid var(--sky);
+  background: var(--navy);
+}
+h2 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+li {
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 56px;
+  color: inherit;
+  text-decoration: none;
+}
+.row .callsign {
+  min-width: 7rem;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+.row .type,
+.hint {
+  color: var(--quiet);
+}
+input[type='checkbox'] {
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--action);
+}
+button,
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 0;
+  background: var(--action);
+  color: var(--on-action);
+  font: 600 1rem var(--display);
+  text-decoration: none;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+}
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+.readings {
+  margin: 0;
+}
+.readings div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.readings dd {
+  margin: 0;
+  color: var(--heading);
+  font: 600 1.7rem var(--text);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.readings dd.hint {
+  grid-column: 1 / -1;
+  color: var(--quiet);
+  font: 400 0.85rem var(--text);
+  text-align: left;
+}
+.stale {
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  background: var(--warn);
+  color: var(--warn-ink);
+}
+.webcam {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+}
+.calls {
+  display: grid;
+  gap: 0.5rem;
+}
+.calls .action {
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 52px;
+}
+.calls small {
+  font: 400 0.95rem var(--text);
+}
+.metar code {
+  display: block;
+  padding: 0.6rem;
+  border-left: 4px solid var(--sky);
+  background: #f2f4f8;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+.buttons {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 0.5rem;
+}
+.buttons .action {
+  justify-content: center;
+  min-height: 52px;
+  text-align: center;
+}
+.settings {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: -0.5rem;
+  color: var(--navy);
+}
+.settings[aria-current='page'] {
+  color: var(--sky);
+}
+.metar h3 {
+  margin: 1.25rem 0 0.4rem;
+  color: var(--heading);
+  font: 600 1.05rem var(--display);
+}
+
+/* Phones show one aircraft page at a time. */
+.split[data-selected='yes'] .split-list,
+.split[data-selected='no'] .split-detail {
+  display: none;
+}
+.row[aria-current='page'] {
+  background: #e6f6fd;
+  box-shadow: inset 4px 0 var(--sky);
+  padding-left: 0.6rem;
+}
+
+/* Tablets and laptops: two columns in either orientation. */
+@media (min-width: 46rem) {
+  :root {
+    --page: 64rem;
+  }
+  .columns,
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .split[data-selected] .split-list,
+  .split[data-selected] .split-detail {
+    display: block;
+  }
+  .split-detail {
+    position: sticky;
+    top: 1rem;
+  }
+  /* The bar only runs to the screen edge in the left column. */
+  .split-detail h1::before {
+    max-width: 1rem;
+  }
+}

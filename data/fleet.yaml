@@ -1,0 +1,144 @@
+# All club aircraft.
+# documentsUrl: any https link. For the club cloud, paste the folder's internal
+# link, never a public share link (this repository is public).
+# weighing: from the latest weighing report. A second person checks every change.
+
+- registration: D-ELHW
+  type: Cirrus SR20 G6
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Cirrus%20SR20%20G6%20-%20D-ELHW
+  websiteUrl: https://edfz.de/flugzeuge/d-elhw-cirrus-sr20-g6/
+  pate: Hermann Kuhn
+  weighing: # from the club's mass and balance sheet, confirmed by the owner
+    date: '2021-01-07'
+    emptyMassKg: 958.9
+    armM: 3.598
+    maxTakeoffKg: 1428.8
+
+- registration: D-EQBK
+  type: Aquila A211 GX
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211%20GX%20-%20D-EQBK
+  websiteUrl: https://edfz.de/flugzeuge/d-eqbk-aquila-a211gx-100-ps-bj-2018/
+  pate: Konrad Puchalski
+  weighing:
+    date: '2017-12-06'
+    emptyMassKg: 521.7
+    armM: 0.455
+    maxTakeoffKg: 750
+
+- registration: D-EQRS
+  type: Aquila A211i
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211i%20-%20D-EQRS
+  websiteUrl: https://edfz.de/flugzeuge/d-eqrs-aquila-211i/
+  pate: Wolfgang Dane
+  weighing: # report names TC-UHT: same aircraft, confirmed by the owner
+    date: '2025-12-17'
+    emptyMassKg: 525.1
+    armM: 0.440
+    maxTakeoffKg: 750
+
+- registration: D-ETIK
+  type: Piper PA-28-161 Warrior III
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Piper%20P28A-161%20-%20D-ETIK
+  websiteUrl: https://edfz.de/flugzeuge/d-etik-piper-pa-28-161-warrior-iii/
+  pate: Markus Weismüller
+  weighing:
+    date: '2014-01-15'
+    emptyMassKg: 688.8
+    armM: 2.146
+    maxTakeoffKg: 1107
+
+- registration: D-EUKS
+  type: Aquila A211 GX
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211%20GX%20-%20D-EUKS
+  websiteUrl: https://edfz.de/flugzeuge/d-euks-aquila-a211-gx/
+  pate: Aline Bischer
+  weighing:
+    date: '2022-08-23'
+    emptyMassKg: 525.9
+    armM: 0.461
+    maxTakeoffKg: 750
+
+- registration: D-EUMZ
+  type: Cirrus SR20 G1
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Cirrus%20SR20%20-%20D-EUMZ
+  websiteUrl: https://edfz.de/flugzeuge/d-eumz/
+  pate: Hermann Kuhn
+  weighing:
+    date: '2022-11-25'
+    emptyMassKg: 971.0
+    armM: 3.582
+    maxTakeoffKg: 1361
+
+- registration: D-EUPS
+  type: Robin DR 401
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Robin%20DR400-180%20-%20D-EUPS
+  websiteUrl: https://edfz.de/flugzeuge/d-eups-robin-dr-401/
+  pate: Peter Schott
+  weighing:
+    date: '2021-05-31'
+    emptyMassKg: 652.22
+    armM: 0.356
+    maxTakeoffKg: 1100
+
+- registration: D-EWER
+  type: Aquila A210
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A210%20-%20D-EWER
+  websiteUrl: https://edfz.de/flugzeuge/d-eclu-katana-da-20-a1/
+  pate: Lars Kauzmann
+  weighing:
+    date: '2020-11-03'
+    emptyMassKg: 519.0
+    armM: 0.438
+    maxTakeoffKg: 750
+
+- registration: D-EZHS
+  type: Aquila A211i
+  category: motor
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211i%20-%20D-EZHS
+  websiteUrl: https://edfz.de/flugzeuge/d-ezhs-aquila-a211i/
+  pate: Alexander Steinhorst
+  weighing:
+    date: '2025-02-27'
+    emptyMassKg: 540.9
+    armM: 0.448
+    maxTakeoffKg: 750
+
+- registration: D-MMZG
+  type: FK9 Mk VI
+  category: ul
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Ultraleicht/Flugzeuge/B%26F%20FK-9%20D-MMZG
+  websiteUrl: https://edfz.de/flugzeuge/d-mmzg-fk9-mk-vi/
+  pate: Jochen Ripper
+  weighing:
+    date: '2024-10-29'
+    emptyMassKg: 351.4
+    armM: 0.324
+    maxTakeoffKg: 600
+
+- registration: D-MMZH
+  type: FK9 Mk VI
+  category: ul
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Ultraleicht/Flugzeuge/B%26F%20FK-9%20D-MMZH
+  websiteUrl: https://edfz.de/flugzeuge/d-mmzh-fk9-mk-vi/
+  pate: Anett Mehler-Bicher
+  weighing:
+    date: '2023-11-21'
+    emptyMassKg: 333.4
+    armM: 0.298
+    maxTakeoffKg: 600
+
+- registration: D-MMZI
+  type: Dynamic WT-9
+  category: ul
+  documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Ultraleicht/Flugzeuge/Dynamic%20WT9%20D-MMZI
+  websiteUrl: null
+  pate: null
+  weighing: null # aircraft not delivered yet

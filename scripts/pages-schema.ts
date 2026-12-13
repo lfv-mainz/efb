@@ -1,0 +1,33 @@
+import { z } from 'zod';
+import { link, personName } from './fields';
+
+const titledLink = z.strictObject({ title: z.string().min(1), url: link });
+
+const contacts = z.strictObject({
+  groups: z.array(
+    z.strictObject({
+      title: z.string().min(1),
+      stand: z.iso.date(),
+      documentsUrl: link,
+      entries: z.array(z.strictObject({ role: z.string().min(1), names: z.array(personName).min(1) })),
+    }),
+  ),
+});
+
+const airport = z.strictObject({
+  address: z.string().min(1),
+  phones: z.array(z.strictObject({ label: z.string().min(1), number: z.string().regex(/^\+[\d -]+$/) })),
+  online: z.array(titledLink),
+  briefing: z.array(titledLink),
+});
+
+const stations = z
+  .array(z.strictObject({ id: z.string().regex(/^[A-Z]{4}$/), name: z.string().min(1) }))
+  .min(1);
+
+export type Contacts = z.infer<typeof contacts>;
+export type Airport = z.infer<typeof airport>;
+
+export const parseContacts = (raw: unknown): Contacts => contacts.parse(raw);
+export const parseAirport = (raw: unknown): Airport => airport.parse(raw);
+export const parseStations = (raw: unknown): z.infer<typeof stations> => stations.parse(raw);

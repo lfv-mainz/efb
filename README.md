@@ -1,0 +1,45 @@
+# LFV Mainz EFB
+
+Installable web app for pilots of the Luftfahrtverein Mainz.
+
+**All data and results are estimates only, not for proper flight planning.**
+The flight manual and official sources are authoritative.
+
+## Run locally
+
+    npm install
+    npm run dev        # development server
+    npm test           # unit tests
+    npm run e2e        # browser tests (first: npx playwright install chromium webkit)
+
+## Change data
+
+| What | File |
+|---|---|
+| Aircraft, document links, Paten | `data/fleet.yaml` |
+| Contact names and roles | `data/contacts.yaml` |
+| Airport phones and links | `data/airport.yaml` |
+
+Make changes in a pull request. A second person checks them against the source
+document before merging. This repository is public: **no private phone numbers,
+e-mail addresses, passwords or source documents.** Local copies of documents
+belong in `docs-private/`, which is ignored by Git.
+
+## Publish
+
+A push to `main` runs the tests and deploys to GitHub Pages. In the repository
+settings set Pages > Source to "GitHub Actions" and the custom domain to
+`efb.lfv-mainz.cloud`, with a DNS CNAME record pointing to `lfv-mainz.github.io`. Until then the app is at `lfv-mainz.github.io/efb/`.
+
+## METAR
+
+Stations are listed in `data/metar.yaml`; pilots can hide any of them under Einstellungen.
+`.github/workflows/metar.yml` fetches them shortly after each publication, between 06:00 and
+20:00 German time, and replaces the single file on the `metar-data` branch. GitHub may
+start it late, and switches schedules off after 60 days without repository activity
+(re-enable it under Actions). Locally: `npx tsx scripts/fetch-metar.ts public/metar.json --always`.
+
+## Install on iPhone or iPad
+
+Open the address in Safari, tap Teilen, then "Zum Home-Bildschirm". Open it once
+with a connection; after that it works offline.

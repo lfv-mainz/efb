@@ -1,0 +1,40 @@
+name: METAR
+
+on:
+  schedule:
+    # UTC, matched to publication: EDDF, EDFH and EDFM report at :20 and :50 and arrive within
+    # about 7 minutes (:28, :58). ETOU reports at :55 and arrives about 20 minutes later (:18).
+    # The hours cover summer and winter; the script checks German time.
+    - cron: '18,28,58 3-19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metar
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: mkdir -p "$RUNNER_TEMP/metar"
+      - run: npx tsx scripts/fetch-metar.ts "$RUNNER_TEMP/metar/metar.json"
+        if: github.event_name == 'schedule'
+      - run: npx tsx scripts/fetch-metar.ts "$RUNNER_TEMP/metar/metar.json" --always
+        if: github.event_name == 'workflow_dispatch'
+      - name: Publish to the data branch
+        run: |
+          cd "$RUNNER_TEMP/metar"
+          [ -f metar.json ] || exit 0
+          git init -q -b metar-data
+          git add metar.json
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com \
+            commit -qm "chore: update METAR"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" metar-data

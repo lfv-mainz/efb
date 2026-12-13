@@ -1,0 +1,41 @@
+# Names and roles only. Phone numbers and e-mail addresses stay in the club cloud,
+# because this repository and the app are public.
+groups:
+  - title: Motorflug
+    stand: '2026-11-01'
+    documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=%2FMotorflug
+    entries:
+      - role: Beisitzer Motorflug
+        names: [Ralf Schwöll]
+      - role: Referent Motorflug
+        names: [Walter Baaz]
+      - role: Flugzeugwarte Echo
+        names: [Wolfgang Dane, Jan Gilla, Peter Schott, Markus Weismüller]
+      - role: Abrechnungswesen
+        names: [Karin Zimmek, Siegrun Negrich]
+      - role: Lizenzen und Medical
+        names: [Robin Naundorf, Heiko Schmitt]
+      - role: Avionik-Update
+        names: [Dave Balzer]
+      - role: Headsets und E-Geräte
+        names: [Thomas Hertkens]
+      - role: Hallenpate (Hallen 1-3)
+        names: [Florian Korallus]
+      - role: Schleppmaxe und Starthilfe
+        names: [Wolf-Dietrich v. Issendorff]
+  - title: Ultraleicht
+    stand: '2024-11-10'
+    documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=%2FUltraleicht%2FOrganisation
+    entries:
+      - role: 1. Vorsitzende
+        names: [Natalie Schleutermann]
+      - role: UL-Referent
+        names: [Renate Langer]
+      - role: UL-Beisitzer
+        names: [Frank Mehler]
+      - role: Flugzeugwarte UL
+        names: [Jörg Gerhard, Jürgen Lehmann]
+      - role: ELT
+        names: [Robert Hausleitner]
+      - role: Garmin
+        names: [Peter Doelker]
