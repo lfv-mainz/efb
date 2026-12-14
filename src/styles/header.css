@@ -75,3 +75,24 @@ header nav {
     font-size: 1.3rem;
   }
 }
+
+/* iOS 26 and later blur the top of a home-screen app, over the header, unless a fixed box with a
+   solid colour, the full width and more than 10 px high, sits at the very top. The header keeps
+   below it. Found by others, not documented by Apple: github.com/rexdotsh/ios-pwa-top-blur */
+.top-edge {
+  display: none;
+}
+@supports (-webkit-touch-callout: none) {
+  @media (display-mode: standalone) {
+    .top-edge {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      height: max(12px, env(safe-area-inset-top));
+      background: var(--paper);
+    }
+    header {
+      padding-top: max(12px, env(safe-area-inset-top));
+    }
+  }
+}
