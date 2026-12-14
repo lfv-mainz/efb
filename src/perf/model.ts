@@ -1,8 +1,7 @@
 import type { Cruise } from '../../scripts/cruise-schema';
 import type { Simple } from '../../scripts/tables-schema';
 import { GAL_L } from '../fuelUnits';
-import cruise from '../generated/cruise.json';
-import simple from '../generated/cruise-tables.json';
+import { cruise, cruiseTables } from '../data';
 import { climbSegment, cruiseSettings, densityAltitude, descentSegment, type Segment, type Setting } from './calc';
 import { fixedSettings, flowSettings, rpmSettings, tableClimb, tableSettings } from './simple';
 
@@ -59,8 +58,8 @@ function plain(data: Simple): Model {
 }
 
 export function modelFor(profile: string): Model | undefined {
-  const found = (cruise as unknown as Cruise[]).find((c) => c.profile === profile);
+  const found = cruise.find((c) => c.profile === profile);
   if (found) return aquila(found);
-  const other = (simple as unknown as Simple[]).find((c) => c.profile === profile);
+  const other = cruiseTables.find((c) => c.profile === profile);
   return other && plain(other);
 }

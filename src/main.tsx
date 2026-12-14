@@ -1,3 +1,4 @@
+import './zodSetup';
 import { watchTheme } from './preferences/theme';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';

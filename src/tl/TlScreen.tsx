@@ -1,9 +1,9 @@
-import { PageTitle } from '../PageTitle';
 import { t } from '../i18n';
 import { useEffect } from 'react';
 import type { LoadingProfile } from '../../scripts/loading-schema';
 import { AircraftChips } from '../aircraft/AircraftChips';
-import type { Aircraft } from '../aircraft/fleet';
+import { AircraftTitle } from '../aircraft/AircraftTitle';
+import type { Aircraft } from '../data';
 import { profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
 import { ConditionFields } from './ConditionFields';
 import { Distances } from './Distances';
@@ -14,8 +14,19 @@ import { useSaved, type Conditions, type Masses } from './saved';
 
 const NO_MASSES: Masses = { takeoffKg: '', landingKg: '', fromMb: '' };
 const START: Conditions = {
-  runway: '', otherHeadingDeg: '', otherLengthM: '', otherElevationFt: '', windDirectionDeg: '', windKt: '', gustKt: '', tempC: '', qnhHpa: '',
-  grass: false, wet: false, safety: true, asOf: '',
+  runway: '',
+  otherHeadingDeg: '',
+  otherLengthM: '',
+  otherElevationFt: '',
+  windDirectionDeg: '',
+  windKt: '',
+  gustKt: '',
+  tempC: '',
+  qnhHpa: '',
+  grass: false,
+  wet: false,
+  safety: true,
+  asOf: '',
 };
 
 interface PlannerProps {
@@ -54,7 +65,7 @@ function Planner({ aircraft, type, profile }: PlannerProps) {
 }
 
 export function TlScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration, 'Start/Ldg');
+  const { listed, aircraft } = useAircraft(registration, 'tl');
 
   useEffect(() => {
     if (registration) rememberAircraft(registration);
@@ -68,9 +79,7 @@ export function TlScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <PageTitle title={aircraft.registration} className="callsign">
-        {aircraft.type}
-      </PageTitle>
+      <AircraftTitle aircraft={aircraft} />
       <AircraftChips screen="tl" listed={listed} current={aircraft.registration} />
       {type ? (
         <Planner key={aircraft.registration} aircraft={aircraft} type={type} profile={profile} />

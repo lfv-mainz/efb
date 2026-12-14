@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Cruise } from '../../scripts/cruise-schema';
-import data from '../generated/cruise.json';
+import { cruise as data } from '../data';
 import { climbSegment, cruiseSettings, densityAltitude, descentSegment, isaTempC, tripFor } from './calc';
 
 const of = (id: string) => (data as unknown as Cruise[]).find((c) => c.profile === id)!;
@@ -116,7 +116,9 @@ describe('endurance and range', () => {
   it('takes off taxi fuel, climb, descent and the reserve', () => {
     // 77 - 2 - 4 - 1 - 10 = 60 l, 3 h at 20 l/h.
     expect(tripFor(at75, { climb, descent, fuelL: 77, reserveMin: 30, rules })).toEqual({
-      timeMin: 195, rangeNm: 383, reserveL: 10,
+      timeMin: 195,
+      rangeNm: 383,
+      reserveL: 10,
     });
   });
   it('keeps at least the 7.5 l of the manual for 30 minutes', () => {

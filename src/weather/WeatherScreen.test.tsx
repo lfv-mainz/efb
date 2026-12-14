@@ -64,9 +64,7 @@ describe('WeatherScreen', () => {
     quiet();
     render(<WeatherScreen load={offline} now={at(10)} />);
     expect(
-      await screen.findByText(
-        'Noch keine Wetterdaten. Bitte einmal mit Internetverbindung öffnen.',
-      ),
+      await screen.findByText('Noch keine Wetterdaten. Bitte einmal mit Internetverbindung öffnen.'),
     ).toBeVisible();
   });
 });

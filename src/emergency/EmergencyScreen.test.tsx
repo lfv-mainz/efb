@@ -34,16 +34,27 @@ it('writes out the call with the chosen callsign and the position', () => {
   rememberAircraft('D-EUKS');
   atFinthen();
   render(<EmergencyScreen />);
-  for (const text of ['121,5 MHz', '7700', '7600', 'MAYDAY MAYDAY MAYDAY', 'D-EUKS, Aquila A211 GX', 'bei Flugplatz Mainz-Finthen (EDFZ)', 'Personen an Bord', 'PAN PAN']) {
+  for (const text of [
+    '121,5 MHz',
+    '7700',
+    '7600',
+    'MAYDAY MAYDAY MAYDAY',
+    'D-EUKS, Aquila A211 GX',
+    'bei Flugplatz Mainz-Finthen (EDFZ)',
+    'Personen an Bord',
+    'PAN PAN',
+  ]) {
     expect(inFlight()).toHaveTextContent(text);
   }
 });
 
 it('has 112 first and then the others in notification order', () => {
   render(<EmergencyScreen />);
-  expect(within(onGround()).getAllByRole('link').map((c) => c.getAttribute('href'))).toEqual([
-    'tel:112', 'tel:+4953135480', 'tel:+4961037075500', 'tel:+49251135757', 'tel:+4961315545024',
-  ]);
+  expect(
+    within(onGround())
+      .getAllByRole('link')
+      .map((c) => c.getAttribute('href')),
+  ).toEqual(['tel:112', 'tel:+4953135480', 'tel:+4961037075500', 'tel:+49251135757', 'tel:+4961315545024']);
 });
 
 it('shows the own position on the ground in aviation and in decimal form', () => {
@@ -65,7 +76,10 @@ it('says when there is no position and offers to try again', () => {
 });
 
 it('adds the street address when online, and says that the position was sent for it', async () => {
-  vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => ({ address: { road: 'Am Flugplatz', city: 'Mainz' } }) }));
+  vi.stubGlobal('fetch', async () => ({
+    ok: true,
+    json: async () => ({ address: { road: 'Am Flugplatz', city: 'Mainz' } }),
+  }));
   atFinthen();
   render(<EmergencyScreen />);
   await userEvent.click(lookUp());
@@ -104,7 +118,11 @@ it('asks for a fresh fix, so that standing still does not look like a lost signa
   const coords = { latitude: 49.96853, longitude: 8.14797, accuracy: 8 };
   vi.stubGlobal('navigator', {
     language: 'de-DE',
-    geolocation: { watchPosition: (ok: Success) => (ok({ coords }), 1), getCurrentPosition: (ok: Success) => ok({ coords }), clearWatch: () => {} },
+    geolocation: {
+      watchPosition: (ok: Success) => (ok({ coords }), 1),
+      getCurrentPosition: (ok: Success) => ok({ coords }),
+      clearWatch: () => {},
+    },
   });
   render(<EmergencyScreen />);
   await act(() => vi.advanceTimersByTimeAsync(300_000));
@@ -149,4 +167,12 @@ it('says who reports an accident, and to use the frequency in use first', () => 
   for (const text of ['sofort', 'BFU', 'Ultraleicht', '§ 31c']) expect(onGround()).toHaveTextContent(text);
   expect(onGround()).toHaveTextContent('nach MAYDAY');
   expect(inFlight()).toHaveTextContent('Zuerst auf der benutzten Frequenz');
+});
+
+it('credits OpenStreetMap below the call buttons', () => {
+  atFinthen();
+  render(<EmergencyScreen />);
+  const credit = within(onGround()).getByText(/OpenStreetMap-Mitwirkende/);
+  const last = within(onGround()).getAllByRole('link').at(-1)!;
+  expect(last.compareDocumentPosition(credit) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 });

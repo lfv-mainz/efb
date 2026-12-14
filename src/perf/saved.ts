@@ -1,5 +1,4 @@
-import cruise from '../generated/cruise.json';
-import performance from '../generated/performance.json';
+import { cruise, performance } from '../data';
 
 export interface Flight {
   altitudeFt: string;

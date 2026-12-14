@@ -1,0 +1,142 @@
+/* Three buttons in a row, like the runway choice; the radios stay for keyboard and screen reader. */
+.picker label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 1px solid var(--action);
+  color: var(--heading);
+  font: 600 1rem var(--display);
+  text-align: center;
+  cursor: pointer;
+}
+.picker input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.picker label:has(:checked) {
+  background: var(--action);
+  color: var(--on-action);
+}
+.picker label:has(:focus-visible) {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
+/* The colours pilots know from weather maps; the letters carry the meaning too. */
+.category {
+  margin-left: 0.5rem;
+  padding: 0 0.4rem;
+  color: #ffffff;
+  font-size: 0.8rem;
+  vertical-align: 0.1em;
+}
+.category.vfr {
+  background: #1b6e3c;
+}
+.category.mvfr {
+  background: #1f57c3;
+}
+.category.ifr {
+  background: #b3261e;
+}
+.category.lifr {
+  background: #8e24aa;
+}
+header nav {
+  position: relative;
+}
+header nav a,
+header nav .more {
+  flex: 1;
+}
+header nav .more {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 44px;
+  padding: 0.1rem 0.2rem;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--heading);
+  font: 400 min(0.82rem, 3.4vw) var(--display);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+header nav .more[aria-current] {
+  border-bottom-color: var(--sky);
+}
+.rest {
+  display: none;
+}
+.rest[data-open] {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 14rem;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--paper);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 25%);
+}
+header nav .rest a {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 48px;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+}
+header nav .rest a[aria-current='page'] {
+  background: var(--surface);
+}
+@media (min-width: 46rem) {
+  header nav .more {
+    display: none;
+  }
+  .rest,
+  .rest[data-open] {
+    display: contents;
+  }
+  header nav .rest a {
+    flex: 1;
+    display: grid;
+    justify-content: normal;
+    justify-items: center;
+    align-content: center;
+    gap: 0;
+    padding: 0.1rem 0.2rem;
+    border-bottom: 4px solid transparent;
+    font-size: min(0.82rem, 3.4vw);
+  }
+  header nav .rest a[aria-current='page'] {
+    border-bottom-color: var(--sky);
+    background: none;
+  }
+}
+.coordinates {
+  display: grid;
+  margin-bottom: 0.25rem;
+  color: var(--heading);
+  font: 600 2rem/1.2 var(--display);
+}
+.mayday {
+  margin-bottom: 0.25rem;
+  color: var(--bad);
+  font: 600 1.4rem var(--display);
+}
+.subtitle {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+}
+.address {
+  margin-bottom: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+}

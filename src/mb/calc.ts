@@ -32,6 +32,8 @@ export interface Point {
 export interface Flown extends Point {
   foreM: number;
   aftM: number;
+  /** Mass and centre of gravity are within the limits for this phase of the flight. */
+  within: boolean;
 }
 
 export interface Result {
@@ -66,12 +68,21 @@ export function limitAt(limit: Limit, massKg: number): number {
 }
 
 // Where the seats are is not asked, so each limit is checked with them where it is hardest to meet.
-function centreProblems(profile: LoadingProfile, aft: string, fore: string, { massKg, aftM, foreM }: Flown): string[] {
-  return [
-    ...(aftM > limitAt(profile.cgAftM, massKg) + EPSILON ? [aft] : []),
-    ...(foreM < limitAt(profile.cgForeM, massKg) - EPSILON ? [fore] : []),
-  ];
+type Flight = Omit<Flown, 'within'>;
+
+const tooFarAft = (profile: LoadingProfile, { massKg, aftM }: Flight) =>
+  aftM > limitAt(profile.cgAftM, massKg) + EPSILON;
+const tooFarForward = (profile: LoadingProfile, { massKg, foreM }: Flight) =>
+  foreM < limitAt(profile.cgForeM, massKg) - EPSILON;
+
+function centreProblems(profile: LoadingProfile, aft: string, fore: string, point: Flight): string[] {
+  return [...(tooFarAft(profile, point) ? [aft] : []), ...(tooFarForward(profile, point) ? [fore] : [])];
 }
+
+const judged = (profile: LoadingProfile, point: Flight, maxKg: number): Flown => ({
+  ...point,
+  within: point.massKg <= maxKg + EPSILON && !tooFarAft(profile, point) && !tooFarForward(profile, point),
+});
 
 /** What is left in the two tanks after the trip, for each order in which they might be used. */
 function remaining(main: number, second: number, trip: number): [number, number][] {
@@ -92,7 +103,12 @@ function seatProblems(profile: LoadingProfile, { pilotKg, passengerKg }: Loading
   ];
 }
 
-function weightProblems(profile: LoadingProfile, weighed: Weighed, loading: Loading, { zeroFuel, takeoff, landing }: Omit<Result, 'problems'>): string[] {
+function weightProblems(
+  profile: LoadingProfile,
+  weighed: Weighed,
+  loading: Loading,
+  { zeroFuel, takeoff, landing }: Omit<Result, 'problems'>,
+): string[] {
   const words = t().mb;
   const unit = profile.fuelUnit ?? 'l';
   const { baggageKg, fuelL, fuel2L, tripL } = loading;
@@ -112,8 +128,7 @@ function weightProblems(profile: LoadingProfile, weighed: Weighed, loading: Load
 export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Loading): Result {
   const { pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL } = loading;
   const words = t().mb;
-  const seatArm = (aft: number) =>
-    profile.seatArmForeM + (profile.seatArmAftM - profile.seatArmForeM) * aft;
+  const seatArm = (aft: number) => profile.seatArmForeM + (profile.seatArmAftM - profile.seatArmForeM) * aft;
   const dry = (pilotSeat: number, passengerSeat: number): Part[] => [
     [weighed.emptyMassKg, weighed.armM],
     [pilotKg, seatArm(pilotSeat)],
@@ -125,16 +140,15 @@ export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Lo
     [main * profile.fuelKgPerL, profile.fuelArmM],
     [second * profile.fuelKgPerL, profile.secondTank?.armM ?? 0],
   ];
-  const flown = (states: [number, number][]): Flown => ({
+  const flown = (states: [number, number][]): Flight => ({
     ...point([...dry(loading.pilotSeat, loading.passengerSeat), ...fuel(states[0]!)]),
     foreM: Math.min(...states.map((tanks) => point([...dry(0, 0), ...fuel(tanks)]).armM)),
-    aftM: Math.max(
-      ...states.map((tanks) => point([...dry(1, 1), ...fuel(tanks)]).armM),
-    ),
+    aftM: Math.max(...states.map((tanks) => point([...dry(1, 1), ...fuel(tanks)]).armM)),
   });
   const zeroFuel = point(dry(loading.pilotSeat, loading.passengerSeat));
-  const takeoff = flown([[fuelL, fuel2L]]);
-  const landing = flown(remaining(fuelL, fuel2L, tripL));
+  const takeoff = judged(profile, flown([[fuelL, fuel2L]]), weighed.maxTakeoffKg);
+  const landingMax = Math.min(profile.maxLandingKg, weighed.maxTakeoffKg);
+  const landing = judged(profile, flown(remaining(fuelL, fuel2L, tripL)), landingMax);
 
   const entered = [pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL];
   if (entered.some((value) => !(value >= 0))) {

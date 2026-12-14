@@ -2,9 +2,20 @@ import { expect, it } from 'vitest';
 import { distancesFor, type Kind, type Surface } from './models';
 
 const PAVED: Surface = { grass: false, wet: false, safety: false };
-const at = (profile: string, kind: Kind, pressureAltitudeFt: number, tempC: number, massKg: number, headwindKt = 0, surface = PAVED) =>
-  distancesFor(profile)!.distance(kind, { pressureAltitudeFt, tempC, massKg, headwindKt }, surface);
-const metres = (roll: number, distance: number) => ({ rollM: Math.ceil(roll), distanceM: Math.ceil(distance), plain: null });
+const at = (
+  profile: string,
+  kind: Kind,
+  pressureAltitudeFt: number,
+  tempC: number,
+  massKg: number,
+  headwindKt = 0,
+  surface = PAVED,
+) => distancesFor(profile)!.distance(kind, { pressureAltitudeFt, tempC, massKg, headwindKt }, surface);
+const metres = (roll: number, distance: number) => ({
+  rollM: Math.ceil(roll),
+  distanceM: Math.ceil(distance),
+  plain: null,
+});
 const ft = (roll: number, total: number) => metres(roll * 0.3048, total * 0.3048);
 
 it.each([
@@ -36,16 +47,21 @@ it('takes the wind, grass and wet supplements from the Cirrus pages', () => {
 });
 it('adds the safety supplement and keeps the value without it', () => {
   const found = at('sr20g1', 'takeoff', 0, 0, 1361, 0, { ...PAVED, safety: true });
-  expect(found).toMatchObject({ distanceM: Math.ceil(1848 * 0.3048 * 1.33), plain: { distanceM: Math.ceil(1848 * 0.3048) } });
+  expect(found).toMatchObject({
+    distanceM: Math.ceil(1848 * 0.3048 * 1.33),
+    plain: { distanceM: Math.ceil(1848 * 0.3048) },
+  });
 });
 it('FK9: corrects the sea level figures for altitude, heat and wet grass (p. 5-2, 5-3)', () => {
-  expect(at('fk9-wing', 'takeoff', 0, 15, 600)).toEqual(metres(153, 375));
+  expect(at('fk9-wt', 'takeoff', 0, 15, 600)).toEqual(metres(153, 375));
   // 1000 ft: +10 %; 10 °C above standard there: +10 %.
-  expect(at('fk9-wing', 'takeoff', 1000, 23, 600)).toEqual(metres(153 * 1.1 * 1.1, 375 * 1.1 * 1.1));
-  expect(at('fk9-fuselage', 'landing', 0, 15, 472.5, 0, { ...PAVED, grass: true, wet: true })).toEqual(metres(98 * 1.15, 263 * 1.15));
+  expect(at('fk9-wt', 'takeoff', 1000, 23, 600)).toEqual(metres(153 * 1.1 * 1.1, 375 * 1.1 * 1.1));
+  expect(at('fk9-ft', 'landing', 0, 15, 472.5, 0, { ...PAVED, grass: true, wet: true })).toEqual(
+    metres(98 * 1.15, 263 * 1.15),
+  );
   // Colder than standard earns nothing; the manual names no tailwind figure.
-  expect(at('fk9-wing', 'takeoff', 0, -5, 600)).toEqual(metres(153, 375));
-  expect(at('fk9-wing', 'takeoff', 0, 15, 600, -3)).toHaveProperty('outside');
+  expect(at('fk9-wt', 'takeoff', 0, -5, 600)).toEqual(metres(153, 375));
+  expect(at('fk9-wt', 'takeoff', 0, 15, 600, -3)).toHaveProperty('outside');
 });
 it('DR400: has the landing table, by difference from standard temperature (p. 5-10)', () => {
   expect(distancesFor('dr400')!.has('takeoff')).toBe(false);
@@ -57,7 +73,12 @@ it('PA-28: reads the manual’s worked examples from its graphs, no shorter than
   const takeoff = at('pa28-161', 'takeoff', 1500, 27, 1051) as { rollM: number; distanceM: number };
   const landing = at('pa28-161', 'landing', 2500, 24, 988) as { rollM: number; distanceM: number };
   // Take-off is printed with 15 kt headwind, which is not credited here; the landing without wind.
-  for (const [found, printed] of [[takeoff.rollM, 350], [takeoff.distanceM, 640], [landing.rollM, 191], [landing.distanceM, 337]]) {
+  for (const [found, printed] of [
+    [takeoff.rollM, 350],
+    [takeoff.distanceM, 640],
+    [landing.rollM, 191],
+    [landing.distanceM, 337],
+  ]) {
     expect(found).toBeGreaterThanOrEqual(printed!);
   }
   expect(takeoff.distanceM).toBeLessThan(800);

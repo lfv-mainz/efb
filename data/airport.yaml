@@ -7,6 +7,7 @@ phones:
   - label: Verein
     short: Verein
     number: +49 6131 55450-24
+    emergency: true
 online:
   - title: Reservierungssystem
     short: Buchen
@@ -41,3 +42,9 @@ briefing:
     short: IFR
     icon: gauge
     url: https://edfz.de/flugplatz/pilot-briefing/ifr-an-und-abfluege/
+# Mainz-Finthen: aerodrome chart of 16 DEC 2021 as published on edfz.de, concrete runway
+# (the grass runway beside it is 074/254, also 1000 m).
+# The elevation is not on that chart; 760 ft is from ourairports.com.
+runways:
+  - { id: '07', label: EDFZ 07, headingDeg: 72, lengthM: 1000, elevationFt: 760 }
+  - { id: '25', label: EDFZ 25, headingDeg: 252, lengthM: 1000, elevationFt: 760 }

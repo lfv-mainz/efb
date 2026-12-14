@@ -10,22 +10,23 @@ import { Results } from './Results';
 import { EMPTY, useSavedInputs } from './savedInputs';
 import { toLoading } from './toLoading';
 
-// Only the fields this aircraft has a place for.
+// Only the fields this aircraft has a place for, with their labels.
 const fieldsFor = (profile: LoadingProfile) => {
+  const words = t().mb;
+  const unit = unitName(profile.fuelUnit ?? 'l');
   const two = Boolean(profile.secondTank);
+  const rear = profile.rearArmM !== undefined;
   return [
-    { key: 'pilotKg', label: 'pilot', shown: true },
-    { key: 'passengerKg', label: 'passenger', shown: true },
-    { key: 'rearLeftKg', label: 'rearLeft', shown: profile.rearArmM !== undefined },
-    { key: 'rearRightKg', label: 'rearRight', shown: profile.rearArmM !== undefined },
-    { key: 'baggageKg', label: 'baggage', shown: true },
-    { key: 'fuelL', label: two ? 'mainFuel' : 'fuel', shown: true },
-    { key: 'fuel2L', label: 'secondFuel', shown: two },
-    { key: 'tripL', label: 'trip', shown: true },
+    { key: 'pilotKg', label: words.pilot, shown: true },
+    { key: 'passengerKg', label: words.passenger, shown: true },
+    { key: 'rearLeftKg', label: words.rearLeft, shown: rear },
+    { key: 'rearRightKg', label: words.rearRight, shown: rear },
+    { key: 'baggageKg', label: words.baggage, shown: true },
+    { key: 'fuelL', label: two ? words.mainFuel : words.fuel(unit), shown: true },
+    { key: 'fuel2L', label: words.secondFuel, shown: two },
+    { key: 'tripL', label: words.trip(unit), shown: true },
   ] as const;
 };
-
-type PlainLabel = 'pilot' | 'passenger' | 'rearLeft' | 'rearRight' | 'baggage' | 'mainFuel' | 'secondFuel';
 
 interface Props {
   registration: string;
@@ -43,18 +44,20 @@ export function Calculator({ registration, profile, weighed }: Props) {
     <div className="columns">
       <div>
         <div className="fields">
-          {fieldsFor(profile).filter((f) => f.shown).map(({ key, label }) => (
-            <label key={key}>
-              {key === 'fuelL' && !profile.secondTank ? t().mb.fuel(unitName(unit)) : key === 'tripL' ? t().mb.trip(unitName(unit)) : t().mb[label as PlainLabel]}
-              <input
-                type="text"
-                inputMode="decimal"
-                autoComplete="off"
-                value={text[key]}
-                onChange={(event) => setText({ ...text, [key]: event.target.value })}
-              />
-            </label>
-          ))}
+          {fieldsFor(profile)
+            .filter((f) => f.shown)
+            .map(({ key, label }) => (
+              <label key={key}>
+                {label}
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  autoComplete="off"
+                  value={text[key]}
+                  onChange={(event) => setText({ ...text, [key]: event.target.value })}
+                />
+              </label>
+            ))}
         </div>
         <div className="buttons">
           <button
@@ -71,9 +74,7 @@ export function Calculator({ registration, profile, weighed }: Props) {
       <div>
         <Results result={result} hasPilot={loading.pilotKg > 0} weighed={weighed} />
         <Envelope profile={profile} weighed={weighed} result={result} />
-        <p className="hint">{profile.emptyFromClubSheet
-            ? t().mb.noteUnweighed(profile.source, day(weighed.date))
-            : t().mb.note(profile.source, day(weighed.date))}</p>
+        <p className="hint">{t().mb.note(profile.source, day(weighed.date))}</p>
         <Remarks profile={profile} />
       </div>
     </div>

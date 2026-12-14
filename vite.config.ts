@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 const icon = (size: number, purpose = 'any') => ({
@@ -10,10 +10,36 @@ const icon = (size: number, purpose = 'any') => ({
   purpose,
 });
 
+// Only the hosts the app talks to. Built pages only: the dev server needs inline scripts.
+const metarOrigin = process.env.VITE_METAR_URL ? ` ${new URL(process.env.VITE_METAR_URL).origin}` : '';
+const POLICY = [
+  "default-src 'self'",
+  `connect-src 'self' https://api.brightsky.dev https://nominatim.openstreetmap.org${metarOrigin}`,
+  "img-src 'self' data: https://www.yr.no https://edfz.de",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'none'",
+].join('; ');
+
+const contentSecurityPolicy: Plugin = {
+  name: 'content-security-policy',
+  apply: 'build',
+  transformIndexHtml: () => [
+    {
+      tag: 'meta',
+      attrs: { 'http-equiv': 'Content-Security-Policy', content: POLICY },
+      injectTo: 'head-prepend',
+    },
+  ],
+};
+
 export default defineConfig({
   base: process.env.BASE_PATH ?? '/',
   plugins: [
     react(),
+    contentSecurityPolicy,
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['apple-touch-icon.png'],

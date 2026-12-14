@@ -1,12 +1,18 @@
 import { useEffect } from 'react';
 import type { SpeedSheet } from '../../scripts/speeds-schema';
 import { AircraftChips } from '../aircraft/AircraftChips';
-import { rememberAircraft, useAircraft } from '../aircraft/selection';
+import { AircraftTitle } from '../aircraft/AircraftTitle';
+import { rememberAircraft, sheetFor, useAircraft } from '../aircraft/selection';
 import { fromData, t } from '../i18n';
-import { PageTitle } from '../PageTitle';
-import { sheetFor } from './sheets';
 
-const REFERENCE = [['vx', 'Vx'], ['vy', 'Vy'], ['vfe', 'Vfe'], ['vs0', 'Vs0'], ['va', 'Va'], ['vne', 'Vne']] as const;
+const REFERENCE = [
+  ['vx', 'Vx'],
+  ['vy', 'Vy'],
+  ['vfe', 'Vfe'],
+  ['vs0', 'Vs0'],
+  ['va', 'Va'],
+  ['vne', 'Vne'],
+] as const;
 
 function Sheet({ sheet }: { sheet: SpeedSheet }) {
   const words = t().speeds;
@@ -56,14 +62,16 @@ function Sheet({ sheet }: { sheet: SpeedSheet }) {
           </tbody>
         </table>
         {sheet.remark && <p className="notice">{words[sheet.remark]}</p>}
-        <p className="hint">{sheet.basis === 'manual' ? words.manualSource(sheet.source) : words.source(sheet.source)}</p>
+        <p className="hint">
+          {sheet.basis === 'manual' ? words.manualSource(sheet.source) : words.source(sheet.source)}
+        </p>
       </div>
     </div>
   );
 }
 
 export function SpeedsScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration, 'Speeds');
+  const { listed, aircraft } = useAircraft(registration, 'speeds');
 
   useEffect(() => {
     if (registration) rememberAircraft(registration);
@@ -76,9 +84,7 @@ export function SpeedsScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <PageTitle title={aircraft.registration} className="callsign">
-        {aircraft.type}
-      </PageTitle>
+      <AircraftTitle aircraft={aircraft} />
       <AircraftChips screen="speeds" listed={listed} current={aircraft.registration} />
       {sheet ? <Sheet sheet={sheet} /> : <p>{t().speeds.unavailable}</p>}
     </>

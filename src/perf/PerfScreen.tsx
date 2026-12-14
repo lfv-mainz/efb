@@ -1,9 +1,9 @@
 import { useEffect } from 'react';
 import { AircraftChips } from '../aircraft/AircraftChips';
+import { AircraftTitle } from '../aircraft/AircraftTitle';
 import { fuelUnitFor, profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
 import { unitSuffix } from '../fuelUnits';
 import { t } from '../i18n';
-import { PageTitle } from '../PageTitle';
 import { useSaved } from '../tl/saved';
 import { evaluate } from './evaluate';
 import { modelFor, type Model } from './model';
@@ -50,7 +50,7 @@ function Planner({ registration, usableFuelL, hasMb, model }: PlannerProps) {
 }
 
 export function PerfScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration, 'Leistung');
+  const { listed, aircraft } = useAircraft(registration, 'perf');
 
   useEffect(() => {
     if (registration) rememberAircraft(registration);
@@ -66,9 +66,7 @@ export function PerfScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <PageTitle title={aircraft.registration} className="callsign">
-        {aircraft.type}
-      </PageTitle>
+      <AircraftTitle aircraft={aircraft} />
       <AircraftChips screen="leistung" listed={listed} current={aircraft.registration} />
       {model && usableFuelL !== undefined ? (
         <Planner

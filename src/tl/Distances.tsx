@@ -40,7 +40,9 @@ export function Distances({ evaluation }: { evaluation: Evaluation }) {
       {evaluation.pressure && (
         <p className="pressure">
           <strong>{t().tl.pressure(Math.round(evaluation.pressure.altitudeFt))}</strong>
-          <span className="hint">{t().tl.pressureFrom(Math.round(evaluation.pressure.elevationFt), evaluation.pressure.qnhHpa)}</span>
+          <span className="hint">
+            {t().tl.pressureFrom(Math.round(evaluation.pressure.elevationFt), evaluation.pressure.qnhHpa)}
+          </span>
         </p>
       )}
       <table className="distances">

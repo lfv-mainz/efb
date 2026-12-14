@@ -1,0 +1,45 @@
+/* The emergency page: one view at a time on a phone, both side by side when there is room. */
+.views {
+  grid-template-columns: repeat(2, 1fr);
+}
+.view h2 {
+  display: none;
+}
+.view:not([data-active]) {
+  display: none;
+}
+@media (min-width: 46rem) {
+  .views {
+    display: none;
+  }
+  .view h2,
+  .view:not([data-active]) {
+    display: block;
+  }
+}
+.script {
+  margin-block: 0.25rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1.15rem;
+}
+.script li {
+  padding-block: 0.2rem;
+}
+/* The smallest phones: a little smaller, so that "Flugleitung" still fits its tile. */
+@media (max-width: 374px) {
+  .tile {
+    font-size: 0.55rem;
+  }
+}
+.envelope .seats {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+/* The number beside its label on a wide call button. */
+.dial {
+  margin-left: 0.5rem;
+  font-family: var(--text);
+  font-weight: 400;
+  white-space: nowrap;
+}

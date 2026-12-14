@@ -75,3 +75,11 @@ test('keeps the speeds page within 320 px', async ({ page }) => {
   await expect(page.getByRole('table', { name: 'Traffic pattern' })).toBeVisible();
   expect(await overflow(page)).toBe(0);
 });
+
+// D-MMZG has every button: documents, website and the calculators.
+test('keeps the aircraft page within 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 600 });
+  await open(page, '#/steckbrief/D-MMZG');
+  await expect(page.getByRole('link', { name: 'Documents' })).toBeVisible();
+  expect(await overflow(page)).toBe(0);
+});

@@ -1,6 +1,22 @@
 export const de = {
-  nav: { weather: 'Wetter', airport: 'Flugplatz', mb: 'M&B', tl: 'Start/Ldg', perf: 'Leistung', speeds: 'Speeds', contacts: 'Kontakte', settings: 'Einstellungen', info: 'Info', more: 'Mehr' },
-  header: { settings: 'Einstellungen', refresh: 'Aktualisieren', refreshWaiting: 'Aktualisieren, neue Version verfügbar' },
+  nav: {
+    weather: 'Wetter',
+    airport: 'Flugplatz',
+    mb: 'M&B',
+    tl: 'Start/Ldg',
+    perf: 'Leistung',
+    speeds: 'Speeds',
+    aircraft: 'Flugzeuge',
+    contacts: 'Kontakte',
+    settings: 'Einstellungen',
+    info: 'Info',
+    more: 'Mehr',
+  },
+  header: {
+    settings: 'Einstellungen',
+    refresh: 'Aktualisieren',
+    refreshWaiting: 'Aktualisieren, neue Version verfügbar',
+  },
   footer:
     'Haftungsausschluss: Alle Angaben ohne Gewähr und nicht für die Flugplanung bestimmt. Keine Haftung für Richtigkeit, Vollständigkeit und Aktualität. Die Nutzung erfolgt auf eigene Verantwortung. Maßgeblich sind das Flughandbuch und die amtlichen Quellen.',
   disclaimer: {
@@ -8,7 +24,12 @@ export const de = {
     text: 'Alle Daten und Ergebnisse sind nur Schätzwerte und nicht für die Flugplanung geeignet. Maßgeblich sind das Flughandbuch und die amtlichen Quellen.',
     accept: 'Verstanden',
   },
-  zoom: { shrink: 'Verkleinern', enlarge: 'Vergrößern', close: 'Schließen', open: (name: string) => `${name} vergrößern` },
+  zoom: {
+    shrink: 'Verkleinern',
+    enlarge: 'Vergrößern',
+    close: 'Schließen',
+    open: (name: string) => `${name} vergrößern`,
+  },
   call: (label: string) => `${label} anrufen`,
   contacts: {
     subtitle: 'LFV Mainz am Flugplatz Mainz-Finthen',
@@ -23,7 +44,8 @@ export const de = {
     askAddress: 'Für die Straße wird der Standort an OpenStreetMap gesendet. Einmal bestätigen.',
     lookUp: 'Adresse nachschlagen',
     flightPlanNote: 'AIS und SAR: nach MAYDAY, Außenlandung oder mit Flugplan die Landung melden, sonst wird gesucht.',
-    reporting: 'Unfall oder schwere Störung sofort melden: der Pilot an die BFU. Ultraleicht und andere Luftsportgeräte: an den Beauftragten nach § 31c LuftVG (DAeC, DULV).',
+    reporting:
+      'Unfall oder schwere Störung sofort melden: der Pilot an die BFU. Ultraleicht und andere Luftsportgeräte: an den Beauftragten nach § 31c LuftVG (DAeC, DULV).',
     oldPosition: (minutes: number) => `Standort ist ${minutes} min alt – nicht aktuell`,
     fillStation: 'Langen Information (oder gerufene Station)',
     fillCallsign: '… Rufzeichen und Muster',
@@ -57,6 +79,17 @@ export const de = {
     notFound: 'Flugzeug nicht gefunden',
     noneSelected: 'Keine Flugzeuge ausgewählt',
     noneWithCharts: 'Keine Flugzeuge mit Diagrammen ausgewählt',
+    about: (registration: string) => `Steckbrief ${registration}`,
+    category: 'Kategorie',
+    categories: { motor: 'Motorflugzeug', ul: 'Ultraleichtflugzeug' },
+    pate: 'Pate',
+    weighed: 'Gewogen am',
+    emptyMass: 'Leermasse',
+    emptyArm: 'Hebelarm leer',
+    maxTakeoff: 'Höchstabflugmasse',
+    documents: 'Unterlagen',
+    website: 'Webseite',
+    documentsNote: 'Unterlagen brauchen eine Verbindung und die Anmeldung an der Vereinscloud.',
   },
   mb: {
     rearLeft: 'Hinten links (kg)',
@@ -69,8 +102,6 @@ export const de = {
     secondFuelOver: (litres: string) => `Flächentanks über ${litres} l`,
     zeroFuelOver: (kg: number) => `Ohne Kraftstoff über ${kg} kg`,
     normalCategory: 'Nur Kategorie Normal geprüft, nicht Utility.',
-    noteUnweighed: (source: string, date: string) =>
-      `Nur zur Abschätzung. Maßgeblich sind ${source} und ein Wägebericht; die Leermasse stammt aus der Tabelle des Vereins (Stand ${date}). Angezeigt für Sitze in Mittelstellung; Kraftstoff zum Anlassen und Rollen ist nicht abgezogen.`,
     densityNotFromManual: 'Kraftstoffdichte 0,72 kg/l steht nicht im Handbuch.',
     pilot: 'Pilot (kg)',
     passenger: 'Passagier (kg)',
@@ -150,9 +181,12 @@ export const de = {
     noTakeoffData: 'keine Daten (Ergänzung E-614 fehlt)',
     tableNote: (manual: string, pages: string, supplementsGiven: boolean) =>
       `Nur zur Abschätzung: ${manual}, Seiten ${pages}${supplementsGiven ? ', mit den Zuschlägen für Wind und Piste von dort' : ''}. Nasse befestigte Piste bei der Landung mindestens +15 %; Sicherheit Start × 1,33, Landung × 1,43. Neigung, Schnee, weicher Boden und hohes Gras sind nicht eingerechnet. Maßgeblich ist das Flughandbuch.`,
-    readFromGraphs: 'Aus den Diagrammen eines Scans abgemessen und nicht von einer zweiten Person geprüft. Gegenwind wird nicht angerechnet. Für Gras und nasse Bahn nennt das Handbuch keine Werte: allgemeine Zuschläge.',
-    airConditioner: 'Nicht eingerechnet: mit eingeschalteter Klimaanlage beim Start +92 m Rollstrecke und +122 m bis 15 m.',
-    sampleManual: 'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Vor Nutzung mit den Unterlagen des Flugzeugs abgleichen.',
+    readFromGraphs:
+      'Aus den Diagrammen eines Scans abgemessen und nicht von einer zweiten Person geprüft. Gegenwind wird nicht angerechnet. Für Gras und nasse Bahn nennt das Handbuch keine Werte: allgemeine Zuschläge.',
+    airConditioner:
+      'Nicht eingerechnet: mit eingeschalteter Klimaanlage beim Start +92 m Rollstrecke und +122 m bis 15 m.',
+    sampleManual:
+      'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Vor Nutzung mit den Unterlagen des Flugzeugs abgleichen.',
     outsideChart: 'außerhalb des Diagramms',
     groundRoll: 'Rollstrecke',
     over15: 'über 15 m',
@@ -185,8 +219,10 @@ export const de = {
     va: 'Manövergeschwindigkeit',
     vne: 'nie überschreiten',
     vneAtAltitude: 'Vne über 7500 ft nur 205 km/h.',
-    sampleManual: 'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Vor Nutzung mit den Unterlagen des Flugzeugs abgleichen.',
-    manualSource: (manual: string) => `Aus dem Flughandbuch: ${manual}. Keine Platzrunde der Flugschule. Zur Erinnerung; maßgeblich ist das Flughandbuch.`,
+    sampleManual:
+      'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Vor Nutzung mit den Unterlagen des Flugzeugs abgleichen.',
+    manualSource: (manual: string) =>
+      `Aus dem Flughandbuch: ${manual}. Keine Platzrunde der Flugschule. Zur Erinnerung; maßgeblich ist das Flughandbuch.`,
     levelOff: 'Platzrundenhöhe',
     joining: 'Einflug Platzrunde',
     downwind: 'Gegenanflug',
@@ -222,26 +258,33 @@ export const de = {
     belowField: 'Reiseflughöhe liegt unter der Platzhöhe',
     ready: (kg: number) => `Bei ${kg} kg und Windstille`,
     pressure: (ft: number) => `Druckhöhe ${ft} ft`,
-    conditions: (density: string, isa: string, field: number) => `Dichtehöhe ${density} ft, ISA ${isa} °C, Platz-Druckhöhe ${field} ft`,
+    conditions: (density: string, isa: string, field: number) =>
+      `Dichtehöhe ${density} ft, ISA ${isa} °C, Platz-Druckhöhe ${field} ft`,
     cruise: 'Reiseflug',
     power: 'Leistung',
     rpm: 'U/min',
     mp: 'inHg',
     flow: (unit: string) => `${unit}/h`,
     ktas: 'KTAS',
-    tableHint: 'Aus den Tabellen des Handbuchs: Gemisch nach Handbuch, 2600 lb (1179 kg), 2500 U/min, mit Radverkleidungen; ohne sie 10 KTAS bis 10 % weniger.',
-    fixedHint: 'Werte des Handbuchs für Standardatmosphäre (ISA) bei 600 kg; in anderen Höhen und Temperaturen weichen sie ab.',
+    tableHint:
+      'Aus den Tabellen des Handbuchs: Gemisch nach Handbuch, 2600 lb (1179 kg), 2500 U/min, mit Radverkleidungen; ohne sie 10 KTAS bis 10 % weniger.',
+    fixedHint:
+      'Werte des Handbuchs für Standardatmosphäre (ISA) bei 600 kg; in anderen Höhen und Temperaturen weichen sie ab.',
     tableClimbHint: (percent: number) =>
       `Steigen: Vollgas bei Höchstmasse, je angefangene 10 °C über ISA + ${percent} %. Sinkflug ist wie Reiseflug gerechnet.`,
-    climbFromGraph: 'Steigflug aus dem Diagramm eines Scans abgemessen, mit 10 % Zuschlag, und nicht von einer zweiten Person geprüft.',
+    climbFromGraph:
+      'Steigflug aus dem Diagramm eines Scans abgemessen, mit 10 % Zuschlag, und nicht von einer zweiten Person geprüft.',
     noClimb: 'Steigflug ist nicht eingerechnet. Entsprechend mehr Reserve einplanen.',
-    rpmHint: 'Aus den Tabellen des Handbuchs bei 1043 kg: 55 und 65 % mit dem Gemisch für sparsamsten Verbrauch, 75 % für beste Leistung.',
+    rpmHint:
+      'Aus den Tabellen des Handbuchs bei 1043 kg: 55 und 65 % mit dem Gemisch für sparsamsten Verbrauch, 75 % für beste Leistung.',
     simpleEnduranceHint: (taxi: string | null, minutes: string) =>
       `Flugzeit vom Start bis zur Landung, bei Windstille. ${taxi ? `Abgezogen: ${taxi} Anlassen und Rollen, ` : 'Anlassen und Rollen sind nicht abgezogen. Abgezogen: '}Steigflug soweit angegeben und ${minutes} min Reserve.`,
     flowHint: 'Aus der Tabelle des Handbuchs bei 600 kg und 5500 U/min, nach Verbrauch, ohne Temperaturkorrektur.',
-    sampleManual: 'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Der Tankinhalt (70, 95 oder 120 l ausfliegbar) ist am Flugzeug zu prüfen.',
+    sampleManual:
+      'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Der Tankinhalt (70, 95 oder 120 l ausfliegbar) ist am Flugzeug zu prüfen.',
     noSetting: 'Für diese Höhe und Temperatur nennt das Flughandbuch keine Leistungseinstellung.',
-    cruiseHint: 'Nicht aufgeführte Einstellungen gibt es laut Handbuch in dieser Höhe nicht. „–“: außerhalb des Diagramms.',
+    cruiseHint:
+      'Nicht aufgeführte Einstellungen gibt es laut Handbuch in dieser Höhe nicht. „–“: außerhalb des Diagramms.',
     noEco: '* ohne ECO-Modus',
     lowIndication: 'Die Verbrauchsanzeige zeigt laut Handbuch generell zu wenig.',
     fairings: (percent: number) => `Ohne Radverkleidungen bis ${percent} % weniger Leistung.`,
@@ -265,7 +308,8 @@ export const de = {
     speedUpTo: (kias: number, ft: number) => `${kias} KIAS bis ${ft} ft`,
     descentHint: (kias: number, rate: number, rpm: number, mp: number) =>
       `Sinken: ${kias} KIAS, ${rate} ft/min, ${rpm} U/min, ca. ${mp} inHg.`,
-    source: (manual: string, pages: string) => `Nur zur Abschätzung. Maßgeblich ist das Flughandbuch: ${manual}, Seiten ${pages}.`,
+    source: (manual: string, pages: string) =>
+      `Nur zur Abschätzung. Maßgeblich ist das Flughandbuch: ${manual}, Seiten ${pages}.`,
     unavailable: 'Leistungsdaten noch nicht verfügbar',
   },
   weather: {
@@ -317,7 +361,10 @@ export const de = {
     device: 'Wie das Gerät',
     light: 'Hell',
     dark: 'Dunkel',
-    aircraft: 'Flugzeuge',
+    privacy: 'Datenschutz',
+    addressLookup: 'Notfall: Standort für die Straßenadresse an OpenStreetMap senden',
+    planes: 'Motorflugzeuge',
+    microlights: 'Ultraleichtflugzeuge',
     noData: 'noch keine Daten',
     stations: 'METAR-Stationen',
   },

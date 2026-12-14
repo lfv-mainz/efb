@@ -19,11 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        # The push below passes the token itself; no other step gets it.
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 26
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: mkdir -p "$RUNNER_TEMP/metar"
       - run: npx tsx scripts/fetch-metar.ts "$RUNNER_TEMP/metar/metar.json"
         if: github.event_name == 'schedule'

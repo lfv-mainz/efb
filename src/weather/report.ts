@@ -3,9 +3,7 @@ import { isOld, minutesSince } from '../time';
 
 const KMH_PER_KNOT = 1.852;
 
-const measure = z
-  .object({ value: z.number(), station: z.string(), distanceM: z.number() })
-  .nullable();
+const measure = z.object({ value: z.number(), station: z.string(), distanceM: z.number() }).nullable();
 
 export const reportSchema = z.object({
   observedAt: z.iso.datetime({ offset: true }),
@@ -51,8 +49,7 @@ function read({ weather, sources }: Response, field: Field): Measure {
   return { value, station, distanceM: source.distance };
 }
 
-const toKnots = (m: Measure): Measure =>
-  m && { ...m, value: Math.round(m.value / KMH_PER_KNOT) };
+const toKnots = (m: Measure): Measure => m && { ...m, value: Math.round(m.value / KMH_PER_KNOT) };
 
 export function parseBrightSky(json: unknown, fetchedAt: Date): WeatherReport {
   const data = response.parse(json);
@@ -68,7 +65,6 @@ export function parseBrightSky(json: unknown, fetchedAt: Date): WeatherReport {
   };
 }
 
-export const ageMinutes = (report: WeatherReport, now: Date): number =>
-  minutesSince(report.observedAt, now);
+export const ageMinutes = (report: WeatherReport, now: Date): number => minutesSince(report.observedAt, now);
 
 export const isStale = (report: WeatherReport, now: Date): boolean => isOld(report.observedAt, now);

@@ -1,9 +1,9 @@
 import { t } from '../i18n';
 import { useEffect, useRef } from 'react';
-import type { Aircraft } from './fleet';
+import type { Aircraft } from '../data';
 
 interface Props {
-  screen: 'mb' | 'tl' | 'leistung' | 'speeds';
+  screen: 'mb' | 'tl' | 'leistung' | 'speeds' | 'steckbrief';
   listed: Aircraft[];
   current: string;
 }

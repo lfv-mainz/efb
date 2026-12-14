@@ -23,7 +23,9 @@ it('follows the phone unless the pilot picks a theme', () => {
 it('keeps the picked theme whatever the phone says', async () => {
   phonePrefersDark(false);
   render(<SettingsScreen />);
-  expect(within(screen.getByRole('group', { name: 'Darstellung' })).getByRole('radio', { name: 'Wie das Gerät' })).toBeChecked();
+  expect(
+    within(screen.getByRole('group', { name: 'Darstellung' })).getByRole('radio', { name: 'Wie das Gerät' }),
+  ).toBeChecked();
   await userEvent.click(screen.getByRole('radio', { name: 'Dunkel' }));
   expect(theme()).toBe('dark');
   applyTheme();

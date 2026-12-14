@@ -47,7 +47,12 @@ export function Prefill({ registration, profile, weighed, masses, onMasses, cond
     <>
       <div className="buttons">
         {profile && <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().tl.copyMb} onClick={takeMasses} />}
-        <TransferButton icon="weather" short={t().tl.copyWeatherShort} title={t().tl.copyWeather} onClick={() => void takeWeather()} />
+        <TransferButton
+          icon="weather"
+          short={t().tl.copyWeatherShort}
+          title={t().tl.copyWeather}
+          onClick={() => void takeWeather()}
+        />
       </div>
       {empty && <p className="hint">{t().tl.noLoading}</p>}
       {refused.length > 0 && <p className="notice">{t().tl.notTaken(refused.join(', '))}</p>}

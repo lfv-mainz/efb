@@ -20,6 +20,8 @@ const aircraft = z.strictObject({
   documentsUrl: link.nullable(),
   websiteUrl: link.nullable(),
   pate: personName.nullable(),
+  /** Which figures apply: the id in the loading, distance, cruise and speed files. */
+  dataType: z.string().min(1),
   weighing: weighing.nullable(),
   /** Keeps an aircraft's M&B, distances, performance and speeds off the pages, whatever data there is. */
   withoutFigures: z.boolean().optional(),

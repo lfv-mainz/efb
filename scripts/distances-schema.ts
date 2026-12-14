@@ -1,12 +1,16 @@
 import { z } from 'zod';
+import { rising } from './rising';
 
 const positive = z.number().positive();
-const ascending = z.array(z.number()).min(2).refine((v) => v.every((x, i) => i === 0 || x > v[i - 1]!), 'must rise');
+const ascending = z.array(z.number()).min(2).refine(rising, 'values out of order');
 const supplement = z.strictObject({ percent: z.number().min(0), of: z.enum(['roll', 'all']) });
 
 const rules = {
   /** [headwind kt, factor], starting at no wind; beyond the last point no further credit. */
-  headwind: z.array(z.tuple([z.number().min(0), positive])).min(1),
+  headwind: z
+    .array(z.tuple([z.number().min(0), positive]))
+    .min(1)
+    .refine((points) => rising(points.map(([kt]) => kt)), 'wind speeds out of order'),
   tailwind: z.strictObject({ percentPer2Kt: positive, maxKt: positive }).nullable(),
   grass: supplement,
   wetGrass: supplement,
@@ -14,7 +18,10 @@ const rules = {
 };
 
 const cells = z.array(z.array(positive.nullable())).min(2);
-const masses = z.array(z.strictObject({ kg: positive, roll: cells, total: cells })).min(1);
+const masses = z
+  .array(z.strictObject({ kg: positive, roll: cells, total: cells }))
+  .min(1)
+  .refine((list) => rising(list.map((m) => m.kg)), 'masses out of order');
 const table = z.strictObject({
   ...rules,
   kind: z.literal('table'),
@@ -41,8 +48,6 @@ const distance = z.discriminatedUnion('kind', [table, factors]);
 const entry = z
   .strictObject({
     profiles: z.array(z.string().min(1)).min(1),
-    // Only for an aircraft without a weighing, which no loading profile names yet.
-    registrations: z.array(z.string()).optional(),
     manual: z.string().min(1),
     remark: z.enum(['airConditioner', 'sampleManual', 'readFromGraphs']).optional(),
     pages: z.string().regex(/^5-\d+/),

@@ -1,0 +1,121 @@
+/* Tablets and laptops: two columns in either orientation. */
+@media (min-width: 46rem) {
+  :root {
+    --page: 64rem;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+}
+.meteogram img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 782 / 391;
+}
+
+/* Compact spacing: pilots read this on a phone, often in a hurry. */
+main {
+  padding-block: 0.5rem;
+}
+h1 {
+  font-size: 1.3rem;
+}
+h2 {
+  margin: 0.9rem 0 0.35rem;
+  font-size: 1.1rem;
+}
+main p {
+  margin: 0.35rem 0;
+}
+.hint {
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.title h2 {
+  flex: 1;
+  margin: 0;
+}
+section > .title {
+  margin-block: 0.6rem 0.25rem;
+}
+.title button {
+  padding-inline: 0.75rem;
+  font-size: 0.9rem;
+}
+.webcam {
+  margin-top: 0.25rem;
+}
+.brand {
+  padding-block: 0.15rem;
+  gap: 0.5rem;
+}
+.brand img {
+  height: 2rem;
+}
+.brand span {
+  padding-left: 0;
+  font-size: 0.95rem;
+}
+header nav a {
+  gap: 0;
+  min-height: 44px;
+  padding-block: 0.1rem;
+  font-size: min(0.82rem, 3.4vw);
+}
+header nav svg {
+  width: 20px;
+  height: 20px;
+}
+.emergency svg {
+  width: 30px;
+  height: 30px;
+}
+.metar h3 {
+  margin: 0.7rem 0 0.2rem;
+  font-size: 0.95rem;
+}
+.metar code {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.metar p {
+  margin: 0.15rem 0;
+}
+.readings dd:not(.hint) {
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+/* The narrowest phones (320 px). */
+@media (max-width: 22rem) {
+}
+.webcam-frame {
+  position: relative;
+  min-height: 52px;
+}
+.webcam-frame .reload {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.5rem;
+  justify-content: center;
+  width: 44px;
+  padding: 0;
+  background: var(--action);
+}
+@media (min-width: 46rem) {
+  .brand img {
+    height: 3.25rem;
+  }
+  .brand span {
+    font-size: 1.15rem;
+  }
+  /* Both columns start on the same line. */
+  .columns > div > :first-child,
+  .columns > div > section:first-child > h2 {
+    margin-top: 0;
+  }
+}

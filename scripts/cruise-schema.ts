@@ -15,7 +15,10 @@ const setting = z.strictObject({
   name: z.string().min(1),
   /** From this pressure altitude on the manual shades the setting "No ECO Mode". */
   noEcoFromFt: z.number().min(0).optional(),
-  rows: z.array(row).min(2).refine((rows) => rising(rows.map((r) => r[0])), 'altitudes out of order'),
+  rows: z
+    .array(row)
+    .min(2)
+    .refine((rows) => rising(rows.map((r) => r[0])), 'altitudes out of order'),
 });
 
 const power = z.strictObject({

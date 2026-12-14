@@ -1,0 +1,28 @@
+/* Dark: the same blocks on a dark ground. */
+:root[data-theme='dark'] {
+  --paper: #12141c;
+  --surface: #1c1f2b;
+  --ink: #e4e6ee;
+  --heading: #dbe2ff;
+  --quiet: #a3a9ba;
+  --line: #2f3342;
+  --field-line: #4a5066;
+  --action: #2c45a3;
+  --bad: #ff8a80;
+  --good: #6fd394;
+  --good-bg: #16301f;
+  --bad-bg: #3a1c1a;
+  color-scheme: dark;
+}
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0.75rem 0;
+  padding: 0;
+  border: 0;
+}
+.picker legend {
+  margin-bottom: 0.35rem;
+  color: var(--heading);
+  font: 600 1.05rem var(--display);
+}

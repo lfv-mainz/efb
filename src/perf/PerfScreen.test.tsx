@@ -8,7 +8,9 @@ const type = (name: RegExp, value: string) => userEvent.type(box(name), value);
 const table = (name: string) => screen.getByRole('table', { name });
 const row = (name: string, start: string) => within(table(name)).getByRole('row', { name: new RegExp(`^${start}`) });
 const cells = (name: string, start: string) =>
-  within(row(name, start)).getAllByRole('cell').map((cell) => cell.textContent);
+  within(row(name, start))
+    .getAllByRole('cell')
+    .map((cell) => cell.textContent);
 const enterFlight = async (altitude = '4500', temp = '10') => {
   await type(/Reiseflughöhe/, altitude);
   await type(/QNH/, '1013');
@@ -19,7 +21,6 @@ const saveLoading = (fuelL: string) =>
     'efb.mb.loading.v1.D-EWER',
     JSON.stringify({ pilotKg: '80', passengerKg: '', baggageKg: '', fuelL, tripL: '' }),
   );
-
 
 it('says what is missing before it shows a number', async () => {
   render(<PerfScreen registration="D-EWER" />);
@@ -94,7 +95,11 @@ it('shows climb and descent from the departure elevation', async () => {
   render(<PerfScreen registration="D-EWER" />);
   expect(box(/Platzhöhe/)).toHaveValue('760');
   await enterFlight();
-  expect(cells('Steig- und Sinkflug', 'Steigflug')).toEqual([expect.stringMatching(/^\d+$/), '3,9', expect.any(String)]);
+  expect(cells('Steig- und Sinkflug', 'Steigflug')).toEqual([
+    expect.stringMatching(/^\d+$/),
+    '3,9',
+    expect.any(String),
+  ]);
   expect(row('Steig- und Sinkflug', 'Sinkflug')).toBeInTheDocument();
 });
 

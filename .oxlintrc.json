@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    // Loading on mount and starting the position watch set state in an effect on purpose.
+    "react/set-state-in-effect": "off"
+  },
+  "overrides": [{ "files": ["**/*.test.{ts,tsx}"], "rules": { "react/jsx-key": "off" } }],
+  "ignorePatterns": ["dist", "src/generated"]
+}

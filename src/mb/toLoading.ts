@@ -1,12 +1,10 @@
 import { toLitres, type FuelUnit } from '../fuelUnits';
 import type { Loading } from './calc';
+import { toNumber } from '../number';
 import type { Inputs } from './savedInputs';
 
 // The pilot is not asked: both seats count as in the middle of their travel.
 const SEAT_MIDDLE = 0.5;
-
-/** Empty means zero; anything that is not a number becomes NaN and is reported. */
-export const toNumber = (text: string) => (text.trim() === '' ? 0 : Number(text.trim().replace(',', '.')));
 
 // Added up for the calculation; a negative weight must not disappear in the sum.
 const together = (...weights: number[]) =>

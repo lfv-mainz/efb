@@ -54,7 +54,10 @@ it('D-EUMZ: shows the performance page in US gallons, flows as in the handbook',
   expect(screen.getByText(/Ausfliegbar höchstens 56 US gal\./)).toBeVisible();
   const cruise = screen.getByRole('table', { name: 'Reiseflug' });
   expect(within(cruise).getByRole('columnheader', { name: 'gal/h' })).toBeVisible();
-  const flows = within(cruise).getAllByRole('row').slice(1).map((row) => Number(row.children[3]!.textContent!.replace(',', '.')));
+  const flows = within(cruise)
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => Number(row.children[3]!.textContent!.replace(',', '.')));
   expect(Math.max(...flows)).toBeLessThan(17);
   expect(screen.getByRole('columnheader', { name: 'Reserve gal' })).toBeVisible();
   expect(screen.getByRole('columnheader', { name: 'gal' })).toBeVisible();

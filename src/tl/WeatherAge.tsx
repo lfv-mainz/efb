@@ -4,7 +4,8 @@ import { locale } from '../i18n/language';
 import { isOld } from '../time';
 import { useNow } from '../useNow';
 
-const day = (date: Date) => new Intl.DateTimeFormat(locale(), { day: '2-digit', month: '2-digit', timeZone: 'UTC' }).format(date);
+const day = (date: Date) =>
+  new Intl.DateTimeFormat(locale(), { day: '2-digit', month: '2-digit', timeZone: 'UTC' }).format(date);
 
 /** Says when the weather values are from, loudly once they are old. */
 export function WeatherAge({ asOf, onClear }: { asOf: string; onClear: () => void }) {

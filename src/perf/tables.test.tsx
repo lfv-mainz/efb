@@ -46,7 +46,7 @@ it('PA-28: climbs as its graph shows, matching the manual’s example, p. 5-18',
   expect(modelFor('pa28-161')!.climb(0, 6000, 5)!.timeMin).toBeCloseTo(13.4 * 1.25, 5);
 });
 it('FK9: the three settings of the manual, at any altitude', () => {
-  expect(at('fk9-wing', 2000, 11).map((s) => [s.name, s.rpm, s.fuelLph, s.ktas, s.mpInHg])).toEqual([
+  expect(at('fk9-wt', 2000, 11).map((s) => [s.name, s.rpm, s.fuelLph, s.ktas, s.mpInHg])).toEqual([
     ['55 %', 4300, 14.5, 86, null],
     ['65 %', 4800, 17.5, 100, null],
     ['75 %', 5000, 19, 103, null],
@@ -89,9 +89,18 @@ it('shows climb but no descent for the SR20', async () => {
 it('lists every aircraft with performance data', () => {
   render(<PerfScreen />);
   const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
-  expect(chips.map((c) => c.textContent)).toEqual(
-    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH'],
-  );
+  expect(chips.map((c) => c.textContent)).toEqual([
+    'D-ELHW',
+    'D-EQBK',
+    'D-EQRS',
+    'D-ETIK',
+    'D-EUKS',
+    'D-EUMZ',
+    'D-EWER',
+    'D-EZHS',
+    'D-MMZG',
+    'D-MMZH',
+  ]);
 });
 it('PA-28: reads rpm and speed from the three cruise tables, p. 5-19 to 5-21', () => {
   expect(at('pa28-161', 4000, 7).map((s) => [s.name, s.rpm, s.ktas, s.mpInHg])).toEqual([
@@ -119,7 +128,9 @@ it('D-MMZI: has no performance figures for now', () => {
 it('D-EZHS: shows the engine RPM alone, without the propeller’s', async () => {
   render(<PerfScreen registration="D-EZHS" />);
   await flight();
-  const rows = within(screen.getByRole('table', { name: 'Reiseflug' })).getAllByRole('row').slice(1);
+  const rows = within(screen.getByRole('table', { name: 'Reiseflug' }))
+    .getAllByRole('row')
+    .slice(1);
   expect(rows.length).toBeGreaterThan(0);
   for (const row of rows) expect(row.children[1]!.textContent).toMatch(/^\d{4}$/);
 });

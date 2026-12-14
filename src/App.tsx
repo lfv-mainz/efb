@@ -1,6 +1,7 @@
+import { AircraftScreen } from './aircraft/AircraftScreen';
 import { useLanguage } from './i18n/language';
 import { t } from './i18n';
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect } from 'react';
 import { OfflineStart } from './pwa/OfflineStart';
 import { RefreshButton } from './pwa/RefreshButton';
 import { Footer } from './Footer';
@@ -17,7 +18,7 @@ import { PerfScreen } from './perf/PerfScreen';
 import { SpeedsScreen } from './speeds/SpeedsScreen';
 import { Disclaimer } from './disclaimer/Disclaimer';
 import { type Route, useRoute } from './route';
-import { readStored, writeStored } from './storage';
+import { useStored } from './useStored';
 import { WeatherScreen } from './weather/WeatherScreen';
 
 const ACCEPTED_KEY = 'efb.disclaimer.v1';
@@ -27,6 +28,7 @@ function Screen({ route }: { route: Route }) {
   if (route.screen === 'tl') return <TlScreen registration={route.registration} />;
   if (route.screen === 'perf') return <PerfScreen registration={route.registration} />;
   if (route.screen === 'speeds') return <SpeedsScreen registration={route.registration} />;
+  if (route.screen === 'aircraft') return <AircraftScreen registration={route.registration} />;
   if (route.screen === 'airport') return <AirportScreen />;
   if (route.screen === 'contacts') return <ContactsScreen />;
   if (route.screen === 'settings') return <SettingsScreen />;
@@ -63,14 +65,7 @@ export function App() {
     document.documentElement.lang = lang;
   }, [lang]);
   const route = useRoute();
-  const [accepted, setAccepted] = useState(
-    () => readStored(ACCEPTED_KEY, (raw) => raw === true) === true,
-  );
-
-  const accept = () => {
-    writeStored(ACCEPTED_KEY, true);
-    setAccepted(true);
-  };
+  const [accepted, setAccepted] = useStored(ACCEPTED_KEY, (raw) => raw === true, false);
 
   return (
     <Fragment key={lang}>
@@ -94,7 +89,7 @@ export function App() {
               </a>
             </main>
           ) : (
-            <Disclaimer onAccept={accept} />
+            <Disclaimer onAccept={() => setAccepted(true)} />
           )}
         </>
       )}

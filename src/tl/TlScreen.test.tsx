@@ -23,9 +23,19 @@ const saveLoading = (pilot: string) =>
 it('offers only the aircraft whose distances are known', () => {
   render(<TlScreen />);
   const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
-  expect(chips.map((c) => c.textContent)).toEqual(
-    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH'],
-  );
+  expect(chips.map((c) => c.textContent)).toEqual([
+    'D-ELHW',
+    'D-EQBK',
+    'D-EQRS',
+    'D-ETIK',
+    'D-EUKS',
+    'D-EUMZ',
+    'D-EUPS',
+    'D-EWER',
+    'D-EZHS',
+    'D-MMZG',
+    'D-MMZH',
+  ]);
   expect(chips[1]).toHaveAttribute('href', '#/tl/D-EQBK');
 });
 it('says what is missing before it shows a number', () => {
@@ -130,9 +140,14 @@ it('takes over the last known weather when there is no network', async () => {
   localStorage.setItem(
     'efb.weather.v1',
     JSON.stringify({
-      observedAt: '2020-01-01T12:00:00.000Z', fetchedAt: '2020-01-01T12:00:00.000Z',
-      temperatureC: measure(-3.5), dewPointC: null, windDirectionDeg: measure(240), windSpeedKt: measure(9),
-      gustKt: null, pressureMslHpa: measure(1021.4),
+      observedAt: '2020-01-01T12:00:00.000Z',
+      fetchedAt: '2020-01-01T12:00:00.000Z',
+      temperatureC: measure(-3.5),
+      dewPointC: null,
+      windDirectionDeg: measure(240),
+      windSpeedKt: measure(9),
+      gustKt: null,
+      pressureMslHpa: measure(1021.4),
     }),
   );
   vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
@@ -211,7 +226,10 @@ it('labels the two prefill buttons Copy M&B and Copy Wetter', () => {
 it('shows the value from the graph and, on its own row, the value with the safety supplement', async () => {
   render(<TlScreen registration="D-EUKS" />);
   await enterConditions();
-  const metres = (name: string) => [...screen.getByRole('row', { name: new RegExp(`^${name} \\d`) }).textContent!.matchAll(/(\d+) m/g)].map((m) => Number(m[1]));
+  const metres = (name: string) =>
+    [...screen.getByRole('row', { name: new RegExp(`^${name} \\d`) }).textContent!.matchAll(/(\d+) m/g)].map((m) =>
+      Number(m[1]),
+    );
   const plain = metres('Start');
   const safe = metres('Start × 1,33');
   expect(safe[1]! / plain[1]!).toBeCloseTo(1.33, 1);
@@ -249,7 +267,10 @@ it('dates typed weather values, and flags them when they are old, also after reo
 });
 
 it('does not take over a loading that M&B rejects', async () => {
-  localStorage.setItem('efb.mb.loading.v1.D-EUKS', JSON.stringify({ pilotKg: '80', passengerKg: '', baggageKg: '', fuelL: '20', tripL: '30' }));
+  localStorage.setItem(
+    'efb.mb.loading.v1.D-EUKS',
+    JSON.stringify({ pilotKg: '80', passengerKg: '', baggageKg: '', fuelL: '20', tripL: '30' }),
+  );
   render(<TlScreen registration="D-EUKS" />);
   await click('Massen aus M&B übernehmen');
   expect(box(/Startmasse/)).toHaveValue('');

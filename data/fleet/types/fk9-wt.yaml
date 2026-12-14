@@ -1,0 +1,9 @@
+# Fuel tanks in the wings (D-MMZH). Everything else is the same for both FK9s and in shared.yaml.
+loading:
+  <<: *fk9Loading
+  maxBaggageKg: 35
+  fuelArmM: 0.58
+  usableFuelL: 105
+distances: *fk9Distances
+cruiseTable: *fk9Cruise
+speeds: *fk9Speeds

@@ -1,7 +1,7 @@
-import { PageTitle } from '../PageTitle';
 import { t } from '../i18n';
 import { useEffect } from 'react';
 import { AircraftChips } from '../aircraft/AircraftChips';
+import { AircraftTitle } from '../aircraft/AircraftTitle';
 import { profileFor, rememberAircraft, useAircraft } from '../aircraft/selection';
 import { Calculator } from './Calculator';
 
@@ -19,9 +19,7 @@ export function MbScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <PageTitle title={aircraft.registration} className="callsign">
-        {aircraft.type}
-      </PageTitle>
+      <AircraftTitle aircraft={aircraft} />
       <AircraftChips screen="mb" listed={listed} current={aircraft.registration} />
       {profile && aircraft.weighing ? (
         <Calculator

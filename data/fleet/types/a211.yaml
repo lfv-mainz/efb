@@ -1,0 +1,115 @@
+loading:
+  source: Flughandbuch AT01-100C, Rev. A09
+  seatArmForeM: 0.484
+  seatArmAftM: 0.58
+  baggageArmM: 1.3
+  maxBaggageKg: 40
+  fuelArmM: 0.325
+  fuelKgPerL: 0.72
+  usableFuelL: 109.6
+  cgForeM: 0.427
+  cgAftM: 0.523
+  maxLandingKg: 750
+  diagramFromKg: 550 # lower edge of the diagram in the manual
+graphs: *a211Graphs
+cruise:
+  manual: 'Flughandbuch AT01-100C, Rev. A09'
+  massKg: 750
+  fairingsLossPercent: 10
+  lowFuelIndication: false
+  power:
+    page: '5-11'
+    mpPercentPer10C: 3
+    fuelPercentPer10C: 5
+    settings:
+      - name: '55 %'
+        rows:
+          - [0, 1900, 24.6, 14.0]
+          - [2000, 1900, 24.0, 15.0]
+          - [3000, 1900, 23.7, 15.5]
+          - [4000, 1900, 23.3, 16.0]
+          - [5000, 1950, 22.65, 16.5]
+          - [6000, 2000, 22.0, 17.0]
+          - [8000, 2100, 21.0, 18.0]
+          - [10000, 2200, 19.7, 19.0]
+          - [12000, 2260, 18.5, 19.0]
+      - name: '65 %'
+        rows:
+          - [0, 2000, 25.7, 15.6]
+          - [2000, 2000, 24.7, 16.0]
+          - [3000, 2050, 24.0, 16.4]
+          - [4000, 2100, 23.3, 16.8]
+          - [5000, 2150, 23.0, 18.05]
+          - [6000, 2200, 22.7, 19.3]
+          - [8000, 2200, 21.5, 21.5]
+          - [10000, 2260, 20.1, 22.0]
+      - name: '75 %'
+        rows:
+          - [0, 2100, 27.0, 21.0]
+          - [2000, 2200, 25.7, 21.3]
+          - [3000, 2230, 25.0, 21.4]
+          - [4000, 2260, 24.3, 21.5]
+          - [5000, 2260, 23.8, 21.9]
+          - [6000, 2260, 23.3, 22.3]
+          - [8000, 2260, 21.5, 23.0]
+      - name: '85 %'
+        rows:
+          - [0, 2260, 27.7, 24.0]
+          - [2000, 2260, 26.7, 22.0]
+          - [3000, 2260, 26.0, 22.0]
+          - [4000, 2260, 25.2, 22.0]
+      - name: 'MCP'
+        rows:
+          - [0, 2260, 28.0, 26.0]
+          - [2000, 2260, 27.0, 26.0]
+  trueAirspeed:
+    page: '5-10'
+    lines: *tasLines
+    fullThrottle: *fullThrottle
+  densityAltitude:
+    page: '5-10'
+    tempsC: *daTemps
+    pressureAltitudesFt: *daAltitudes
+    values: *daValues
+  climb:
+    page: '5-9'
+    isaStepC: 8
+    percent: 10
+    speedsKias: *climbSpeeds
+    altitudesFt: *climbAltitudes
+    fuelL: *climbFuel
+    timeMin: *climbTime
+    distanceNm: *climbDistance
+  descent:
+    page: '5-14'
+    # Straight lines, no wind, all masses and temperatures; 13000 ft values, linear from 0.
+    speedKias: 121
+    rateFtPerMin: 750
+    rpm: 2000
+    mpInHg: 15
+    altitudesFt: *descentAltitudes
+    fuelL: *descentFuel
+    timeMin: *descentTime
+    distanceNm: *descentDistance
+  fuel:
+    page: '5-12, 5-13'
+    taxiL: 2
+    reserveMin: 30
+    reserveL: 7.5
+  endurance:
+    page: '5-12'
+    # Full-tank endurance graph, [density altitude ft, hours]; used so that no plan reads better.
+    usableFuelL: 109.6
+    curves: *enduranceCurves
+speeds:
+  source: Platzrunde AT01 Aquila, Rev. 1.0 (01.04.2021)
+  reference: *ref
+  pattern: *aquila
+  power:
+    rotate: Max (2300–2385 RPM)
+    cleanUp: 2260 RPM
+    levelOff: 24 inHg · 2050 RPM
+    downwind: ≈ 17 inHg
+    base: ≈ 15 inHg
+    final: Max RPM
+    goAround: Max

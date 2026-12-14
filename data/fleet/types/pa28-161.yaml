@@ -1,0 +1,204 @@
+loading:
+  source: Flughandbuch Piper PA-28-161 (S. 2-4, 6-10)
+  seatArmForeM: 2.04
+  seatArmAftM: 2.04
+  rearArmM: 3.0
+  baggageArmM: 3.63
+  maxBaggageKg: 90
+  fuelArmM: 2.41
+  usableFuelL: 182
+  fuelKgPerL: 0.72
+  # Normal category only.
+  cgForeM: [[885, 2.11], [1107, 2.24]]
+  cgAftM: 2.36
+  maxLandingKg: 1107
+  cautions: [normalCategory]
+distances:
+  # Read on 2026-12-13 from the scanned graphs (Abb. 5-7, 5-9, 5-35, 5-37) by tracing the curves,
+  # plus 3 %. No headwind credit. Tailwind: the steepest guide lines, rounded up. The manual
+  # gives no figures for grass or wet runways; those are general safety supplements.
+  manual: Flughandbuch Piper PA-28-161
+  remark: readFromGraphs
+  pages: '5-12, 5-13, 5-26, 5-27'
+  unit: m
+  crosswindLimitKt: 17
+  takeoff:
+    headwind: [[0, 1]]
+    tailwind: { percentPer2Kt: 15, maxKt: 5 }
+    grass: { percent: 20, of: all }
+    wetGrass: { percent: 30, of: all }
+    wetPaved: { percent: 0, of: all }
+    kind: table
+    temperature: oat
+    tempsC: [0, 10, 20, 30, 36]
+    altitudesFt: [0, 2000, 4000]
+    masses:
+      - kg: 800
+        roll:
+          - [119, 147, 176, 207, 226]
+          - [182, 211, 241, 272, 292]
+          - [246, 274, 304, 334, 351]
+        total:
+          - [220, 250, 285, 322, 345]
+          - [297, 337, 378, 420, 446]
+          - [397, 443, 496, 552, 580]
+      - kg: 900
+        roll:
+          - [150, 186, 223, 262, 287]
+          - [231, 267, 306, 347, 376]
+          - [313, 350, 392, 436, 461]
+        total:
+          - [307, 349, 396, 446, 476]
+          - [412, 466, 519, 572, 604]
+          - [543, 601, 670, 742, 778]
+      - kg: 1000
+        roll:
+          - [194, 239, 287, 338, 370]
+          - [298, 344, 394, 448, 484]
+          - [403, 451, 505, 561, 594]
+        total:
+          - [411, 467, 528, 590, 628]
+          - [548, 615, 681, 747, 788]
+          - [711, 785, 866, 952, 1000]
+      - kg: 1050
+        roll:
+          - [218, 270, 324, 381, 417]
+          - [335, 388, 444, 504, 544]
+          - [455, 508, 567, 628, 665]
+        total:
+          - [466, 530, 597, 665, 706]
+          - [619, 692, 765, 840, 886]
+          - [800, 882, 970, 1063, 1118]
+      - kg: 1107
+        roll:
+          - [247, 305, 367, 433, 474]
+          - [381, 441, 505, 573, 615]
+          - [517, 576, 639, 704, 744]
+        total:
+          - [529, 602, 675, 750, 794]
+          - [699, 779, 861, 946, 998]
+          - [900, 994, 1091, 1193, 1256]
+  landing:
+    headwind: [[0, 1]]
+    tailwind: { percentPer2Kt: 20, maxKt: 5 }
+    grass: { percent: 20, of: all }
+    wetGrass: { percent: 35, of: all }
+    wetPaved: { percent: 15, of: all }
+    kind: table
+    temperature: oat
+    tempsC: [0, 10, 20, 30, 36]
+    altitudesFt: [0, 2000, 4000]
+    masses:
+      - kg: 800
+        roll:
+          - [135, 139, 144, 148, 151]
+          - [144, 148, 153, 159, 163]
+          - [154, 160, 166, 173, 176]
+        total:
+          - [248, 255, 262, 268, 272]
+          - [261, 268, 275, 283, 289]
+          - [275, 283, 294, 305, 310]
+      - kg: 900
+        roll:
+          - [151, 156, 161, 166, 170]
+          - [161, 167, 172, 179, 183]
+          - [173, 180, 187, 195, 199]
+        total:
+          - [277, 285, 293, 301, 306]
+          - [293, 301, 309, 318, 323]
+          - [309, 318, 329, 340, 346]
+      - kg: 1000
+        roll:
+          - [168, 174, 179, 185, 189]
+          - [179, 186, 192, 199, 204]
+          - [193, 200, 208, 216, 221]
+        total:
+          - [308, 316, 325, 334, 339]
+          - [325, 334, 343, 353, 359]
+          - [343, 353, 365, 376, 382]
+      - kg: 1050
+        roll:
+          - [176, 183, 189, 195, 199]
+          - [189, 196, 202, 210, 214]
+          - [203, 211, 219, 227, 232]
+        total:
+          - [323, 332, 341, 351, 356]
+          - [341, 351, 360, 370, 376]
+          - [360, 371, 382, 394, 400]
+      - kg: 1107
+        roll:
+          - [186, 193, 200, 207, 211]
+          - [200, 207, 215, 222, 227]
+          - [215, 223, 232, 240, 245]
+        total:
+          - [341, 350, 360, 370, 376]
+          - [360, 370, 380, 390, 396]
+          - [380, 391, 402, 414, 421]
+cruiseTable:
+  # Typed from the scanned tables (rpm by temperature; speed at the coldest and warmest column).
+  # At 75 % the columns end where the manual gives no speed any more.
+  kind: rpm
+  manual: Flughandbuch Piper PA-28-161
+  pages: '5-18, 5-19, 5-20, 5-21'
+  massKg: 1043
+  # Climb at 1107 kg, read on 2026-12-14 from the graph on page 5-18 (Abb. 5-19) by tracing the
+  # curves at ISA, plus 10 %. The graph's temperature lines give about 25 % per 10 °C above ISA.
+  climbRemark: readFromGraph
+  climbPercent: 25
+  climb:
+    - [0, 0.0, 0.0, 0]
+    - [2000, 3.6, 1.9, 5]
+    - [4000, 7.6, 2.7, 11]
+    - [6000, 13.4, 3.8, 19]
+    - [8000, 20.9, 5.3, 30]
+    - [10000, 31.5, 7.3, 46]
+  settings:
+    - name: '55 %'
+      gph: 7.9
+      blocks:
+        - { altitudeFt: 0, isa: [-15, 0, 10, 20, 30], rpm: [2210, 2250, 2280, 2300, 2330], ktas: [92, 98] }
+        - { altitudeFt: 2000, isa: [-15, 0, 10, 20, 30], rpm: [2260, 2300, 2320, 2350, 2370], ktas: [94, 100] }
+        - { altitudeFt: 4000, isa: [-15, 0, 10, 20, 30], rpm: [2300, 2340, 2370, 2400, 2420], ktas: [96, 102] }
+        - { altitudeFt: 6000, isa: [-15, 0, 10, 20, 30], rpm: [2350, 2390, 2410, 2440, 2460], ktas: [98, 104] }
+        - { altitudeFt: 8000, isa: [-15, 0, 10, 17.5], rpm: [2390, 2430, 2460, 2475], ktas: [100, 104] }
+        - { altitudeFt: 9000, isa: [-15, 0, 8.5], rpm: [2410, 2450, 2480], ktas: [101, 104] }
+        - { altitudeFt: 10000, isa: [-15, 0], rpm: [2430, 2480], ktas: [102, 104] }
+    - name: '65 %'
+      gph: 9.2
+      blocks:
+        - { altitudeFt: 0, isa: [-15, 0, 10, 20, 30], rpm: [2340, 2390, 2420, 2440, 2470], ktas: [100, 106] }
+        - { altitudeFt: 2000, isa: [-15, 0, 10, 20, 30], rpm: [2390, 2440, 2460, 2490, 2520], ktas: [103, 108] }
+        - { altitudeFt: 4000, isa: [-15, 0, 10, 20, 30], rpm: [2440, 2480, 2510, 2540, 2560], ktas: [105, 111] }
+        - { altitudeFt: 6000, isa: [-15, 0, 10, 20, 30], rpm: [2490, 2530, 2560, 2580, 2600], ktas: [107, 113] }
+        - { altitudeFt: 8000, isa: [-15, 0, 10, 17.5], rpm: [2530, 2580, 2610, 2630], ktas: [109, 114] }
+        - { altitudeFt: 9000, isa: [-15, 0, 8.5], rpm: [2560, 2600, 2630], ktas: [110, 114] }
+        - { altitudeFt: 10000, isa: [-15], rpm: [2580], ktas: [112, 112] }
+    - name: '75 %'
+      gph: 11.4
+      blocks:
+        - { altitudeFt: 0, isa: [-15, 0, 10, 20, 30], rpm: [2460, 2510, 2540, 2560, 2590], ktas: [106, 112] }
+        - { altitudeFt: 2000, isa: [-15, 0, 10, 20, 30], rpm: [2510, 2560, 2590, 2620, 2640], ktas: [108, 114] }
+        - { altitudeFt: 3000, isa: [-15, 0, 10, 20], rpm: [2540, 2580, 2610, 2640], ktas: [109, 114] }
+        - { altitudeFt: 4000, isa: [-15, 0, 10], rpm: [2580, 2610, 2640], ktas: [110, 114] }
+        - { altitudeFt: 5000, isa: [-15, 0], rpm: [2590, 2630], ktas: [112, 114] }
+        - { altitudeFt: 6000, isa: [-15], rpm: [2610], ktas: [113, 113] }
+        - { altitudeFt: 7000, isa: [-15], rpm: [2640], ktas: [114, 114] }
+speeds:
+  source: Platzrunde PA28-161, Rev. 1.0 (01.04.2021)
+  reference: { vx: 63, vy: 79, vfe: 103, vs0: 44 }
+  pattern:
+    - { phase: rotate, kt: '55' }
+    - { phase: climb, kt: '75–80' }
+    - { phase: cleanUp, kt: '80', flaps: Eingefahren }
+    - { phase: levelOff }
+    - { phase: downwind, kt: '<103', flaps: 1. Stufe }
+    - { phase: base, kt: '70–80', flaps: 2. Stufe }
+    - { phase: turnFinal, kt: 'min. 70' }
+    - { phase: final, kt: '60–65', flaps: 3. Stufe, note: byWeightAndWind }
+    - { phase: goAround, kt: '75–80', flaps: Eine Stufe weniger }
+  power:
+    rotate: Max (min. 2330 RPM)
+    levelOff: 2300 RPM
+    downwind: 2000 RPM
+    base: ≈ 1500 RPM
+    goAround: Max

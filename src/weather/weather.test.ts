@@ -8,8 +8,7 @@ const fetchedAt = new Date('2026-12-13T11:40:00Z');
 const parse = (json: unknown) => parseBrightSky(json, fetchedAt);
 const report = parse(fixture);
 const withWeather = (patch: object) => ({ ...fixture, weather: { ...fixture.weather, ...patch } });
-const minutesAfterObservation = (min: number) =>
-  new Date(Date.parse(report.observedAt) + min * 60_000);
+const minutesAfterObservation = (min: number) => new Date(Date.parse(report.observedAt) + min * 60_000);
 
 describe('parseBrightSky', () => {
   it('converts km/h to whole knots', () => {
@@ -36,8 +35,7 @@ it.each([
   [61, true],
   [-5, false],
   [-6, true],
-])('age %i min is stale: %s', (min, stale) =>
-  expect(isStale(report, minutesAfterObservation(min))).toBe(stale));
+])('age %i min is stale: %s', (min, stale) => expect(isStale(report, minutesAfterObservation(min))).toBe(stale));
 
 describe('cache', () => {
   it('returns the saved report', () => {

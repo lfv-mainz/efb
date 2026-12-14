@@ -22,9 +22,7 @@ export function inServiceHours(now: Date): boolean {
   return minuteOfDay >= FIRST_MINUTE && minuteOfDay <= LAST_MINUTE;
 }
 
-const response = z
-  .array(z.object({ icaoId: z.string(), obsTime: z.number(), rawOb: z.string().min(1) }))
-  .min(1);
+const response = z.array(z.object({ icaoId: z.string(), obsTime: z.number(), rawOb: z.string().min(1) })).min(1);
 
 /** `ids` also sets the order of the reports. */
 export function toMetarFile(json: unknown, now: Date, ids: string[]): MetarFile {

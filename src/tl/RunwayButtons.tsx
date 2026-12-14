@@ -9,7 +9,12 @@ export function RunwayButtons({ current, onChoose }: { current: string; onChoose
           {t().tl.runway(r.id)}
         </button>
       ))}
-      <button type="button" aria-pressed={current === OTHER} aria-label={t().tl.otherRunway} onClick={() => onChoose(OTHER)}>
+      <button
+        type="button"
+        aria-pressed={current === OTHER}
+        aria-label={t().tl.otherRunway}
+        onClick={() => onChoose(OTHER)}
+      >
         {t().tl.other}
       </button>
     </div>

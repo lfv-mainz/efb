@@ -1,0 +1,293 @@
+/* M&B: aircraft picker, inputs, result and chart. */
+:root {
+  --bad: #b3261e;
+  --good: #1b6e3c;
+  --good-bg: #e3f3e9;
+  --bad-bg: #fbe9e7;
+}
+.chips {
+  display: flex;
+  max-width: none;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+.chips a {
+  display: grid;
+  place-content: center;
+  color: var(--heading);
+  text-decoration: none;
+  flex: none;
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.chips a[aria-current='page'] {
+  background: var(--action);
+  color: #ffffff;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+}
+/* 16 px or more, so that iPhones do not zoom in on focus. */
+.fields input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--field-line);
+  border-radius: 0;
+  font: 600 1.25rem var(--text);
+}
+.results {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 1rem;
+  margin: 0.75rem 0 0.25rem;
+  align-items: baseline;
+}
+.results dd {
+  margin: 0;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--heading);
+  font: 600 1.25rem var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.verdict {
+  padding: 0.1rem 0.6rem;
+  background: var(--surface);
+  font-weight: 600;
+}
+.verdict.good {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.verdict.bad {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+.envelope {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 0.5rem;
+}
+.envelope text {
+  fill: var(--quiet);
+  font: 11px var(--text);
+}
+.envelope .grid {
+  stroke: var(--line);
+}
+.envelope .area {
+  fill: rgb(0 173 239 / 14%);
+  stroke: var(--heading);
+  stroke-width: 1.5;
+}
+.envelope .landing-limit line {
+  stroke: var(--heading);
+  stroke-dasharray: 5 4;
+}
+.envelope .path {
+  stroke: var(--heading);
+  stroke-width: 2;
+}
+.envelope .mark circle {
+  stroke: var(--heading);
+  stroke-width: 2;
+  fill: var(--heading);
+}
+.envelope .landung circle {
+  fill: #ffffff;
+}
+.envelope .mark text {
+  fill: var(--ink);
+  font-weight: 600;
+}
+.envelope .outside circle {
+  stroke: var(--bad);
+  fill: var(--bad);
+}
+.envelope .landung.outside circle {
+  fill: #ffffff;
+}
+/* Cloud base: label and value share a line, the note goes below. */
+/* Small icon tiles with one word; they shrink so that a row fits a phone. */
+.tile {
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.3rem 0.1rem;
+  font-size: 0.68rem;
+  line-height: 1.1;
+  text-align: center;
+}
+.buttons.stacked {
+  grid-template-columns: 1fr;
+}
+.wide.action {
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+}
+/* Old reports fade; the yellow label above says why. */
+.metar code.outdated {
+  border-left-color: var(--line);
+  color: var(--quiet);
+}
+.metar .stale {
+  margin-left: 0;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fields.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.runways {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-block: 0.5rem;
+}
+.runways button {
+  min-height: 44px;
+  border: 1px solid var(--action);
+  background: var(--paper);
+  color: var(--heading);
+  font: 600 1.05rem var(--display);
+  cursor: pointer;
+}
+.runways button[aria-pressed='true'] {
+  background: var(--action);
+  color: var(--on-action);
+}
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+}
+.checks .check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+}
+.check input {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.distances {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.distances th,
+.distances td {
+  padding: 0.35rem 0 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.distances thead th {
+  color: var(--quiet);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+.distances th[scope='row'] {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 400;
+}
+.distances tbody td {
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 1.15rem;
+}
+.distances .good {
+  color: var(--good);
+}
+.distances .bad {
+  color: var(--bad);
+  font-size: 0.9rem;
+}
+.notice {
+  padding: 0.3rem 0.5rem;
+  background: var(--warn);
+  color: var(--warn-ink);
+}
+.flags {
+  display: flex;
+  flex: none;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+.flag {
+  padding: 0 0.35rem;
+  border: 1px solid var(--action);
+  color: var(--heading);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+/* Lines up with the rows that have a checkbox. */
+.row.plain {
+  margin: 0;
+  padding-left: 41.3906px;
+  color: var(--quiet);
+}
+.reserve p {
+  margin: 0.4rem 0 0.15rem;
+  font-size: 0.85rem;
+}
+.reserve.bad p {
+  color: var(--bad);
+  font-weight: 600;
+}
+.runway-bar {
+  position: relative;
+  height: 0.6rem;
+  background: var(--line);
+}
+.runway-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--sky);
+}
+.runway-bar span + span {
+  background: var(--action);
+}
+.reserve.bad .runway-bar span {
+  background: var(--bad);
+}
+.speeds {
+  display: grid;
+  margin: 0.6rem 0 0.25rem;
+  font-size: 0.9rem;
+}
+/* The value from the graph, above the one with the safety supplement. */
+.distances tr.plain th,
+.distances tr.plain td {
+  border-bottom: 0;
+  color: var(--quiet);
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+p.bad {
+  color: var(--bad);
+  font-weight: 600;
+}

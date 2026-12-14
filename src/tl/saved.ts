@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { readStored, writeStored } from '../storage';
+import { useStored } from '../useStored';
 
 export interface Masses {
   takeoffKg: string;
@@ -37,12 +36,7 @@ const shapedLike =
       : null;
 
 export function useSaved<T extends object>(key: string, initial: T) {
-  const [value, setValue] = useState(() => readStored(key, shapedLike(initial)) ?? initial);
-  const update = (patch: Partial<T>) =>
-    setValue((previous) => {
-      const next = { ...previous, ...patch };
-      writeStored(key, next);
-      return next;
-    });
+  const [value, setValue] = useStored(key, shapedLike(initial), initial);
+  const update = (patch: Partial<T>) => setValue((previous) => ({ ...previous, ...patch }));
   return [value, update] as const;
 }

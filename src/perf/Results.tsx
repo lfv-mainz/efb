@@ -21,13 +21,16 @@ const pagesOf = ({ source }: Model) => (source.kind === 'aquila' ? aquilaPages(s
 /** What goes without saying for the manual in question. */
 function cruiseNotes({ source }: Model, plan: Plan): string {
   const words = t().perf;
-  if (source.kind !== 'aquila') return { table: words.tableHint, fixed: words.fixedHint, rpm: words.rpmHint, flow: words.flowHint }[source.kind];
+  if (source.kind !== 'aquila')
+    return { table: words.tableHint, fixed: words.fixedHint, rpm: words.rpmHint, flow: words.flowHint }[source.kind];
   return [
     plan.settings.some((s) => s.noEco) ? `${words.noEco}.` : '',
     words.cruiseHint,
     source.data.lowFuelIndication ? words.lowIndication : '',
     words.fairings(source.data.fairingsLossPercent),
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 function Conditions({ plan }: { plan: Plan }) {
@@ -35,9 +38,7 @@ function Conditions({ plan }: { plan: Plan }) {
   return (
     <p className="pressure">
       <strong>{t().perf.pressure(plan.pressureFt)}</strong>
-      <span className="hint">
-        {t().perf.conditions(density, signed(plan.isaDeviationC), plan.fieldPressureFt)}
-      </span>
+      <span className="hint">{t().perf.conditions(density, signed(plan.isaDeviationC), plan.fieldPressureFt)}</span>
     </p>
   );
 }

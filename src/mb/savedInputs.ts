@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { fuelUnitFor } from '../aircraft/selection';
 import { unitSuffix } from '../fuelUnits';
-import { readStored, writeStored } from '../storage';
+import { readStored } from '../storage';
+import { useStored } from '../useStored';
 
 const KEYS = ['pilotKg', 'passengerKg', 'baggageKg', 'fuelL', 'tripL'] as const;
 
@@ -10,7 +10,16 @@ const LATER = ['rearLeftKg', 'rearRightKg', 'fuel2L'] as const;
 
 export type Inputs = Record<(typeof KEYS)[number] | (typeof LATER)[number], string>;
 
-export const EMPTY: Inputs = { pilotKg: '', passengerKg: '', rearLeftKg: '', rearRightKg: '', baggageKg: '', fuelL: '', fuel2L: '', tripL: '' };
+export const EMPTY: Inputs = {
+  pilotKg: '',
+  passengerKg: '',
+  rearLeftKg: '',
+  rearRightKg: '',
+  baggageKg: '',
+  fuelL: '',
+  fuel2L: '',
+  tripL: '',
+};
 
 // There used to be one field for both rear seats; what was typed there goes to the left one.
 const parseInputs = (raw: unknown): Inputs | null => {
@@ -26,13 +35,4 @@ const keyFor = (registration: string) => `efb.mb.loading.v1.${registration}${uni
 export const readInputs = (registration: string) => readStored(keyFor(registration), parseInputs);
 
 // What was typed stays on this device, separately for each aircraft.
-export function useSavedInputs(registration: string) {
-  const [inputs, setInputs] = useState(() => readInputs(registration) ?? EMPTY);
-
-  const update = (next: Inputs) => {
-    writeStored(keyFor(registration), next);
-    setInputs(next);
-  };
-
-  return [inputs, update] as const;
-}
+export const useSavedInputs = (registration: string) => useStored(keyFor(registration), parseInputs, EMPTY);

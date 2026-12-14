@@ -1,7 +1,10 @@
 import { z } from 'zod';
+import { rising } from './rising';
 
 const positive = z.number().positive();
 const some = z.number().min(0);
+const byAltitude = (rows: { altitudeFt: number }[]) => rising(rows.map((r) => r.altitudeFt));
+const byFirst = (rows: number[][]) => rising(rows.map((r) => r[0]!));
 
 const common = {
   profile: z.string().min(1),
@@ -11,11 +14,26 @@ const common = {
 };
 
 // rpm, manifold pressure, then %power, KTAS and US gal/h at ISA-30, ISA and ISA+30.
-const row = z.tuple([positive, positive, positive, positive, positive, positive, positive, positive, positive, positive, positive]);
+const row = z.tuple([
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+  positive,
+]);
 
 // [altitude ft, minutes, US gal, NM] from sea level, and what to add for every started 10 °C above ISA.
 const climbing = {
-  climb: z.array(z.tuple([some, some, some, some])).min(2),
+  climb: z
+    .array(z.tuple([some, some, some, some]))
+    .min(2)
+    .refine(byFirst, 'altitudes out of order'),
   climbPercent: positive.default(10),
   climbRemark: z.enum(['readFromGraph']).optional(),
 };
@@ -24,7 +42,10 @@ const table = z.strictObject({
   ...common,
   kind: z.literal('table'),
   taxiGal: positive,
-  cruise: z.array(z.strictObject({ altitudeFt: some, rows: z.array(row).min(2) })).min(2),
+  cruise: z
+    .array(z.strictObject({ altitudeFt: some, rows: z.array(row).min(2) }))
+    .min(2)
+    .refine(byAltitude, 'altitudes out of order'),
   ...climbing,
 });
 
@@ -35,8 +56,14 @@ const fixed = z.strictObject({
 });
 
 const block = z
-  .strictObject({ altitudeFt: some, isa: z.array(z.number()).min(1), rpm: z.array(positive).min(1), ktas: z.tuple([positive, positive]) })
-  .refine((b) => b.isa.length === b.rpm.length, 'one rpm for each temperature');
+  .strictObject({
+    altitudeFt: some,
+    isa: z.array(z.number()).min(1),
+    rpm: z.array(positive).min(1),
+    ktas: z.tuple([positive, positive]),
+  })
+  .refine((b) => b.isa.length === b.rpm.length, 'one rpm for each temperature')
+  .refine((b) => rising(b.isa), 'temperatures out of order');
 
 const byRpm = z.strictObject({
   ...common,
@@ -44,18 +71,36 @@ const byRpm = z.strictObject({
   climbPercent: climbing.climbPercent,
   climbRemark: climbing.climbRemark,
   kind: z.literal('rpm'),
-  settings: z.array(z.strictObject({ name: z.string(), gph: positive, blocks: z.array(block).min(2) })).min(1),
+  settings: z
+    .array(
+      z.strictObject({
+        name: z.string(),
+        gph: positive,
+        blocks: z.array(block).min(2).refine(byAltitude, 'altitudes out of order'),
+      }),
+    )
+    .min(1),
 });
 
 const byFlow = z.strictObject({
   ...common,
   kind: z.literal('flow'),
-  registrations: z.array(z.string()).min(1),
   usableFuelL: positive,
   remark: z.enum(['sampleManual']),
   rpm: positive,
   flows: z.array(positive).min(1),
-  blocks: z.array(z.strictObject({ altitudeFt: some, rows: z.array(z.tuple([positive, positive, positive])).min(2) })).min(2),
+  blocks: z
+    .array(
+      z.strictObject({
+        altitudeFt: some,
+        rows: z
+          .array(z.tuple([positive, positive, positive]))
+          .min(2)
+          .refine(byFirst, 'flows out of order'),
+      }),
+    )
+    .min(2)
+    .refine(byAltitude, 'altitudes out of order'),
 });
 
 const entry = z.discriminatedUnion('kind', [table, fixed, byRpm, byFlow]);

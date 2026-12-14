@@ -86,7 +86,11 @@ export function chartDistance(performance: Performance, graph: Graph, kind: Kind
   const entries = graph.rollAndDistance.map((line) => line[from]!);
   if (atWind === null || atWind > entries.at(-1)!) return { outside: t().tl.outsideChart };
   const known = Math.max(atWind, entries[0]!);
-  const other = interpolate(entries, graph.rollAndDistance.map((line) => line[to]!), known);
+  const other = interpolate(
+    entries,
+    graph.rollAndDistance.map((line) => line[to]!),
+    known,
+  );
   const [rollM, distanceM] = kind === 'takeoff' ? [known, other] : [other, known];
   return { rollM: Math.round(rollM), distanceM: Math.round(distanceM) };
 }

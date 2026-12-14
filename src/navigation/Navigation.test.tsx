@@ -6,7 +6,18 @@ import { Navigation } from './Navigation';
 it('gives every tab a decorative icon next to its label', () => {
   render(<Navigation route={{ screen: 'mb', registration: 'D-EUPS' }} />);
   const tabs = screen.getAllByRole('link');
-  expect(tabs.map((tab) => tab.textContent)).toEqual(['Wetter', 'Flugplatz', 'M&B', 'Start/Ldg', 'Leistung', 'Speeds', 'Kontakte', 'Einstellungen', 'Info']);
+  expect(tabs.map((tab) => tab.textContent)).toEqual([
+    'Wetter',
+    'Flugplatz',
+    'M&B',
+    'Start/Ldg',
+    'Leistung',
+    'Speeds',
+    'Flugzeuge',
+    'Kontakte',
+    'Einstellungen',
+    'Info',
+  ]);
   for (const tab of tabs) expect(tab.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
   expect(screen.getByRole('link', { name: 'M&B' })).toHaveAttribute('aria-current', 'page');
 });

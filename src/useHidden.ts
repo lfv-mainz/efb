@@ -1,18 +1,12 @@
-import { useState } from 'react';
-import { readStored, writeStored } from './storage';
+import { useStored } from './useStored';
 
 const parseHidden = (raw: unknown): string[] | null =>
   Array.isArray(raw) && raw.every((item) => typeof item === 'string') ? raw : null;
 
 // Stores what is hidden, not what is shown, so new entries appear by default.
 export function useHidden(key: string) {
-  const [hidden, setHidden] = useState(() => readStored(key, parseHidden) ?? []);
-
-  const toggle = (id: string) => {
-    const next = hidden.includes(id) ? hidden.filter((item) => item !== id) : [...hidden, id];
-    writeStored(key, next);
-    setHidden(next);
-  };
-
+  const [hidden, setHidden] = useStored(key, parseHidden, []);
+  const toggle = (id: string) =>
+    setHidden((before) => (before.includes(id) ? before.filter((item) => item !== id) : [...before, id]));
   return { hidden, toggle };
 }

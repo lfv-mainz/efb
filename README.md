@@ -10,21 +10,16 @@ The flight manual and official sources are authoritative.
     npm install
     npm run dev        # development server
     npm test           # unit tests
+    npm run lint       # linter and formatting; npm run format fixes the latter
     npm run e2e        # browser tests (first: npx playwright install chromium webkit)
 
 ## Change data
 
 | What | File |
 |---|---|
-| Aircraft, document links, who looks after each aircraft (Paten) | `data/fleet.yaml` |
+| Aircraft, document links, Paten, weighing and all figures | `data/fleet/` (see its README) |
 | Contact names and roles | `data/contacts.yaml` |
-| Airport phones and links | `data/airport.yaml` |
-| Mass and balance values per aircraft type (with `data/fleet.yaml` weighing) | `data/loading.yaml` |
-| Take-off and landing graphs, EDFZ runway | `data/performance.yaml` |
-| Cruise, climb, descent, endurance per aircraft type | `data/cruise.yaml` |
-| Cruise and climb of the SR20s, FK9s, PA-28 and WT9 | `data/cruise-tables.yaml` |
-| Take-off and landing tables of the SR20s, FK9s, DR400, PA-28 and WT9 | `data/distances.yaml` |
-| Traffic pattern and reference speeds | `data/speeds.yaml` |
+| Airport phones, links and runway | `data/airport.yaml` |
 
 Make changes in a pull request. A second person checks them against the source
 document before merging. This repository is public: **no private phone numbers,

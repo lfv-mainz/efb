@@ -1,7 +1,5 @@
-import type { DistanceEntry } from '../../scripts/distances-schema';
 import type { Performance } from '../../scripts/performance-schema';
-import tables from '../generated/distances.json';
-import data from '../generated/performance.json';
+import { distanceTables, performance } from '../data';
 import { t } from '../i18n';
 import { chartDistance, SAFETY, withCorrections, type Conditions, type Distance, type Kind } from './calc';
 import { tableDistance } from './tables';
@@ -28,7 +26,6 @@ export interface DistanceModel {
   note: () => string;
 }
 
-const performance = data as unknown as Performance;
 const FOOT_M = 0.3048;
 const up = (value: number) => Math.ceil(Number(value.toFixed(6)));
 // The graph's tailwind lines count the wind in full; taking half as much again is the usual caution.
@@ -58,7 +55,7 @@ function chartModel(profile: string): DistanceModel | undefined {
 }
 
 function tableModel(profile: string): DistanceModel | undefined {
-  const entry = (tables as unknown as DistanceEntry[]).find((x) => x.profiles.includes(profile));
+  const entry = distanceTables.find((x) => x.profiles.includes(profile));
   if (!entry) return undefined;
   const scale = entry.unit === 'ft' ? FOOT_M : 1;
   return {
@@ -77,7 +74,13 @@ function tableModel(profile: string): DistanceModel | undefined {
     maxTailwindKt: null,
     crosswindLimitKt: entry.crosswindLimitKt,
     speedsKias: null,
-    note: () => [t().tl.tableNote(entry.manual, entry.pages, entry.remark !== 'readFromGraphs'), entry.remark ? t().tl[entry.remark] : ''].join(' ').trim(),
+    note: () =>
+      [
+        t().tl.tableNote(entry.manual, entry.pages, entry.remark !== 'readFromGraphs'),
+        entry.remark ? t().tl[entry.remark] : '',
+      ]
+        .join(' ')
+        .trim(),
   };
 }
 

@@ -41,9 +41,7 @@ export function CruiseTable({ settings, unit }: { settings: Setting[]; unit: Fue
             {s.name}
             {s.noEco && ' *'}
           </th>
-          <td>
-            {s.rpm}
-          </td>
+          <td>{s.rpm}</td>
           <td>{s.mpInHg === null ? '–' : fixed(s.mpInHg)}</td>
           <td>{fixed(fromLitres(s.fuelLph, unit))}</td>
           <td>{s.ktas ?? '–'}</td>
@@ -92,20 +90,22 @@ export function SegmentTable({ climb, descent, unit }: SegmentProps) {
   ] as const;
   return (
     <Table name={words.segments} columns={[words.minutes, unit, words.range]}>
-      {rows.filter(([, segment]) => segment !== undefined).map(([name, segment]) => (
-        <tr key={name}>
-          <th scope="row">{name}</th>
-          {segment ? (
-            <>
-              <td>{up(segment.timeMin)}</td>
-              <td>{fixed(up(fromLitres(segment.fuelL, unit) * 10) / 10)}</td>
-              <td>{up(segment.distanceNm)}</td>
-            </>
-          ) : (
-            <td colSpan={3}>{words.aboveChart}</td>
-          )}
-        </tr>
-      ))}
+      {rows
+        .filter(([, segment]) => segment !== undefined)
+        .map(([name, segment]) => (
+          <tr key={name}>
+            <th scope="row">{name}</th>
+            {segment ? (
+              <>
+                <td>{up(segment.timeMin)}</td>
+                <td>{fixed(up(fromLitres(segment.fuelL, unit) * 10) / 10)}</td>
+                <td>{up(segment.distanceNm)}</td>
+              </>
+            ) : (
+              <td colSpan={3}>{words.aboveChart}</td>
+            )}
+          </tr>
+        ))}
     </Table>
   );
 }

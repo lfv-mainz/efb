@@ -6,11 +6,26 @@ const value = (table: string, row: string) =>
   within(within(screen.getByRole('table', { name: table })).getByRole('row', { name: new RegExp(`^${row}`) }))
     .getAllByRole('cell')
     .map((cell) => cell.textContent);
-const chips = () => within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link').map((c) => c.textContent);
+const chips = () =>
+  within(screen.getByRole('navigation', { name: 'Flugzeug' }))
+    .getAllByRole('link')
+    .map((c) => c.textContent);
 
 it('offers only the aircraft with a pattern sheet', () => {
   render(<SpeedsScreen />);
-  expect(chips()).toEqual(['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH']);
+  expect(chips()).toEqual([
+    'D-ELHW',
+    'D-EQBK',
+    'D-EQRS',
+    'D-ETIK',
+    'D-EUKS',
+    'D-EUMZ',
+    'D-EUPS',
+    'D-EWER',
+    'D-EZHS',
+    'D-MMZG',
+    'D-MMZH',
+  ]);
 });
 it('shows the pattern and the reference speeds', () => {
   render(<SpeedsScreen registration="D-EUPS" />);
@@ -42,7 +57,8 @@ it.each(['D-EZHS', 'D-EQRS'])('gives %s the Aquila speeds', (registration) => {
 });
 
 const power = (phase: string) =>
-  within(screen.getByRole('table', { name: 'Platzrunde' })).getByRole('row', { name: new RegExp(`^${phase}`) }).firstChild!.textContent;
+  within(screen.getByRole('table', { name: 'Platzrunde' })).getByRole('row', { name: new RegExp(`^${phase}`) })
+    .firstChild!.textContent;
 
 it.each([
   ['D-EWER', 'Rotieren', 'Max (2200–2260 RPM)'],
@@ -72,12 +88,24 @@ it('gives the D-EWER no reduction to 2260 after take-off', () => {
 const speeds = (table: string, start: string) =>
   within(screen.getByRole('table', { name: table }))
     .getAllByRole('row', { name: new RegExp(`^${start}`) })
-    .map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
+    .map((row) =>
+      within(row)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    );
 
 it('shows the FK9 speeds in km/h, by flap setting, from the manual', () => {
   render(<SpeedsScreen registration="D-MMZG" />);
-  expect(within(screen.getByRole('table', { name: 'Empfohlene Geschwindigkeiten' })).getByRole('columnheader', { name: 'km/h' })).toBeVisible();
-  expect(speeds('Empfohlene Geschwindigkeiten', 'Anflug')).toEqual([['125', 'Stufe 0'], ['115', 'Stufe 1'], ['105', 'Stufe 2']]);
+  expect(
+    within(screen.getByRole('table', { name: 'Empfohlene Geschwindigkeiten' })).getByRole('columnheader', {
+      name: 'km/h',
+    }),
+  ).toBeVisible();
+  expect(speeds('Empfohlene Geschwindigkeiten', 'Anflug')).toEqual([
+    ['125', 'Stufe 0'],
+    ['115', 'Stufe 1'],
+    ['105', 'Stufe 2'],
+  ]);
   expect(speeds('Richtwerte', 'Vne')).toEqual([['230']]);
   expect(screen.getByText(/über 7500 ft nur 205 km\/h/)).toBeVisible();
   expect(screen.getByText(/600 kg/)).toBeVisible();

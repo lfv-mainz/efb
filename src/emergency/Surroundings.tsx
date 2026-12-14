@@ -1,4 +1,4 @@
-import data from '../generated/places.json';
+import { places as data } from '../data';
 import { t } from '../i18n';
 import { number } from '../i18n/format';
 import { nearest } from './nearby';

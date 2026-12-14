@@ -2,8 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import { App } from '../App';
-import airport from '../generated/airport.json';
-import contacts from '../generated/contacts.json';
+import { airport, contacts } from '../data';
 import { writeStored } from '../storage';
 import { en } from './en';
 import { language } from './language';
@@ -33,7 +32,21 @@ it('switches the whole app from the settings and remembers it', async () => {
 });
 
 it('has English for every German label that comes from the data files', () => {
-  const same = new Set(['PPR', 'Cloud', 'VFR', 'AIP', 'IFR', 'BFU', '112', 'ELT', 'LFV Mainz Cloud', 'AIS (DFS)', 'AIS', 'SAR Münster', 'SAR']);
+  const same = new Set([
+    'PPR',
+    'Cloud',
+    'VFR',
+    'AIP',
+    'IFR',
+    'BFU',
+    '112',
+    'ELT',
+    'LFV Mainz Cloud',
+    'AIS (DFS)',
+    'AIS',
+    'SAR Münster',
+    'SAR',
+  ]);
   const labels = [
     ...[...airport.online, ...airport.briefing].flatMap((l) => [l.title, l.short]),
     ...airport.phones.flatMap((p) => [p.label, p.short]),

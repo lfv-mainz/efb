@@ -8,7 +8,11 @@ const titledLink = z.strictObject({
   url: link,
 });
 
-const call = z.strictObject({ label: z.string().min(1), short: z.string().min(1).max(8), number: z.string().regex(/^(112|\+[\d ]+)$/) });
+const call = z.strictObject({
+  label: z.string().min(1),
+  short: z.string().min(1).max(8),
+  number: z.string().regex(/^(112|\+[\d ]+)$/),
+});
 const emergency = z.strictObject({
   calls: z.array(call),
   /** Only of interest after a flight plan was filed. */
@@ -29,14 +33,22 @@ const contacts = z.strictObject({
 
 const airport = z.strictObject({
   address: z.string().min(1),
-  phones: z.array(z.strictObject({ label: z.string().min(1), short: z.string().min(1).max(11), number: z.string().regex(/^\+[\d -]+$/) })),
+  phones: z
+    .array(
+      z.strictObject({
+        label: z.string().min(1),
+        short: z.string().min(1).max(11),
+        number: z.string().regex(/^\+[\d -]+$/),
+        /** Also listed on the emergency page. */
+        emergency: z.boolean().optional(),
+      }),
+    )
+    .refine((phones) => phones.some((p) => p.emergency), 'no phone is marked for the emergency page'),
   online: z.array(titledLink),
   briefing: z.array(titledLink),
 });
 
-const stations = z
-  .array(z.strictObject({ id: z.string().regex(/^[A-Z]{4}$/), name: z.string().min(1) }))
-  .min(1);
+const stations = z.array(z.strictObject({ id: z.string().regex(/^[A-Z]{4}$/), name: z.string().min(1) })).min(1);
 
 export type Contacts = z.infer<typeof contacts>;
 export type Airport = z.infer<typeof airport>;

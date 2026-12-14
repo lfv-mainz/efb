@@ -8,9 +8,7 @@ const METAR_URL: string = import.meta.env.VITE_METAR_URL || `${import.meta.env.B
 
 const schema = z.object({
   fetchedAt: z.iso.datetime(),
-  reports: z.array(
-    z.object({ station: z.string(), raw: z.string(), observedAt: z.iso.datetime() }),
-  ),
+  reports: z.array(z.object({ station: z.string(), raw: z.string(), observedAt: z.iso.datetime() })),
 });
 
 export type MetarFile = z.infer<typeof schema>;
@@ -24,7 +22,6 @@ export async function fetchMetar(fetcher: typeof fetch = fetch): Promise<MetarFi
   return schema.parse(await response.json());
 }
 
-export const loadMetar = (): MetarFile | null =>
-  readStored(KEY, (raw) => schema.safeParse(raw).data ?? null);
+export const loadMetar = (): MetarFile | null => readStored(KEY, (raw) => schema.safeParse(raw).data ?? null);
 
 export const saveMetar = (file: MetarFile): void => writeStored(KEY, file);

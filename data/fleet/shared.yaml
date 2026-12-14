@@ -1,0 +1,212 @@
+# Figures that several types use. A type file refers to them as *name; change them here only.
+shared:
+  aquilaLanding: &aquilaLanding
+    byPressureAltitude:
+      - [408, 428, 448, 469, 489, 510, 531, 553]
+      - [452, 474, 496, 519, 542, 565, 588, 612]
+      - [500, 526, 550, 575, 601, 627, 652, 678]
+      - [556, 583, 611, 639, 667, 696, 724, 753]
+      - [618, 648, 680, 711, 743, 774, 805, 838]
+    byMass:
+      - [410, 404, 398, 392, 386, 380, 374, 369, 363]
+      - [453, 446, 439, 433, 426, 419, 413, 406, 399]
+      - [500, 492, 485, 478, 470, 463, 456, 448, 441]
+      - [553, 545, 537, 529, 520, 510, 500, 492, 483]
+      - [612, 603, 595, 587, 576, 565, 554, 544, 535]
+      - [678, 669, 660, 650, 638, 626, 614, 603, 593]
+      - [753, 741, 729, 717, 705, 694, 682, 670, 659]
+      - [838, 826, 814, 803, 788, 773, 758, 745, 732]
+    headwind:
+      - [359, 318, 277, 246, 222]
+      - [528, 467, 407, 361, 325]
+      - [646, 572, 498, 441, 398]
+      - [744, 659, 574, 508, 459]
+      - [840, 743, 647, 574, 517]
+    tailwind:
+      - [358, 423, 487]
+      - [426, 503, 580]
+      - [512, 604, 695]
+      - [596, 703, 810]
+      - [702, 828, 954]
+    rollAndDistance:
+      - [90, 219]
+      - [120, 291]
+      - [150, 362]
+      - [180, 434]
+      - [210, 506]
+      - [240, 578]
+      - [270, 649]
+      - [300, 721]
+      - [330, 792]
+      - [360, 863]
+      - [391, 935]
+      - [421, 1006]
+      - [451, 1078]
+  tasLines: &tasLines
+    '55 %': [[-1860, 95.5], [10390, 108.0]]
+    '65 %': [[-1870, 104.0], [8990, 115.7]]
+    '75 %': [[-1820, 112.5], [6320, 121.4]]
+    '85 %': [[-2160, 120.5], [3870, 125.9]]
+  fullThrottle: &fullThrottle
+    - [0, 129.0]
+    - [1000, 128.8]
+    - [2000, 128.1]
+    - [3000, 127.0]
+    - [4000, 125.6]
+    - [5000, 123.9]
+    - [6000, 122.0]
+    - [7000, 120.0]
+    - [8000, 118.0]
+    - [9000, 115.7]
+    - [9500, 114.1]
+    - [10000, 111.3]
+    - [10300, 108.0]
+  daTemps: &daTemps [-30, -20, -10, 0, 10, 20, 30, 40]
+  daAltitudes: &daAltitudes [0, 2000, 4000, 6000, 8000, 10000, 12000]
+  daValues: &daValues
+    - [null, null, null, -1840, -610, 570, 1720, 2810]
+    - [null, -1950, -670, 630, 1870, 3040, 4160, 5230]
+    - [-830, 570, 1890, 3140, 4340, 5490, 6590, 7640]
+    - [1750, 3090, 4380, 5620, 6790, 7920, 9010, 10040]
+    - [4290, 5610, 6880, 8100, 9250, 10360, 11420, 12440]
+    - [6830, 8120, 9360, 10560, 11690, 12780, 13830, 14820]
+    - [9350, 10620, 11840, 13020, 14120, 15190, 16230, 17200]
+  climbSpeeds: &climbSpeeds [[5000, 65], [10000, 63], [13000, 61]]
+  climbAltitudes: &climbAltitudes [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000]
+  climbFuel: &climbFuel [0, 0.9, 1.8, 2.7, 3.7, 4.7, 5.8, 6.9, 8.1, 9.4, 10.8, 12.4, 14.2, 16.4]
+  climbTime: &climbTime [0, 1.6, 3.2, 4.9, 6.8, 8.8, 11.0, 13.5, 16.2, 19.4, 23.2, 28.0, 34.0, 41.5]
+  climbDistance: &climbDistance [0, 1.8, 3.6, 5.6, 7.7, 10.0, 12.6, 15.4, 18.6, 22.4, 27.0, 32.9, 40.5, 49.6]
+  descentAltitudes: &descentAltitudes [0, 13000]
+  descentFuel: &descentFuel [0, 2.3]
+  descentTime: &descentTime [0, 17.3]
+  descentDistance: &descentDistance [0, 37.4]
+  enduranceCurves: &enduranceCurves
+    '55 %': [[300, 7.21], [2300, 6.70], [4300, 6.24], [6300, 5.80], [7700, 5.52]]
+    '65 %': [[300, 6.48], [2300, 5.99], [4300, 5.53], [6300, 5.11], [8300, 4.72]]
+    '75 %': [[300, 4.76], [2300, 4.67], [4300, 4.59], [6300, 4.50], [8300, 4.42]]
+    '85 %': [[300, 4.13], [2300, 4.17], [4300, 4.22], [6300, 4.26], [8300, 4.31]]
+    'MCP': [[300, 3.72], [2300, 3.80], [4300, 3.89], [6300, 3.99], [8300, 4.08]]
+  aquila: &aquila
+    - { phase: rotate, kt: '50' }
+    - { phase: climb, kt: '70–75' }
+    - { phase: cleanUp, kt: '75', flaps: Reise }
+    - { phase: levelOff }
+    - { phase: downwind, kt: '<90', flaps: Start }
+    - { phase: base, kt: '70' }
+    - { phase: turnFinal, kt: '70' }
+    - { phase: final, kt: '60', flaps: Landung, note: windCorrection }
+    - { phase: goAround, kt: '70–75', flaps: Start }
+  a211Graphs: &a211Graphs
+    # The A211i manual (AT01-300A) shows the same graphs and worked examples as the A211.
+    takeoff:
+      byPressureAltitude:
+        - [187, 199, 212, 226, 240, 254, 268, 283]
+        - [213, 228, 243, 258, 274, 290, 307, 324]
+        - [244, 261, 278, 296, 314, 333, 352, 372]
+        - [280, 300, 320, 340, 361, 383, 405, 428]
+        - [323, 345, 368, 392, 417, 442, 468, 494]
+      byMass:
+        - [192, 183, 174, 165, 157, 148, 139, 130, 121]
+        - [218, 208, 198, 188, 178, 168, 158, 148, 138]
+        - [248, 237, 225, 214, 202, 191, 180, 168, 157]
+        - [283, 271, 258, 245, 231, 217, 203, 191, 179]
+        - [324, 310, 295, 280, 265, 249, 233, 219, 205]
+        - [373, 356, 339, 322, 304, 286, 267, 251, 235]
+        - [429, 409, 388, 368, 348, 328, 308, 289, 271]
+        - [495, 473, 450, 428, 404, 380, 356, 334, 312]
+      headwind:
+        - [123, 110, 98, 88, 80]
+        - [203, 182, 161, 144, 130]
+        - [286, 257, 227, 202, 183]
+        - [387, 347, 307, 272, 246]
+        - [500, 448, 396, 351, 317]
+      tailwind:
+        - [123, 145, 168]
+        - [198, 236, 274]
+        - [295, 351, 408]
+        - [387, 461, 536]
+        - [499, 596, 693]
+      rollAndDistance:
+        - [117, 223]
+        - [150, 279]
+        - [179, 335]
+        - [209, 390]
+        - [239, 446]
+        - [269, 502]
+        - [299, 558]
+        - [329, 614]
+        - [359, 670]
+        - [389, 726]
+        - [419, 782]
+        - [450, 838]
+    landing: *aquilaLanding
+  ref: &ref { vx: 52, vy: 65, vfe: 90, vs0: 39 }
+  fk9Distances: &fk9Distances
+    # Rotax 912 ULS (inspection sheets of D-MMZG and D-MMZH). The manual's basis is dry grass
+    # at sea level; paved runways get no reduction, and it names no wind figures.
+    manual: Flughandbuch FK 9 Mk VI
+    pages: '5-2, 5-3'
+    unit: m
+    crosswindLimitKt: 14 # 27 km/h
+    takeoff:
+      headwind: [[0, 1]]
+      tailwind: null
+      grass: { percent: 0, of: all }
+      wetGrass: { percent: 10, of: all }
+      wetPaved: { percent: 10, of: all }
+      kind: factors
+      massesKg: [525, 540, 570, 600]
+      roll: [128, 136, 141, 153]
+      total: [320, 338, 352, 375]
+      percentPer1000Ft: 10
+      percentPerC: 1
+    landing:
+      headwind: [[0, 1]]
+      tailwind: null
+      grass: { percent: 0, of: all }
+      wetGrass: { percent: 15, of: all }
+      wetPaved: { percent: 15, of: all }
+      kind: factors
+      massesKg: [472.5, 600]
+      roll: [98, 155]
+      total: [263, 385]
+      percentPer1000Ft: 5
+      percentPerC: 0.5
+  fk9Speeds: &fk9Speeds
+    # Ultralights: no pattern sheet, so from the flight manuals, in km/h as printed, at 600 kg.
+    basis: manual
+    unit: km/h
+    remark: vneAtAltitude
+    source: Flughandbuch FK 9 Mk VI, S. 2-1, 3-1, 3-4, 4-1 (600 kg)
+    reference: { vx: 102, vy: 136, vfe: 130, vs0: 74, va: 179, vne: 230 }
+    pattern:
+      - { phase: rotate, kt: '100' }
+      - { phase: climb, kt: '115', flaps: Stufe 1 }
+      - { phase: climb, kt: '135', flaps: Stufe 0 }
+      - { phase: approach, kt: '125', flaps: Stufe 0 }
+      - { phase: approach, kt: '115', flaps: Stufe 1 }
+      - { phase: approach, kt: '105', flaps: Stufe 2 }
+      - { phase: glide, kt: '115', flaps: Stufe 1 }
+    power: {}
+  fk9Loading: &fk9Loading
+    source: Flughandbuch FK 9 Mk VI (S. 2-3, 2-5, 6-2)
+    seatArmForeM: 0.46
+    seatArmAftM: 0.46
+    seatMaxKg: 110
+    pilotMinKg: 60
+    baggageArmM: 1.38
+    fuelKgPerL: 0.72 # not in the manual; from the club's sheet
+    cgForeM: 0.24
+    cgAftM: 0.456
+    maxLandingKg: 600
+    cautions: [densityNotFromManual]
+  fk9Cruise: &fk9Cruise
+    kind: fixed
+    manual: Flughandbuch FK 9 Mk VI
+    pages: '5-3'
+    massKg: 600
+    # ISA, Rotax 912 ULS. Speeds in km/h as printed.
+    settings:
+      - { name: '55 %', rpm: 4300, kmh: 160, lph: 14.5 }
+      - { name: '65 %', rpm: 4800, kmh: 185, lph: 17.5 }
+      - { name: '75 %', rpm: 5000, kmh: 190, lph: 19 }

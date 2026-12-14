@@ -17,8 +17,19 @@ const schema = z.object({
 });
 
 /** The street at the position. This sends the position to OpenStreetMap. */
-export async function fetchAddress(lat: number, lon: number, lang: Language, fetcher: typeof fetch = fetch): Promise<string | null> {
-  const query = new URLSearchParams({ format: 'jsonv2', lat: lat.toFixed(5), lon: lon.toFixed(5), zoom: '18', 'accept-language': lang });
+export async function fetchAddress(
+  lat: number,
+  lon: number,
+  lang: Language,
+  fetcher: typeof fetch = fetch,
+): Promise<string | null> {
+  const query = new URLSearchParams({
+    format: 'jsonv2',
+    lat: lat.toFixed(5),
+    lon: lon.toFixed(5),
+    zoom: '18',
+    'accept-language': lang,
+  });
   const response = await fetcher(`${URL}?${query}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error(`Address request failed with HTTP ${response.status}`);
   const found = schema.parse(await response.json()).address;

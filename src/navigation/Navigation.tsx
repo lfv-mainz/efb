@@ -14,12 +14,23 @@ const TABS = [
 const REST = [
   { screen: 'perf', href: '#/leistung' },
   { screen: 'speeds', href: '#/speeds' },
+  { screen: 'aircraft', href: '#/steckbrief' },
   { screen: 'contacts', href: '#/kontakte' },
   { screen: 'settings', href: '#/einstellungen' },
   { screen: 'info', href: '#/info' },
 ] as const;
 
-function Tab({ screen, href, route, onClick }: { screen: keyof ReturnType<typeof t>['nav'] & Route['screen']; href: string; route: Route; onClick?: () => void }) {
+function Tab({
+  screen,
+  href,
+  route,
+  onClick,
+}: {
+  screen: keyof ReturnType<typeof t>['nav'] & Route['screen'];
+  href: string;
+  route: Route;
+  onClick?: () => void;
+}) {
   return (
     <a href={href} aria-current={route.screen === screen ? 'page' : undefined} onClick={onClick}>
       <Icon name={screen} />
@@ -49,7 +60,13 @@ export function Navigation({ route }: { route: Route }) {
       {TABS.map((tab) => (
         <Tab key={tab.screen} {...tab} route={route} onClick={close} />
       ))}
-      <button type="button" className="more" aria-expanded={open} aria-current={inside || undefined} onClick={() => setOpen(!open)}>
+      <button
+        type="button"
+        className="more"
+        aria-expanded={open}
+        aria-current={inside || undefined}
+        onClick={() => setOpen(!open)}
+      >
         <Icon name="more" />
         {t().nav.more}
       </button>

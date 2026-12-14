@@ -1,7 +1,19 @@
 import type { Texts } from './de';
 
 const words: Texts = {
-  nav: { weather: 'Weather', airport: 'Airfield', mb: 'M&B', tl: 'T/O & Ldg', perf: 'Performance', speeds: 'Speeds', contacts: 'Contacts', settings: 'Settings', info: 'Info', more: 'More' },
+  nav: {
+    weather: 'Weather',
+    airport: 'Airfield',
+    mb: 'M&B',
+    tl: 'T/O & Ldg',
+    perf: 'Performance',
+    speeds: 'Speeds',
+    aircraft: 'Aircraft',
+    contacts: 'Contacts',
+    settings: 'Settings',
+    info: 'Info',
+    more: 'More',
+  },
   header: { settings: 'Settings', refresh: 'Refresh', refreshWaiting: 'Refresh, new version available' },
   footer:
     'Disclaimer: all information without guarantee and not intended for flight planning. No liability for accuracy, completeness or currency. Use at your own responsibility. The flight manual and official sources take precedence.',
@@ -24,8 +36,10 @@ const words: Texts = {
     frequencyFirst: 'Call on the frequency in use first, otherwise on 121.5 MHz.',
     askAddress: 'For the street, your position is sent to OpenStreetMap. Confirm once.',
     lookUp: 'Look up address',
-    flightPlanNote: 'AIS and SAR: after a MAYDAY, an off-field landing or with a flight plan, report your landing, or a search starts.',
-    reporting: 'Report an accident or serious incident at once: the pilot to the BFU. Microlights and other air sports equipment: to the body appointed under § 31c LuftVG (DAeC, DULV).',
+    flightPlanNote:
+      'AIS and SAR: after a MAYDAY, an off-field landing or with a flight plan, report your landing, or a search starts.',
+    reporting:
+      'Report an accident or serious incident at once: the pilot to the BFU. Microlights and other air sports equipment: to the body appointed under § 31c LuftVG (DAeC, DULV).',
     oldPosition: (minutes) => `Position is ${minutes} min old – not current`,
     fillStation: 'Langen Information (or the station called)',
     fillCallsign: '… callsign and type',
@@ -35,7 +49,8 @@ const words: Texts = {
     fillPersons: '… persons on board',
     at: (name) => `at ${name}`,
     directions: ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'],
-    addressSource: 'Places and address: © OpenStreetMap contributors. Your position was sent to OpenStreetMap for this.',
+    addressSource:
+      'Places and address: © OpenStreetMap contributors. Your position was sent to OpenStreetMap for this.',
     mapCredit: 'Places: © OpenStreetMap contributors',
     subtitle: 'Call, transmit, report your position',
     title: 'Emergency',
@@ -59,6 +74,17 @@ const words: Texts = {
     notFound: 'Aircraft not found',
     noneSelected: 'No aircraft selected',
     noneWithCharts: 'No aircraft with charts selected',
+    about: (registration) => `About ${registration}`,
+    category: 'Category',
+    categories: { motor: 'Plane', ul: 'Microlight' },
+    pate: 'Looked after by',
+    weighed: 'Weighed',
+    emptyMass: 'Empty mass',
+    emptyArm: 'Empty arm',
+    maxTakeoff: 'Max. take-off mass',
+    documents: 'Documents',
+    website: 'Website',
+    documentsNote: 'Documents need a connection and the club cloud login.',
   },
   mb: {
     rearLeft: 'Rear left (kg)',
@@ -71,8 +97,6 @@ const words: Texts = {
     secondFuelOver: (litres) => `Wing tanks over ${litres} l`,
     zeroFuelOver: (kg) => `Over ${kg} kg without fuel`,
     normalCategory: 'Checked for the normal category only, not utility.',
-    noteUnweighed: (source, date) =>
-      `Estimate only. ${source} and a weighing report are authoritative; the empty mass is from the club’s sheet (as of ${date}). Shown for seats in the middle; fuel for start and taxi is not subtracted.`,
     densityNotFromManual: 'Fuel density 0.72 kg/l is not in the manual.',
     pilot: 'Pilot (kg)',
     passenger: 'Passenger (kg)',
@@ -152,7 +176,8 @@ const words: Texts = {
     noTakeoffData: 'no data (supplement E-614 missing)',
     tableNote: (manual, pages, supplementsGiven) =>
       `Estimate only: ${manual}, pages ${pages}${supplementsGiven ? ', with the wind and runway supplements given there' : ''}. Wet paved runway at least +15 % for landing; safety take-off × 1.33, landing × 1.43. Slope, snow, soft ground and high grass are not included. The flight manual takes precedence.`,
-    readFromGraphs: 'Measured from the graphs of a scan and not checked by a second person. Headwind is not credited. The manual gives no figures for grass or wet runways: general supplements.',
+    readFromGraphs:
+      'Measured from the graphs of a scan and not checked by a second person. Headwind is not credited. The manual gives no figures for grass or wet runways: general supplements.',
     airConditioner: 'Not included: with the air conditioner on, take-off needs +92 m ground roll and +122 m to 15 m.',
     sampleManual: 'Caution: a sample manual, not made for D-MMZI. Check against the aircraft’s papers before use.',
     outsideChart: 'outside the chart',
@@ -188,7 +213,8 @@ const words: Texts = {
     vne: 'never exceed',
     vneAtAltitude: 'Vne above 7500 ft is only 205 km/h.',
     sampleManual: 'Caution: a sample manual, not made for D-MMZI. Check against the aircraft’s papers before use.',
-    manualSource: (manual) => `From the flight manual: ${manual}. Not a flight school pattern. A reminder; the flight manual takes precedence.`,
+    manualSource: (manual) =>
+      `From the flight manual: ${manual}. Not a flight school pattern. A reminder; the flight manual takes precedence.`,
     levelOff: 'Pattern altitude',
     joining: 'Joining the pattern',
     downwind: 'Downwind',
@@ -206,7 +232,8 @@ const words: Texts = {
     vs0: 'stall, landing configuration',
     arcAboveStall:
       '44 kt is the lower end of the white arc on the airspeed indicator. 39 kt is the stall speed in the flight manual (landing flaps, 750 kg, idle, wings level).',
-    source: (sheet) => `The flight school’s standard pattern: ${sheet}. A reminder; the flight manual takes precedence.`,
+    source: (sheet) =>
+      `The flight school’s standard pattern: ${sheet}. A reminder; the flight manual takes precedence.`,
     unavailable: 'No speeds for this aircraft yet',
   },
   perf: {
@@ -215,7 +242,8 @@ const words: Texts = {
     elevation: 'Field elev. (ft MSL)',
     fuel: (unit) => `Fuel on board (${unit})`,
     reserve: 'Reserve (min)',
-    inputHint: 'Altitude on QNH; for flight levels enter QNH 1013. Field elevation: EDFZ, used for departure and destination.',
+    inputHint:
+      'Altitude on QNH; for flight levels enter QNH 1013. Field elevation: EDFZ, used for departure and destination.',
     usable: (amount) => `Usable fuel at most ${amount}.`,
     copyMb: 'Copy fuel from M&B',
     noMbFuel: 'No fuel entered in M&B yet',
@@ -223,15 +251,18 @@ const words: Texts = {
     belowField: 'Cruise altitude is below the field elevation',
     ready: (kg) => `At ${kg} kg in still air`,
     pressure: (ft) => `Pressure altitude ${ft} ft`,
-    conditions: (density, isa, field) => `Density altitude ${density} ft, ISA ${isa} °C, field pressure altitude ${field} ft`,
+    conditions: (density, isa, field) =>
+      `Density altitude ${density} ft, ISA ${isa} °C, field pressure altitude ${field} ft`,
     cruise: 'Cruise',
     power: 'Power',
     rpm: 'rpm',
     mp: 'inHg',
     flow: (unit) => `${unit}/h`,
     ktas: 'KTAS',
-    tableHint: 'From the manual’s tables: mixture as in the manual, 2600 lb (1179 kg), 2500 rpm, with wheel fairings; without them 10 KTAS to 10 % less.',
-    fixedHint: 'The manual’s figures for the standard atmosphere (ISA) at 600 kg; at other altitudes and temperatures they differ.',
+    tableHint:
+      'From the manual’s tables: mixture as in the manual, 2600 lb (1179 kg), 2500 rpm, with wheel fairings; without them 10 KTAS to 10 % less.',
+    fixedHint:
+      'The manual’s figures for the standard atmosphere (ISA) at 600 kg; at other altitudes and temperatures they differ.',
     tableClimbHint: (percent) =>
       `Climb: full throttle at maximum mass, + ${percent} % for every started 10 °C above ISA. Descent is counted as cruise.`,
     climbFromGraph: 'Climb measured from the graph of a scan, with 10 % added, and not checked by a second person.',
@@ -240,7 +271,8 @@ const words: Texts = {
     simpleEnduranceHint: (taxi, minutes) =>
       `Flight time from take-off to landing, in still air. ${taxi ? `Deducted: ${taxi} start-up and taxi, ` : 'Start-up and taxi are not deducted. Deducted: '}the climb where given, and ${minutes} min reserve.`,
     flowHint: 'From the manual’s table at 600 kg and 5500 rpm, by fuel flow, without temperature correction.',
-    sampleManual: 'Caution: a sample manual, not made for D-MMZI. Check the tank size (70, 95 or 120 l usable) on the aircraft.',
+    sampleManual:
+      'Caution: a sample manual, not made for D-MMZI. Check the tank size (70, 95 or 120 l usable) on the aircraft.',
     noSetting: 'The flight manual has no power setting for this altitude and temperature.',
     cruiseHint: 'Settings not listed do not exist at this altitude per the manual. “–”: outside the chart.',
     noEco: '* no ECO mode',
@@ -317,7 +349,10 @@ const words: Texts = {
     device: 'Same as device',
     light: 'Light',
     dark: 'Dark',
-    aircraft: 'Aircraft',
+    privacy: 'Privacy',
+    addressLookup: 'Emergency: send my position to OpenStreetMap for the street address',
+    planes: 'Planes',
+    microlights: 'Microlights',
     noData: 'no data yet',
     stations: 'METAR stations',
   },

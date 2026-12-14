@@ -1,0 +1,77 @@
+/* Refresh and settings in the header: large enough to hit in a cockpit. */
+.brand {
+  gap: 0.25rem;
+  padding-inline: 0.6rem;
+}
+.brand span {
+  font-size: 0.9rem;
+}
+.tool {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--action);
+}
+.tool svg,
+.emergency svg {
+  width: 34px;
+  height: 34px;
+}
+@media (min-width: 46rem) {
+  .brand span {
+    font-size: 1.15rem;
+  }
+}
+/* Header buttons look like every other button: solid navy square, white symbol. */
+.brand .tool {
+  background: var(--action);
+  color: var(--on-action);
+}
+.brand .tool svg {
+  width: 28px;
+  height: 28px;
+}
+.brand .emergency {
+  background: #b3261e;
+  color: #ffffff;
+}
+.brand .emergency[aria-current='page'] {
+  outline: 3px solid var(--sky);
+  outline-offset: -3px;
+}
+/* A new version, and with it new data, is waiting: the reload button turns yellow. */
+.brand .tool.waiting {
+  background: var(--warn);
+  color: var(--warn-ink);
+}
+/* The menu sits between two light lines: a band under the title row, one above the page. */
+header nav {
+  max-width: none;
+  padding-inline: max(0px, calc((100% - var(--page)) / 2));
+  border-top: 1px solid var(--line);
+}
+/* The round badge with the title next to it. */
+.brand img {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.brand span {
+  margin: 0 auto 0 0;
+  padding-left: 0.25rem;
+  font-size: 1.1rem;
+  text-align: left;
+}
+@media (min-width: 46rem) {
+  .brand img {
+    width: 3rem;
+    height: 3rem;
+  }
+  .brand span {
+    font-size: 1.3rem;
+  }
+}

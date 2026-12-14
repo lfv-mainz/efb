@@ -1,9 +1,10 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import { Webcam } from './airport/Webcam';
 import { App } from './App';
 import { RefreshButton } from './pwa/RefreshButton';
 import { requestRefresh } from './refresh';
+import { useLiveData } from './useLiveData';
 import { WeatherScreen } from './weather/WeatherScreen';
 
 const sw = vi.hoisted(() => ({ waiting: false, apply: vi.fn() }));
@@ -44,4 +45,10 @@ it('installs a waiting version with the same button, and says so', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Aktualisieren, neue Version verfügbar' }));
   expect(sw.apply).toHaveBeenCalledWith(true);
   sw.waiting = false;
+});
+it('fetches again when the connection returns', async () => {
+  const source = { load: vi.fn(async () => 1), cached: () => null, save: () => {}, now: () => new Date(0) };
+  renderHook(() => useLiveData(source));
+  await act(async () => void window.dispatchEvent(new Event('online')));
+  expect(source.load).toHaveBeenCalledTimes(2);
 });

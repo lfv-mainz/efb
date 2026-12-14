@@ -1,0 +1,64 @@
+loading:
+  source: Flight manual DR400/180, 1002875 Issue O Rev. 1 (p. 2-3 to 2-5, 7-16)
+  seatArmForeM: 0.36 # front seats are adjustable
+  seatArmAftM: 0.46
+  rearArmM: 1.19
+  baggageArmM: 1.9
+  maxBaggageKg: 60
+  fuelArmM: 1.12 # main tank
+  usableFuelL: 109
+  secondTank: { armM: 0.1, usableFuelL: 80 } # two wing tanks of 40 l
+  fuelKgPerL: 0.72
+  # Normal category only: [mass, arm], straight lines between the points.
+  cgForeM: [[750, 0.205], [1100, 0.428]]
+  cgAftM: 0.564
+  maxLandingKg: 1045
+  diagramFromKg: 650 # lower edge of the diagram in the manual
+  cautions: [normalCategory]
+distances:
+  # The take-off distances are in supplement E-614 (MTV-22-B), which the club's PDF of the
+  # manual does not contain. Temperatures are the difference from standard at that altitude.
+  manual: Flight manual DR400/180, 1002875 Issue O
+  pages: '5-9, 5-10'
+  unit: m
+  crosswindLimitKt: 22
+  takeoff: null
+  landing:
+    headwind: [[0, 1], [10, 0.85], [20, 0.65], [30, 0.55]]
+    tailwind: { percentPer2Kt: 10, maxKt: 10 }
+    grass: { percent: 15, of: all }
+    wetGrass: { percent: 32.25, of: all } # the manual names no wet figure: 15 % on top of grass
+    wetPaved: { percent: 15, of: all }
+    kind: table
+    temperature: isaDeviation
+    tempsC: [-20, 0, 20]
+    altitudesFt: [0, 4000, 8000]
+    masses:
+      - kg: 845
+        roll: [[190, 200, 215], [210, 230, 240], [240, 260, 275]]
+        total: [[425, 450, 475], [465, 495, 520], [510, 545, 575]]
+      - kg: 1045
+        roll: [[230, 250, 270], [260, 280, 300], [295, 320, 340]]
+        total: [[500, 530, 560], [550, 585, 620], [610, 650, 690]]
+speeds:
+  source: Platzrunde DR 400/180, Rev. 0.4 (20.09.2021)
+  reference: { vx: 70, vy: 92, vfe: 92, vs0: 51 }
+  pattern:
+    - { phase: rotate, kt: '54' }
+    - { phase: climb, kt: '70–81' }
+    - { phase: cleanUp, kt: '>81', flaps: Eingefahren }
+    - { phase: levelOff }
+    - { phase: joining, kt: '<110' }
+    - { phase: downwind, kt: '<92', flaps: 1. Stufe }
+    - { phase: base, kt: '81', flaps: 2. Stufe }
+    - { phase: turnFinal, kt: 'min. 70' }
+    - { phase: final, kt: '68', note: windCorrectionMax5 }
+    - { phase: goAround, kt: '81', flaps: 1. Stufe }
+  power:
+    rotate: Max (2650–2700 RPM)
+    cleanUp: Max · 2500 RPM
+    levelOff: ≈ 20 inHg
+    joining: ≈ 20 inHg · 2500 RPM
+    downwind: ≈ 15 inHg
+    base: ≈ 15 inHg · Max RPM
+    goAround: Max

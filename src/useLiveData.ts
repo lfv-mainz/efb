@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 import { useOnRefresh } from './refresh';
+import { useOnReturn } from './useOnReturn';
 
 const TICK_MS = 60_000;
 
@@ -35,12 +36,9 @@ export function useLiveData<T>({ load, cached, save, now }: Source<T>) {
 
   useEffect(() => {
     void refresh();
-    const onVisible = () => {
-      if (document.visibilityState === 'visible') void refresh();
-    };
-    document.addEventListener('visibilitychange', onVisible);
-    return () => document.removeEventListener('visibilitychange', onVisible);
   }, [refresh]);
+
+  useOnReturn(refresh);
 
   useOnRefresh(refresh);
 

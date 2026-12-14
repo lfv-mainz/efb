@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import data from '../generated/performance.json';
+import { performance as data } from '../data';
 import { chartDistance, pressureAltitude, windComponents, withCorrections, type Conditions } from './calc';
 
 const performance = data as unknown as Parameters<typeof chartDistance>[0];
 const a210 = performance.charts[0]!;
 const a211 = performance.charts[1]!;
 const base: Conditions = { pressureAltitudeFt: 0, tempC: 0, massKg: 750, headwindKt: 0 };
-const takeoff = (c: Partial<Conditions>, chart = a211) => chartDistance(performance, chart.takeoff, 'takeoff', { ...base, ...c });
+const takeoff = (c: Partial<Conditions>, chart = a211) =>
+  chartDistance(performance, chart.takeoff, 'takeoff', { ...base, ...c });
 const landing = (c: Partial<Conditions>) => chartDistance(performance, a211.landing, 'landing', { ...base, ...c });
 
 const ok = (result: ReturnType<typeof takeoff>) => {
@@ -73,7 +74,10 @@ describe('withCorrections', () => {
   });
   it('lengthens the landing on grass and when wet by 15 % each', () => {
     expect(withCorrections(dry, 'landing', { ...none, grass: true })).toEqual({ rollM: 230, distanceM: 460 });
-    expect(withCorrections(dry, 'landing', { ...none, grass: true, wet: true })).toEqual({ rollM: 265, distanceM: 529 });
+    expect(withCorrections(dry, 'landing', { ...none, grass: true, wet: true })).toEqual({
+      rollM: 265,
+      distanceM: 529,
+    });
     expect(withCorrections(dry, 'takeoff', { ...none, wet: true })).toEqual(dry);
   });
   it('applies the safety factors 1,33 and 1,43', () => {
@@ -93,6 +97,7 @@ it('splits the wind into runway components', () => {
 });
 
 it('takes wet grass on take-off like soft grass: roll plus 40 %', () => {
-  expect(withCorrections({ rollM: 200, distanceM: 400 }, 'takeoff', { grass: true, wet: true, safety: false }))
-    .toEqual({ rollM: 280, distanceM: 480 });
+  expect(withCorrections({ rollM: 200, distanceM: 400 }, 'takeoff', { grass: true, wet: true, safety: false })).toEqual(
+    { rollM: 280, distanceM: 480 },
+  );
 });

@@ -42,11 +42,18 @@ export function densityAltitude(table: Cruise['densityAltitude'], paFt: number, 
     if (a === null || b === null) return null;
     return interpolate([tempsC[next - 1]!, tempsC[next]!], [a, b], tempC);
   };
-  const upper = Math.max(1, pressureAltitudesFt.findIndex((alt) => alt >= paFt));
+  const upper = Math.max(
+    1,
+    pressureAltitudesFt.findIndex((alt) => alt >= paFt),
+  );
   const ends = [upper - 1, upper];
   const found = ends.map((i) => at(values[i]!));
   if (found.some((v) => v === null)) return null;
-  return interpolate(ends.map((i) => pressureAltitudesFt[i]!), found as number[], paFt);
+  return interpolate(
+    ends.map((i) => pressureAltitudesFt[i]!),
+    found as number[],
+    paFt,
+  );
 }
 
 function trueAirspeed(cruise: Cruise, name: string, densityFt: number | null): number | null {
@@ -54,7 +61,13 @@ function trueAirspeed(cruise: Cruise, name: string, densityFt: number | null): n
   const { lines, fullThrottle } = cruise.trueAirspeed;
   const read = (points: [number, number][], at: number) => {
     const densities = points.map((p) => p[0]);
-    return within(densities, at) ? interpolate(densities, points.map((p) => p[1]), at) : null;
+    return within(densities, at)
+      ? interpolate(
+          densities,
+          points.map((p) => p[1]),
+          at,
+        )
+      : null;
   };
   // The curve starts at 0 ft; a graph reading just below it is still sea level.
   const atCurve = densityFt < 0 && densityFt > -SEA_LEVEL_MARGIN_FT ? 0 : densityFt;
@@ -89,7 +102,11 @@ function settingAt(cruise: Cruise, setting: PowerSetting, altitudeFt: number, te
   const altitudes = setting.rows.map((r) => r[0]);
   if (paFt > altitudes.at(-1)!) return null;
   const column = (i: 1 | 2 | 3 | 4, altitude: number) =>
-    interpolate(altitudes, setting.rows.map((r) => r[i]!), Math.max(altitude, altitudes[0]!));
+    interpolate(
+      altitudes,
+      setting.rows.map((r) => r[i]!),
+      Math.max(altitude, altitudes[0]!),
+    );
   const deviation = tempC - isaTempC(paFt);
   const corrected = (percent: number) => 1 + (deviation / 10) * (percent / 100);
   const density = densityAltitude(cruise.densityAltitude, paFt, tempC);

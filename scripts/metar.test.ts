@@ -29,5 +29,6 @@ describe('toMetarFile', () => {
     expect(toMetarFile(all, now, ids).reports.map((r) => r.station)).toEqual(['ETOU', 'EDDF', 'EDFH']);
   });
   it.each([[[]], [{}], [[{ icaoId: 'ETOU' }]]])('rejects %j so the old file stays', (json) =>
-    expect(() => toMetarFile(json, now, ids)).toThrow());
+    expect(() => toMetarFile(json, now, ids)).toThrow(),
+  );
 });

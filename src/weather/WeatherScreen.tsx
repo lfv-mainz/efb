@@ -45,35 +45,33 @@ export function WeatherScreen({ load = latestWeather, metar = latestMetar, now =
         <Observed report={report} time={time} />
       </PageTitle>
       {status === 'failed' && report && <p role="status">{t().weather.offline}</p>}
-      {status === 'failed' && !report && (
-        <p role="status">{t().weather.noData}</p>
-      )}
+      {status === 'failed' && !report && <p role="status">{t().weather.noData}</p>}
       <div className="columns">
         <div>
-      {report ? (
-        <>
-          <Readings report={report}>
-            <DaylightCells time={time} />
-          </Readings>
-          <p className="hint">{t().weather.source}</p>
-          <div className="buttons stacked">
-            <ButtonLink
-              href="https://www.dwd.de/DE/leistungen/beobachtung/beobachtung.html"
-              icon="globe"
-              short="DWD"
-              title={t().weather.dwd}
-              wide
-            />
-          </div>
-        </>
-      ) : (
-        <dl className="readings">
-          <DaylightCells time={time} />
-        </dl>
-      )}
+          {report ? (
+            <>
+              <Readings report={report}>
+                <DaylightCells time={time} />
+              </Readings>
+              <p className="hint">{t().weather.source}</p>
+              <div className="buttons stacked">
+                <ButtonLink
+                  href="https://www.dwd.de/DE/leistungen/beobachtung/beobachtung.html"
+                  icon="globe"
+                  short="DWD"
+                  title={t().weather.dwd}
+                  wide
+                />
+              </div>
+            </>
+          ) : (
+            <dl className="readings">
+              <DaylightCells time={time} />
+            </dl>
+          )}
         </div>
         <div>
-      <MetarSection file={metars.data} failed={metars.status === 'failed'} time={metars.time} />
+          <MetarSection file={metars.data} failed={metars.status === 'failed'} time={metars.time} />
         </div>
       </div>
       <Meteogram />

@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { toNumber } from '../mb/toLoading';
+import { given, toNumber } from '../number';
 import { pressureAltitude, windComponents, type Distance } from './calc';
 import { distancesFor, type DistanceModel, type Kind } from './models';
 import { runwayFor } from './runway';
@@ -18,8 +18,6 @@ export interface Evaluation {
   speedsKias: DistanceModel['speedsKias'];
   note: string;
 }
-
-const given = (text: string) => (text.trim() === '' ? NaN : toNumber(text));
 
 // Outside these a value is a typing mistake, and a distance from it would mislead.
 const RANGES = [
@@ -53,11 +51,25 @@ function wind(c: Conditions, heading: number, model: DistanceModel | undefined) 
   const along = headwind < 0 ? tail(-headwind) : t().tl.headwind(headwind);
   const limit = model?.crosswindLimitKt ?? Infinity;
   return {
-    warning:
-      gust.crosswindKt > limit ? t().tl.crosswindOver(gust.crosswindKt, limit) : null,
+    warning: gust.crosswindKt > limit ? t().tl.crosswindOver(gust.crosswindKt, limit) : null,
     headwind: headwind < 0 ? headwind * factor : headwind,
     status: `${along}, ${t().tl.crosswind(mean.crosswindKt)}`,
   };
+}
+
+/** The first thing that keeps the distances from being worked out, or null. */
+function whatIsMissing(
+  model: DistanceModel | undefined,
+  c: Conditions,
+  runway: { headingDeg: number; lengthM: number; elevationFt: number },
+  windKnown: boolean,
+): string | null {
+  if (!model) return t().tl.noCharts;
+  const wrong = implausible(c);
+  if (wrong) return wrong;
+  if (![runway.headingDeg, runway.lengthM, runway.elevationFt].every(Number.isFinite)) return t().tl.enterRunway;
+  if (![c.tempC, c.qnhHpa].every((text) => Number.isFinite(given(text)))) return t().tl.enterTemp;
+  return windKnown ? null : t().tl.enterWindFrom;
 }
 
 export function evaluate(profile: string, masses: Masses, c: Conditions, emptyMassKg = 0): Evaluation {
@@ -66,18 +78,7 @@ export function evaluate(profile: string, masses: Masses, c: Conditions, emptyMa
   const qnh = given(c.qnhHpa);
   const { headingDeg, lengthM, elevationFt } = runwayFor(c);
   const along = wind(c, headingDeg, model);
-  const wrong = implausible(c);
-  const missing = !model
-    ? t().tl.noCharts
-    : wrong
-      ? wrong
-      : ![headingDeg, lengthM, elevationFt].every(Number.isFinite)
-      ? t().tl.enterRunway
-      : ![temp, qnh].every(Number.isFinite)
-      ? t().tl.enterTemp
-      : !along
-        ? t().tl.enterWindFrom
-        : null;
+  const missing = whatIsMissing(model, c, { headingDeg, lengthM, elevationFt }, along !== null);
 
   const row = (kind: Kind, massText: string): Row => {
     if (model && !model.has(kind)) return { reason: t().tl.noTakeoffData };
@@ -104,7 +105,7 @@ export function evaluate(profile: string, masses: Masses, c: Conditions, emptyMa
     status: missing ?? along!.status,
     warning: along?.warning ?? null,
     pressure:
-      !wrong && [qnh, elevationFt].every(Number.isFinite)
+      !implausible(c) && [qnh, elevationFt].every(Number.isFinite)
         ? { altitudeFt: pressureAltitude(elevationFt, qnh), elevationFt, qnhHpa: qnh }
         : null,
     takeoff: row('takeoff', masses.takeoffKg),

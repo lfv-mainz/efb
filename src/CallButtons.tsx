@@ -1,6 +1,6 @@
 import { fromData, t } from './i18n';
 import type { ReactNode } from 'react';
-import airport from './generated/airport.json';
+import { airport } from './data';
 import { Icon } from './navigation/Icon';
 
 // The public numbers of the airfield and the club. Member numbers never appear here.

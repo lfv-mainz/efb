@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import stations from '../generated/stations.json';
+import { stations } from '../data';
 import { isOld, minutesSince } from '../time';
 import { flightCategory } from './category';
 import { useHidden } from '../useHidden';
@@ -66,10 +66,7 @@ export function MetarSection({ file, failed, time }: Props) {
             {station.name} ({station.id})
             <Badge report={file?.reports.find((report) => report.station === station.id)} time={time} />
           </h3>
-          <ReportText
-            report={file?.reports.find((report) => report.station === station.id)}
-            time={time}
-          />
+          <ReportText report={file?.reports.find((report) => report.station === station.id)} time={time} />
         </div>
       ))}
     </section>

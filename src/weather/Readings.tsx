@@ -2,7 +2,7 @@ import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { ReactNode } from 'react';
 import { pressureAltitude } from '../tl/calc';
-import performance from '../generated/performance.json';
+import { performance } from '../data';
 import { cloudBaseFt } from './cloudBase';
 import type { Measure, WeatherReport } from './report';
 

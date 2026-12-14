@@ -1,22 +1,18 @@
-import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { t } from '../i18n';
 import { locale } from '../i18n/language';
-import { readStored, writeStored } from '../storage';
 import { useAddress } from './address';
+import { useAddressConsent } from './addressConsent';
 import { aviation, type Fix, type Position } from './position';
 import { fromAirfield } from './Surroundings';
 
-const ALLOWED_KEY = 'efb.address.v1';
+type Found = Fix & { ageMin: number; stale: boolean };
 
-function Coordinates({ latitude, longitude, accuracy, ageMin, stale }: Fix & { ageMin: number; stale: boolean }) {
+function Coordinates({ latitude, longitude, accuracy, ageMin, stale, children }: Found & { children: ReactNode }) {
   const words = t().emergency;
   // The position leaves the device only once the pilot has said so.
-  const [allowed, setAllowed] = useState(() => readStored(ALLOWED_KEY, (raw) => raw === true) === true);
+  const [allowed, setAllowed] = useAddressConsent();
   const address = useAddress(latitude, longitude, allowed);
-  const allow = () => {
-    writeStored(ALLOWED_KEY, true);
-    setAllowed(true);
-  };
   const decimal = new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
     <>
@@ -37,21 +33,36 @@ function Coordinates({ latitude, longitude, accuracy, ageMin, stale }: Fix & { a
         <>
           <p className="hint">{words.askAddress}</p>
           <div className="buttons stacked">
-            <button type="button" className="action wide" onClick={allow}>
+            <button type="button" className="action wide" onClick={() => setAllowed(true)}>
               {words.lookUp}
             </button>
           </div>
         </>
       )}
+      {children}
       <p className="hint">{address ? words.addressSource : words.mapCredit}</p>
     </>
   );
 }
 
-export function MyPosition({ position, retry }: { position: Position; retry: () => void }) {
+interface Props {
+  position: Position;
+  retry: () => void;
+  /** The call buttons: shown after the position, above the map credit. */
+  children: ReactNode;
+}
+
+export function MyPosition({ position, retry, children }: Props) {
   const words = t().emergency;
-  if (position.state === 'found') return <Coordinates {...position} />;
-  if (position.state === 'locating') return <p role="status">{words.locating}</p>;
+  if (position.state === 'found') return <Coordinates {...position}>{children}</Coordinates>;
+  if (position.state === 'locating') {
+    return (
+      <>
+        <p role="status">{words.locating}</p>
+        {children}
+      </>
+    );
+  }
   return (
     <>
       <p role="status">{words.noPosition}</p>
@@ -60,6 +71,7 @@ export function MyPosition({ position, retry }: { position: Position; retry: () 
           {words.again}
         </button>
       </div>
+      {children}
     </>
   );
 }

@@ -1,0 +1,10 @@
+# The axes shared by all graphs; the values in types/*.yaml are read at these.
+tempsC: [-30, -20, -10, 0, 10, 20, 30, 40]
+pressureAltitudesFt: [0, 2000, 4000, 6000, 8000]
+massesKg: [750, 725, 700, 675, 650, 625, 600, 575, 550]
+headwindKt: [0, 5, 10, 15, 20]
+tailwindKt: [0, 5, 10]
+# Speeds at 750 kg, the same in all three manuals (600 kg: 55 at 15 m, touchdown 43).
+# Demonstrated crosswind component, the same in the A210 and A211 manuals.
+crosswindLimitKt: 15
+speedsKias: { liftOff: 50, takeoffAt15m: 57, approach: 65, touchdown: 45 }

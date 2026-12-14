@@ -1,0 +1,11 @@
+# Data files are laid out by hand, so that they can be compared with the manuals.
+data
+*.yml
+*.yaml
+*.md
+dist
+src/generated
+package-lock.json
+coverage
+test-results
+playwright-report

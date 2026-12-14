@@ -51,7 +51,12 @@ it('keeps roles that serve everyone under Allgemein', () => {
 it('lists every Beisitzer with the board only', () => {
   render(<ContactsScreen />);
   const board = screen.getByRole('region', { name: 'Vorstand' });
-  for (const role of ['Beisitzer Motorflug', 'Beisitzer Ultraleichtflug', 'Beisitzer Segelflug', 'Beisitzer Flugbetrieb']) {
+  for (const role of [
+    'Beisitzer Motorflug',
+    'Beisitzer Ultraleichtflug',
+    'Beisitzer Segelflug',
+    'Beisitzer Flugbetrieb',
+  ]) {
     expect(board).toHaveTextContent(role);
   }
   for (const name of ['Motorflug', 'Ultraleicht']) {
@@ -63,8 +68,18 @@ it('lists every Beisitzer with the board only', () => {
 it('lists the board, each member once', () => {
   render(<ContactsScreen />);
   const board = screen.getByRole('region', { name: 'Vorstand' });
-  for (const text of ['1. Vorsitzende', 'Natalie Schleutermann', 'Julia Geck', 'Sebastian Gläsner', 'Rüdiger Weber',
-    'Schatzmeister', 'Helmut Brunner', 'Kai Behrendt', 'Ehrenvorsitzender', 'Hermann Kuhn']) {
+  for (const text of [
+    '1. Vorsitzende',
+    'Natalie Schleutermann',
+    'Julia Geck',
+    'Sebastian Gläsner',
+    'Rüdiger Weber',
+    'Schatzmeister',
+    'Helmut Brunner',
+    'Kai Behrendt',
+    'Ehrenvorsitzender',
+    'Hermann Kuhn',
+  ]) {
     expect(board).toHaveTextContent(text);
   }
   expect(screen.getByRole('region', { name: 'Ultraleicht' })).not.toHaveTextContent('Vorsitzende');

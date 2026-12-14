@@ -7,7 +7,8 @@ export interface Fix {
   accuracy: number;
 }
 /** A found position says how old it is; `stale` once it should not be read out as current. */
-export type Position = { state: 'locating' } | { state: 'none' } | ({ state: 'found'; ageMin: number; stale: boolean } & Fix);
+export type Position =
+  { state: 'locating' } | { state: 'none' } | ({ state: 'found'; ageMin: number; stale: boolean } & Fix);
 type Seen = { state: 'locating' } | { state: 'none' } | ({ state: 'found'; at: number } & Fix);
 
 const CHECK_MS = 15_000;
@@ -67,7 +68,7 @@ export function usePosition(): { position: Position; retry: () => void } {
       (error) => console.warn('Could not renew the position', error),
       { ...OPTIONS, maximumAge: 0 },
     );
-  }, [now]);
+  }, [now, age]);
 
   const position: Position =
     last.state === 'found' ? { ...last, ageMin: Math.floor(age / 60_000), stale: age >= STALE_MS } : last;

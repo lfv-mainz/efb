@@ -1,0 +1,38 @@
+/* The pressure altitude the distances below are read at. */
+.pressure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+}
+.pressure strong {
+  color: var(--heading);
+  font: 600 1.25rem var(--display);
+}
+/* Performance tables have one column more than the distances; they stay within a narrow phone. */
+.performance th,
+.performance td {
+  padding-left: 0.35rem;
+  white-space: nowrap;
+}
+.distances.performance tbody td {
+  font-size: 1rem;
+}
+.performance .second {
+  display: block;
+  color: var(--quiet);
+  font-weight: 400;
+  font-size: 0.75rem;
+}
+.distances.performance tbody td.bad {
+  color: var(--bad);
+  font-size: 0.9rem;
+}
+/* The speeds tables name their rows in words, which may wrap; names start at the left. */
+.performance.pattern th {
+  white-space: normal;
+}
+.performance.pattern th:first-child {
+  padding-left: 0;
+  text-align: left;
+}

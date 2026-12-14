@@ -40,8 +40,7 @@ describe('MetarSection', () => {
 });
 
 describe('METAR station list', () => {
-  const show = () =>
-    render(<MetarSection file={file} failed={false} time={at('2026-12-13T11:55:00Z')} />);
+  const show = () => render(<MetarSection file={file} failed={false} time={at('2026-12-13T11:55:00Z')} />);
 
   it('names every configured station above its report, without links', () => {
     show();
@@ -69,7 +68,11 @@ describe('metar data', () => {
 });
 
 it('marks a current report with its flight category, but not an outdated one', () => {
-  const report = { station: 'EDDF', raw: 'METAR EDDF 131220Z 25006KT 9999 BKN030 08/07 Q1013', observedAt: '2026-12-13T12:20:00Z' };
+  const report = {
+    station: 'EDDF',
+    raw: 'METAR EDDF 131220Z 25006KT 9999 BKN030 08/07 Q1013',
+    observedAt: '2026-12-13T12:20:00Z',
+  };
   const file = { fetchedAt: '2026-12-13T12:25:00Z', reports: [report] };
   const { unmount } = render(<MetarSection file={file} failed={false} time={new Date('2026-12-13T12:30:00Z')} />);
   expect(screen.getByText('MVFR')).toBeVisible();

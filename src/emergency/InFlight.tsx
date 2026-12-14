@@ -1,4 +1,4 @@
-import data from '../generated/contacts.json';
+import { contacts as data } from '../data';
 import { fromData, t } from '../i18n';
 import { useOwnAircraft } from './ownAircraft';
 import type { Position } from './position';
@@ -8,7 +8,10 @@ import { fromAirfield } from './Surroundings';
 function Mayday({ position }: { position: Position }) {
   const words = t().emergency;
   const aircraft = useOwnAircraft();
-  const where = position.state === 'found' && !position.stale ? fromAirfield(position.latitude, position.longitude) : words.fillPosition;
+  const where =
+    position.state === 'found' && !position.stale
+      ? fromAirfield(position.latitude, position.longitude)
+      : words.fillPosition;
   const callsign = aircraft ? `${aircraft.registration}, ${aircraft.type}` : words.fillCallsign;
   // The pilot fills in what starts with an ellipsis.
   const lines = [words.fillStation, callsign, words.fillNature, where, words.fillHeight, words.fillPersons];

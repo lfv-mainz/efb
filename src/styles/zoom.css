@@ -1,0 +1,46 @@
+/* Tap a picture for a full-screen view. */
+.zoom {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+}
+.overlay-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin: 0.5rem;
+}
+.overlay-tools button {
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.overlay-tools svg {
+  width: 28px;
+  height: 28px;
+}
+.overlay-scroll {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: safe center;
+}
+/* The width comes from the zoom step; swipe to move around. */
+.overlay img {
+  max-width: none;
+  height: auto;
+  flex: none;
+  margin-inline: auto;
+}

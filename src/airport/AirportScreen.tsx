@@ -2,7 +2,7 @@ import { PageTitle } from '../PageTitle';
 import { fromData, t } from '../i18n';
 import { ButtonLink } from '../ButtonLink';
 import { CallButtons } from '../CallButtons';
-import data from '../generated/airport.json';
+import { airport as data } from '../data';
 import type { IconName } from '../navigation/Icon';
 import { Webcam } from './Webcam';
 
@@ -27,18 +27,18 @@ export function AirportScreen() {
       <PageTitle title="Mainz-Finthen (EDFZ)">{data.address}</PageTitle>
       <div className="columns">
         <div>
-      <CallButtons>
-        <LinkButtons links={data.online} />
-      </CallButtons>
-      <Webcam />
+          <CallButtons>
+            <LinkButtons links={data.online} />
+          </CallButtons>
+          <Webcam />
         </div>
         <div>
-      <section aria-label={t().airport.briefing}>
-        <h2>{t().airport.briefing}</h2>
-        <div className="buttons stacked">
-          <LinkButtons links={data.briefing} wide />
-        </div>
-      </section>
+          <section aria-label={t().airport.briefing}>
+            <h2>{t().airport.briefing}</h2>
+            <div className="buttons stacked">
+              <LinkButtons links={data.briefing} wide />
+            </div>
+          </section>
         </div>
       </div>
     </>

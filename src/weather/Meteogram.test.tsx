@@ -34,7 +34,10 @@ it('tries again on refresh after a failure', () => {
   expect(image()).toBeVisible();
 });
 it('tries again when the connection or the app comes back', () => {
-  for (const [target, name] of [[window, 'online'], [document, 'visibilitychange']] as const) {
+  for (const [target, name] of [
+    [window, 'online'],
+    [document, 'visibilitychange'],
+  ] as const) {
     const view = render(<Meteogram />);
     fireEvent.error(image());
     act(() => void target.dispatchEvent(new Event(name)));

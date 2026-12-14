@@ -29,7 +29,12 @@ function inBlock(rows: CruiseTables['cruise'][number]['rows'], deviationC: numbe
     .toSorted((a, b) => a.power - b.power);
   const powers = points.map((p) => p.power);
   if (power < powers[0]! || power > powers.at(-1)!) return null;
-  const read = (key: keyof Values) => interpolate(powers, points.map((p) => p[key]), power);
+  const read = (key: keyof Values) =>
+    interpolate(
+      powers,
+      points.map((p) => p[key]),
+      power,
+    );
   return { mp: read('mp'), ktas: read('ktas'), gph: read('gph') };
 }
 
@@ -39,17 +44,23 @@ function atAltitude(data: CruiseTables, paFt: number, deviationC: number, power:
   if (upper < 0 || paFt < blocks[0]!.altitudeFt) return null;
   const above = blocks[upper]!;
   const high = inBlock(above.rows, deviationC, power);
-  if (above.altitudeFt === paFt || !high) return above.altitudeFt === paFt ? high : null;
+  if (above.altitudeFt === paFt || !high) return high;
   const below = blocks[upper - 1]!;
   const low = inBlock(below.rows, deviationC, power);
   if (!low) return null;
-  const between = (key: keyof Values) =>
-    interpolate([below.altitudeFt, above.altitudeFt], [low[key], high[key]], paFt);
+  const between = (key: keyof Values) => interpolate([below.altitudeFt, above.altitudeFt], [low[key], high[key]], paFt);
   return { mp: between('mp'), ktas: between('ktas'), gph: between('gph') };
 }
 
 const setting = (name: string, rpm: number, mpInHg: number | null, lph: number, ktas: number): Setting => ({
-  name, rpm, propRpm: null, mpInHg, fuelLph: lph, planLph: lph, ktas: Math.round(ktas), noEco: false,
+  name,
+  rpm,
+  propRpm: null,
+  mpInHg,
+  fuelLph: lph,
+  planLph: lph,
+  ktas: Math.round(ktas),
+  noEco: false,
 });
 
 export function tableSettings(data: CruiseTables, paFt: number, tempC: number): Setting[] {
@@ -105,7 +116,11 @@ export function rpmSettings(data: RpmCruise, paFt: number, tempC: number): Setti
     const read = (key: 'rpm' | 'ktas') =>
       found.length === 1
         ? found[0]![key]
-        : interpolate(around.map((b) => b.altitudeFt), found.map((value) => value![key]), paFt);
+        : interpolate(
+            around.map((b) => b.altitudeFt),
+            found.map((value) => value![key]),
+            paFt,
+          );
     return setting(name, Math.round(read('rpm') / 10) * 10, null, upOneDecimal(gph * GAL_L), read('ktas'));
   });
 }
@@ -120,13 +135,28 @@ export function flowSettings(data: FlowCruise, paFt: number): Setting[] {
     const found = around.map(({ rows }) => {
       const flows = rows.map((r) => r[0]);
       if (flow < flows[0]! || flow > flows.at(-1)!) return null;
-      return { mp: interpolate(flows, rows.map((r) => r[1]), flow), kmh: interpolate(flows, rows.map((r) => r[2]), flow) };
+      return {
+        mp: interpolate(
+          flows,
+          rows.map((r) => r[1]),
+          flow,
+        ),
+        kmh: interpolate(
+          flows,
+          rows.map((r) => r[2]),
+          flow,
+        ),
+      };
     });
     if (found.some((value) => value === null)) return [];
     const read = (key: 'mp' | 'kmh') =>
       found.length === 1
         ? found[0]![key]
-        : interpolate(around.map((b) => b.altitudeFt), found.map((value) => value![key]), paFt);
+        : interpolate(
+            around.map((b) => b.altitudeFt),
+            found.map((value) => value![key]),
+            paFt,
+          );
     return setting(`${flow} l/h`, data.rpm, oneDecimal(read('mp')), flow, read('kmh') / KMH_PER_KT);
   });
 }

@@ -30,9 +30,14 @@ it('shows temperature, dew point and pressure as whole numbers', () => {
   render(
     <Readings
       report={{
-        observedAt: '2026-12-13T12:00:00.000Z', fetchedAt: '2026-12-13T12:05:00.000Z',
-        temperatureC: measure(7.6), dewPointC: measure(-0.4), windDirectionDeg: null, windSpeedKt: null,
-        gustKt: null, pressureMslHpa: measure(1021.4),
+        observedAt: '2026-12-13T12:00:00.000Z',
+        fetchedAt: '2026-12-13T12:05:00.000Z',
+        temperatureC: measure(7.6),
+        dewPointC: measure(-0.4),
+        windDirectionDeg: null,
+        windSpeedKt: null,
+        gustKt: null,
+        pressureMslHpa: measure(1021.4),
       }}
     />,
   );
@@ -41,9 +46,14 @@ it('shows temperature, dew point and pressure as whole numbers', () => {
 it('shows the pressure altitude of the airfield', () => {
   const measure = (value: number) => ({ value, station: 'x', distanceM: 1500 });
   const report = {
-    observedAt: '2026-12-13T12:00:00.000Z', fetchedAt: '2026-12-13T12:05:00.000Z',
-    temperatureC: null, dewPointC: null, windDirectionDeg: null, windSpeedKt: null,
-    gustKt: null, pressureMslHpa: measure(993.25),
+    observedAt: '2026-12-13T12:00:00.000Z',
+    fetchedAt: '2026-12-13T12:05:00.000Z',
+    temperatureC: null,
+    dewPointC: null,
+    windDirectionDeg: null,
+    windSpeedKt: null,
+    gustKt: null,
+    pressureMslHpa: measure(993.25),
   };
   const view = render(<Readings report={report} />);
   expect(screen.getByText('Druckhöhe EDFZ')).toBeVisible();
@@ -53,9 +63,14 @@ it('shows the pressure altitude of the airfield', () => {
 });
 it('keeps cloud base and pressure altitude in the same grid as the measurements', () => {
   const report = {
-    observedAt: '2026-12-13T12:00:00.000Z', fetchedAt: '2026-12-13T12:05:00.000Z',
-    temperatureC: null, dewPointC: null, windDirectionDeg: null, windSpeedKt: null,
-    gustKt: null, pressureMslHpa: null,
+    observedAt: '2026-12-13T12:00:00.000Z',
+    fetchedAt: '2026-12-13T12:05:00.000Z',
+    temperatureC: null,
+    dewPointC: null,
+    windDirectionDeg: null,
+    windSpeedKt: null,
+    gustKt: null,
+    pressureMslHpa: null,
   };
   render(<Readings report={report} />);
   const cell = (label: string) => screen.getByText(label).parentElement!;

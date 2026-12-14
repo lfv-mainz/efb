@@ -1,6 +1,6 @@
 import { toLitres, unitName, type FuelUnit } from '../fuelUnits';
 import { t } from '../i18n';
-import { toNumber } from '../mb/toLoading';
+import { given } from '../number';
 import { pressureAltitude } from '../tl/calc';
 import { isaTempC, tripFor, type Segment, type Setting, type Trip } from './calc';
 import type { Model } from './model';
@@ -26,8 +26,6 @@ export interface Evaluation {
   status: string;
   plan: Plan | null;
 }
-
-const given = (text: string) => (text.trim() === '' ? NaN : toNumber(text));
 
 // Outside these a value is a typing mistake, and a number from it would mislead.
 const ranges = () =>
@@ -75,7 +73,13 @@ function trips(flight: Flight, fuelText: string, context: TripContext): Trips | 
   return { reserveMin, rows: settings.map((setting) => ({ setting, trip: tripFor(setting, input) })) };
 }
 
-export function evaluate(model: Model, usableFuelL: number, flight: Flight, fuelText: string, unit: FuelUnit = 'l'): Evaluation {
+export function evaluate(
+  model: Model,
+  usableFuelL: number,
+  flight: Flight,
+  fuelText: string,
+  unit: FuelUnit = 'l',
+): Evaluation {
   const missing = unusable(flight);
   if (missing) return { status: missing, plan: null };
   const qnh = given(flight.qnhHpa);

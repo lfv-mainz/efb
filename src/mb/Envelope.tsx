@@ -1,7 +1,7 @@
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
-import { limitAt, type Flown, type Result, type Weighed } from './calc';
+import { limitAt, type Result, type Weighed } from './calc';
 
 const BOX = { left: 40, right: 312, top: 8, bottom: 188 };
 const MARGIN_M = 0.025;
@@ -18,21 +18,21 @@ export function Envelope({ profile, weighed, result }: Props) {
   const low = profile.diagramFromKg ?? Math.floor((weighed.emptyMassKg - 25) / 50) * 50;
   const high = weighed.maxTakeoffKg + 30;
   // Every mass where a limit bends, from the bottom of the diagram to the maximum.
-  const bends = [profile.cgForeM, profile.cgAftM].flatMap((l) => (typeof l === 'number' ? [] : l.map(([mass]) => mass!)));
-  const corners = [...new Set([low, ...bends.filter((m) => m > low && m < weighed.maxTakeoffKg), weighed.maxTakeoffKg])].sort((a, b) => a - b);
+  const bends = [profile.cgForeM, profile.cgAftM].flatMap((l) =>
+    typeof l === 'number' ? [] : l.map(([mass]) => mass!),
+  );
+  const corners = [
+    ...new Set([low, ...bends.filter((m) => m > low && m < weighed.maxTakeoffKg), weighed.maxTakeoffKg]),
+  ].sort((a, b) => a - b);
   const forward = corners.map((mass) => limitAt(profile.cgForeM, mass));
   const rear = corners.map((mass) => limitAt(profile.cgAftM, mass));
   const fore = Math.min(...forward) - MARGIN_M;
   const aft = Math.max(...rear) + MARGIN_M;
-  const x = (arm: number) =>
-    BOX.left + ((clamp(arm, fore, aft) - fore) / (aft - fore)) * (BOX.right - BOX.left);
-  const y = (mass: number) =>
-    BOX.bottom - ((clamp(mass, low, high) - low) / (high - low)) * (BOX.bottom - BOX.top);
+  const x = (arm: number) => BOX.left + ((clamp(arm, fore, aft) - fore) / (aft - fore)) * (BOX.right - BOX.left);
+  const y = (mass: number) => BOX.bottom - ((clamp(mass, low, high) - low) / (high - low)) * (BOX.bottom - BOX.top);
   const masses = Array.from({ length: Math.floor((high - low) / 50) + 1 }, (_, i) => low + i * 50);
   const [first, last] = [Math.min(...forward), Math.max(...rear)];
   const arms = [first, (first + last) / 2, last];
-  const inside = (p: Flown) =>
-    p.foreM >= limitAt(profile.cgForeM, p.massKg) && p.aftM <= limitAt(profile.cgAftM, p.massKg) && p.massKg <= weighed.maxTakeoffKg;
   const corner = (arm: number, i: number) => `${x(arm)},${y(corners[i]!)}`;
   const area = [...forward.map(corner), ...rear.map(corner).reverse()].join(' ');
   // Where it is the same as the take-off mass, the top edge of the area already shows it.
@@ -82,7 +82,7 @@ export function Envelope({ profile, weighed, result }: Props) {
         y2={y(result.landing.massKg)}
       />
       {marks.map(({ kind, name, point, dy }) => (
-        <g key={kind} className={`mark ${kind}${inside(point) ? '' : ' outside'}`}>
+        <g key={kind} className={`mark ${kind}${point.within ? '' : ' outside'}`}>
           {/* How far the seat positions can move the centre of gravity. */}
           <line className="seats" x1={x(point.foreM)} x2={x(point.aftM)} y1={y(point.massKg)} y2={y(point.massKg)} />
           <circle cx={x(point.armM)} cy={y(point.massKg)} r={5} />

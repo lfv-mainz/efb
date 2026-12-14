@@ -7,10 +7,17 @@ export type Route =
   | { screen: 'settings' }
   | { screen: 'emergency' }
   | { screen: 'info' }
-  | { screen: 'mb' | 'tl' | 'perf' | 'speeds'; registration?: string };
+  | { screen: 'mb' | 'tl' | 'perf' | 'speeds' | 'aircraft'; registration?: string };
 
 // "flugzeuge" is the former name of the M&B tab; installed apps may still point there.
-const AIRCRAFT_PAGES: Record<string, 'mb' | 'tl' | 'perf' | 'speeds'> = { mb: 'mb', flugzeuge: 'mb', tl: 'tl', leistung: 'perf', speeds: 'speeds' };
+const AIRCRAFT_PAGES: Record<string, 'mb' | 'tl' | 'perf' | 'speeds' | 'aircraft'> = {
+  mb: 'mb',
+  flugzeuge: 'mb',
+  tl: 'tl',
+  leistung: 'perf',
+  speeds: 'speeds',
+  steckbrief: 'aircraft',
+};
 
 export function parseRoute(hash: string): Route {
   const [, section, registration] = hash.split('/');
