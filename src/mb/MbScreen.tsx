@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AircraftChips } from '../aircraft/AircraftChips';
 import { AircraftTitle } from '../aircraft/AircraftTitle';
 import { profileFor, rememberAircraft, useAircraft } from '../aircraft/selection';
@@ -7,6 +7,7 @@ import { Calculator } from './Calculator';
 
 export function MbScreen({ registration }: { registration?: string }) {
   const { listed, aircraft } = useAircraft(registration);
+  const [titleAction, setTitleAction] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     if (registration) rememberAircraft(registration);
@@ -19,7 +20,7 @@ export function MbScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <AircraftTitle aircraft={aircraft} />
+      <AircraftTitle aircraft={aircraft} actionRef={setTitleAction} />
       <AircraftChips screen="mb" listed={listed} current={aircraft.registration} />
       {profile && aircraft.weighing ? (
         <Calculator
@@ -27,6 +28,7 @@ export function MbScreen({ registration }: { registration?: string }) {
           registration={aircraft.registration}
           profile={profile}
           weighed={aircraft.weighing}
+          titleAction={titleAction}
         />
       ) : (
         <p>{t().mb.unavailable}</p>

@@ -3,7 +3,7 @@ import { fromData, t } from '../i18n';
 import { ButtonLink } from '../ButtonLink';
 import { CallButtons } from '../CallButtons';
 import { airport as data } from '../data';
-import type { IconName } from '../navigation/Icon';
+import { Fob } from './Fob';
 import { Webcam } from './Webcam';
 
 type Link = (typeof data.online)[number];
@@ -13,7 +13,7 @@ function LinkButtons({ links, wide = false }: { links: Link[]; wide?: boolean })
     <ButtonLink
       key={item.url}
       href={item.url}
-      icon={item.icon as IconName}
+      icon={item.icon}
       short={fromData(item.short)}
       title={fromData(item.title)}
       wide={wide}
@@ -39,6 +39,7 @@ export function AirportScreen() {
               <LinkButtons links={data.briefing} wide />
             </div>
           </section>
+          <Fob />
         </div>
       </div>
     </>

@@ -16,6 +16,9 @@ it('shows category, Pate and the weighing of an aircraft', () => {
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('D-MMZG');
   expect(facts()).toEqual({
     Kategorie: 'Ultraleichtflugzeug',
+    Triebwerk: 'Rotax 912 ULS',
+    Kraftstoff: 'Super Plus',
+    Öl: 'AeroShell Sport Plus 4',
     Pate: 'Jochen Ripper',
     'Gewogen am': '29.10.2024',
     Leermasse: '351,4 kg',
@@ -54,4 +57,34 @@ it('says so when there is no such aircraft', () => {
 it('is one tap away from the callsign on the other pages', () => {
   render(<SpeedsScreen registration="D-EUPS" />);
   expect(link('Steckbrief D-EUPS')).toHaveAttribute('href', '#/steckbrief/D-EUPS');
+});
+
+it.each([
+  ['D-EUKS', 'Rotax 912 S3', 'XPS 5W50'],
+  ['D-EZHS', 'Rotax 912 iSc3', 'XPS 5W50'],
+  ['D-MMZG', 'Rotax 912 ULS', 'AeroShell Sport Plus 4'],
+  ['D-ETIK', 'Lycoming O-320-D3G', 'SAE 15W-50'],
+  ['D-ELHW', 'Lycoming IO-390-C3B6', 'SAE 15W-50'],
+  ['D-EUMZ', 'Continental IO-360-ES', 'SAE 15W-50'],
+  ['D-EUPS', 'Lycoming O-360-A', 'SAE 15W-50'],
+])('shows engine and oil of %s', (registration, engine, oil) => {
+  render(<AircraftScreen registration={registration} />);
+  expect(facts()).toMatchObject({ Triebwerk: engine, Öl: oil });
+});
+it.each([
+  ['D-EUKS', 'Super Plus'],
+  ['D-MMZG', 'Super Plus'],
+  ['D-EUPS', 'AVGAS 100LL'],
+  ['D-ETIK', 'AVGAS 100LL'],
+])('names the one fuel to fill into %s', (registration, fuel) => {
+  render(<AircraftScreen registration={registration} />);
+  expect(facts().Kraftstoff).toBe(fuel);
+});
+it('warns not to mix the oils', () => {
+  render(<AircraftScreen registration="D-EWER" />);
+  expect(screen.getByText(/Nicht mit AeroShell Plus 4 mischen/)).toBeVisible();
+});
+it('leaves the oil out where it is not known', () => {
+  render(<AircraftScreen registration="D-MMZI" />);
+  expect(facts()).not.toHaveProperty('Öl');
 });

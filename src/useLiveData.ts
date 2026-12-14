@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { useOnRefresh } from './refresh';
 import { useOnReturn } from './useOnReturn';
 
 const TICK_MS = 60_000;
@@ -39,8 +38,6 @@ export function useLiveData<T>({ load, cached, save, now }: Source<T>) {
   }, [refresh]);
 
   useOnReturn(refresh);
-
-  useOnRefresh(refresh);
 
   useEffect(() => {
     const timer = setInterval(() => setTime(now()), TICK_MS);

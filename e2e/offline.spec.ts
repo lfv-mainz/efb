@@ -7,6 +7,7 @@ test('works offline after the first visit', async ({ page, context, browserName 
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await context.setOffline(true);
   await page.reload();
+  await page.getByRole('button', { name: 'Verstanden' }).click();
   await page.goto('/#/mb/D-EUKS');
   await expect(page.getByRole('heading', { name: 'D-EUKS' })).toBeVisible();
 });

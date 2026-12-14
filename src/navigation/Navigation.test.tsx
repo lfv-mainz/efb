@@ -11,7 +11,7 @@ it('gives every tab a decorative icon next to its label', () => {
     'Flugplatz',
     'M&B',
     'Start/Ldg',
-    'Leistung',
+    'Perf',
     'Speeds',
     'Flugzeuge',
     'Kontakte',

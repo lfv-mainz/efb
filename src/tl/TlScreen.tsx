@@ -1,5 +1,5 @@
 import { t } from '../i18n';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { LoadingProfile } from '../../scripts/loading-schema';
 import { AircraftChips } from '../aircraft/AircraftChips';
 import { AircraftTitle } from '../aircraft/AircraftTitle';
@@ -11,6 +11,7 @@ import { evaluate } from './evaluate';
 import { MassFields } from './MassFields';
 import { Prefill } from './Prefill';
 import { useSaved, type Conditions, type Masses } from './saved';
+import { SmallPrint } from '../SmallPrint';
 
 const NO_MASSES: Masses = { takeoffKg: '', landingKg: '', fromMb: '' };
 const START: Conditions = {
@@ -33,9 +34,10 @@ interface PlannerProps {
   aircraft: Aircraft;
   type: string;
   profile: LoadingProfile | undefined;
+  titleAction: HTMLElement | null;
 }
 
-function Planner({ aircraft, type, profile }: PlannerProps) {
+function Planner({ aircraft, type, profile, titleAction }: PlannerProps) {
   const [masses, setMasses] = useSaved(`efb.tl.masses.v1.${aircraft.registration}`, NO_MASSES);
   const [conditions, setConditions] = useSaved('efb.tl.conditions.v4', START);
 
@@ -52,13 +54,16 @@ function Planner({ aircraft, type, profile }: PlannerProps) {
           onMasses={setMasses}
           conditions={conditions}
           onConditions={setConditions}
+          titleAction={titleAction}
         />
         <MassFields masses={masses} onChange={setMasses} />
         <ConditionFields conditions={conditions} onChange={setConditions} />
       </div>
       <div>
         <Distances evaluation={evaluation} />
-        <p className="hint">{evaluation.note}</p>
+        <SmallPrint>
+          <p className="hint">{evaluation.note}</p>
+        </SmallPrint>
       </div>
     </div>
   );
@@ -66,6 +71,7 @@ function Planner({ aircraft, type, profile }: PlannerProps) {
 
 export function TlScreen({ registration }: { registration?: string }) {
   const { listed, aircraft } = useAircraft(registration, 'tl');
+  const [titleAction, setTitleAction] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     if (registration) rememberAircraft(registration);
@@ -79,10 +85,16 @@ export function TlScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <AircraftTitle aircraft={aircraft} />
+      <AircraftTitle aircraft={aircraft} actionRef={setTitleAction} />
       <AircraftChips screen="tl" listed={listed} current={aircraft.registration} />
       {type ? (
-        <Planner key={aircraft.registration} aircraft={aircraft} type={type} profile={profile} />
+        <Planner
+          key={aircraft.registration}
+          aircraft={aircraft}
+          type={type}
+          profile={profile}
+          titleAction={titleAction}
+        />
       ) : (
         <p>{t().tl.unavailable}</p>
       )}

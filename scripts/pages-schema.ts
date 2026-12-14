@@ -1,10 +1,10 @@
 import { z } from 'zod';
-import { link, personName } from './fields';
+import { bilingual, link, personName } from './fields';
 
 const titledLink = z.strictObject({
   title: z.string().min(1),
   short: z.string().min(1).max(12),
-  icon: z.enum(['calendar', 'form', 'weather', 'plane', 'gauge', 'noise', 'clock', 'map']),
+  icon: z.enum(['calendar', 'form', 'weather', 'aircraft', 'gauge', 'noise', 'clock', 'map']),
   url: link,
 });
 
@@ -31,6 +31,14 @@ const contacts = z.strictObject({
   ),
 });
 
+const rules = z.strictObject({
+  title: bilingual,
+  items: z.array(bilingual).min(1),
+  /** Where the lines come from, and the date of that document. */
+  source: bilingual,
+  url: link.optional(),
+});
+
 const airport = z.strictObject({
   address: z.string().min(1),
   phones: z
@@ -46,6 +54,8 @@ const airport = z.strictObject({
     .refine((phones) => phones.some((p) => p.emergency), 'no phone is marked for the emergency page'),
   online: z.array(titledLink),
   briefing: z.array(titledLink),
+  /** Flying without a tower (Betriebsleitung). Nothing about access to the buildings: public. */
+  fob: z.array(rules),
 });
 
 const stations = z.array(z.strictObject({ id: z.string().regex(/^[A-Z]{4}$/), name: z.string().min(1) })).min(1);

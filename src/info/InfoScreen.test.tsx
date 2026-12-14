@@ -15,9 +15,8 @@ it.each([
   expect(link).toHaveClass('action', 'wide');
 });
 it('opens before the first-visit note has been accepted', async () => {
-  window.location.hash = '';
+  window.location.hash = '#/info';
   render(<App />);
-  await userEvent.click(screen.getByRole('link', { name: 'Info & Impressum' }));
   expect(await screen.findByRole('link', { name: 'Impressum' })).toBeVisible();
   await userEvent.click(screen.getByRole('link', { name: 'Zurück' }));
   expect(await screen.findByRole('button', { name: 'Verstanden' })).toBeVisible();

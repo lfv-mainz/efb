@@ -21,6 +21,9 @@ The flight manual and official sources are authoritative.
 | Contact names and roles | `data/contacts.yaml` |
 | Airport phones, links and runway | `data/airport.yaml` |
 
+In Claude Code, `/update-data` compares the data with edfz.de and the club cloud and updates it
+(`.claude/commands/update-data.md`).
+
 Make changes in a pull request. A second person checks them against the source
 document before merging. This repository is public: **no private phone numbers,
 e-mail addresses, passwords or source documents.** Local copies of documents

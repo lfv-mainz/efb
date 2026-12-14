@@ -9,6 +9,7 @@ loading:
   usableFuelL: 109
   secondTank: { armM: 0.1, usableFuelL: 80 } # two wing tanks of 40 l
   fuelKgPerL: 0.72
+  taxiL: 4 # start-up and taxi, from the club loading sheet of D-EUPS
   # Normal category only: [mass, arm], straight lines between the points.
   cgForeM: [[750, 0.205], [1100, 0.428]]
   cgAftM: 0.564

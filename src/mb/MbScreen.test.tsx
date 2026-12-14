@@ -77,7 +77,7 @@ describe('MbScreen', () => {
   it('does not ask for seat positions and says it assumes the middle', () => {
     render(<MbScreen registration="D-EUKS" />);
     expect(screen.queryByRole('radio')).toBeNull();
-    expect(screen.getByText(/Sitze in Mittelstellung/)).toBeVisible();
+    expect(screen.getByText(/Sitze in Mittelstellung/)).toBeInTheDocument();
   });
   it('says so for an aircraft it cannot calculate', () => {
     render(<MbScreen registration="D-MMZI" />);
@@ -102,14 +102,15 @@ describe('MbScreen', () => {
   it('shows only mass and balance: the empty mass with its date, nothing else about the aircraft', () => {
     render(<MbScreen registration="D-EUKS" />);
     expect(screen.getByText('Leer').nextElementSibling).toHaveTextContent('526 kg · 0,461 m');
-    expect(screen.getByText(/Wägung vom 23\.08\.2022/)).toBeVisible();
+    expect(screen.getByText(/Wägung vom 23\.08\.2022/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Flugzeug' })).toBeNull();
     expect(screen.queryByText(/Pate:|Max\. Startmasse/)).toBeNull();
     expect(screen.queryByRole('link', { name: /Unterlagen|edfz\.de/ })).toBeNull();
   });
-  it('puts the clear button into the button grid like all others', () => {
+  it('puts the clear button beside the callsign', () => {
     render(<MbScreen registration="D-EUKS" />);
-    expect(screen.getByRole('button', { name: 'Eingaben leeren' }).parentElement).toHaveClass('buttons');
+    const title = screen.getByRole('heading', { level: 1 }).parentElement!;
+    expect(title).toContainElement(screen.getByRole('button', { name: 'Eingaben leeren' }));
   });
 
   it('asks for rear seats and wing tanks only where there are some', () => {
@@ -127,12 +128,12 @@ describe('MbScreen', () => {
     render(<MbScreen registration="D-ETIK" />);
     expect(screen.queryByRole('alert')).toBeNull();
     expect(screen.getByText('Leer').nextElementSibling).toHaveTextContent('689 kg · 2,146 m');
-    expect(screen.getByText(/Wägung vom 15\.01\.2014/)).toBeVisible();
+    expect(screen.getByText(/Wägung vom 15\.01\.2014/)).toBeInTheDocument();
   });
 
   it('treats the SR20 G6 weighing like any other', () => {
     render(<MbScreen registration="D-ELHW" />);
-    expect(screen.getByText(/Wägung vom/)).toBeVisible();
+    expect(screen.getByText(/Wägung vom/)).toBeInTheDocument();
   });
 
   it('adds up the two rear passengers', async () => {
@@ -207,4 +208,33 @@ describe('envelopeVerdict', () => {
     const { container } = render(<Envelope profile={profile} weighed={weighing!} result={result} />);
     expect(container.querySelector('.mark.landung')).toHaveClass('outside');
   });
+});
+
+it.each([
+  ['D-EUKS', '2'],
+  ['D-ETIK', '4,2'],
+  ['D-EUPS', '4'],
+  ['D-ELHW', '1,5'],
+  ['D-EUMZ', '1'],
+  ['D-MMZH', '2'],
+])('fills in the taxi fuel of %s', (registration, taxi) => {
+  render(<MbScreen registration={registration} />);
+  expect(screen.getByLabelText(/^Anlassen und Rollen/)).toHaveValue(taxi);
+});
+it('keeps a taxi fuel typed by the pilot, and fills it in again after clearing', async () => {
+  const first = render(<MbScreen registration="D-EUKS" />);
+  const field = () => screen.getByLabelText(/^Anlassen und Rollen/);
+  await userEvent.clear(field());
+  await userEvent.type(field(), '5');
+  first.unmount();
+  render(<MbScreen registration="D-EUKS" />);
+  expect(field()).toHaveValue('5');
+  await userEvent.click(screen.getByRole('button', { name: /leeren|löschen/i }));
+  expect(field()).toHaveValue('2');
+});
+it('fills in the taxi fuel for a loading saved before there was the field', () => {
+  const before = { pilotKg: '80', passengerKg: '', baggageKg: '', fuelL: '60', tripL: '' };
+  localStorage.setItem('efb.mb.loading.v1.D-EUKS', JSON.stringify(before));
+  render(<MbScreen registration="D-EUKS" />);
+  expect(screen.getByLabelText(/^Anlassen und Rollen/)).toHaveValue('2');
 });

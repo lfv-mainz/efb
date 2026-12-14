@@ -33,7 +33,7 @@ test('reaches the performance page from the menu without changing its height', a
   const height = async () => (await page.locator('header nav').boundingBox())!.height;
   const plain = await height();
   await page.getByRole('button', { name: 'More' }).click();
-  await page.getByRole('link', { name: 'Performance' }).click();
+  await page.getByRole('link', { name: 'Perf' }).click();
   await expect(page.getByRole('button', { name: 'More' })).toHaveAttribute('aria-current', 'true');
   expect(await height()).toBe(plain);
 });
@@ -58,7 +58,7 @@ test('shows the performance tab beside the others on wide screens', async ({ pag
   for (const width of [736, 1024]) {
     await page.setViewportSize({ width, height: 700 });
     await open(page, '#/leistung');
-    await expect(page.getByRole('link', { name: 'Performance' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByRole('link', { name: 'Perf' })).toHaveAttribute('aria-current', 'page');
     expect(await overflow(page), `at ${width} px`).toBe(0);
     // Every label fits in its own tab.
     const clipped = await page
@@ -82,4 +82,24 @@ test('keeps the aircraft page within 320 px', async ({ page }) => {
   await open(page, '#/steckbrief/D-MMZG');
   await expect(page.getByRole('link', { name: 'Documents' })).toBeVisible();
   expect(await overflow(page)).toBe(0);
+});
+
+test('lists what each aircraft offers below its name on a phone, beside it on a wide screen', async ({ page }) => {
+  for (const [width, below] of [
+    [320, true],
+    [390, true],
+    [1024, false],
+  ] as const) {
+    await page.setViewportSize({ width, height: 700 });
+    await open(page, '#/einstellungen');
+    const row = page.locator('label.row', { hasText: 'D-EUKS' });
+    const box = (await row.boundingBox())!;
+    const flags = (await row.locator('.flags').boundingBox())!;
+    const checkbox = (await row.getByRole('checkbox').boundingBox())!;
+    // Below the name they start right after the checkbox; beside it, far to the right.
+    expect(flags.x - box.x < 60, `at ${width} px`).toBe(below);
+    expect(flags.y > checkbox.y + checkbox.height / 2, `at ${width} px`).toBe(below);
+    expect(checkbox.width, `at ${width} px`).toBeGreaterThan(20);
+    expect(await overflow(page), `at ${width} px`).toBe(0);
+  }
 });

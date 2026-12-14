@@ -8,6 +8,7 @@ loading:
   fuelArmM: 3.9345 # FS 154.9 in, as the figures in the loading table; its header says 153.8
   usableFuelL: 212
   fuelKgPerL: 0.72
+  taxiL: 5.678 # start-up and taxi, 1.5 US gal from the flight manual
   fuelUnit: gal
   # Figure 2-1 (limitations section).
   cgForeM: [[952.5, 3.5001], [1224.7, 3.5331], [1428.8, 3.5839]]

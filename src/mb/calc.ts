@@ -15,6 +15,8 @@ export interface Loading {
   /** The second tank, where there is one. */
   fuel2L: number;
   tripL: number;
+  /** Burnt on the ground, before take-off. */
+  taxiL: number;
 }
 
 export interface Weighed {
@@ -111,13 +113,15 @@ function weightProblems(
 ): string[] {
   const words = t().mb;
   const unit = profile.fuelUnit ?? 'l';
-  const { baggageKg, fuelL, fuel2L, tripL } = loading;
+  const { baggageKg, fuelL, fuel2L, tripL, taxiL } = loading;
+  const onBoard = fuelL + fuel2L;
   const second = profile.secondTank?.usableFuelL ?? 0;
   const checks: [boolean, string][] = [
     [baggageKg > profile.maxBaggageKg, words.baggageOver(profile.maxBaggageKg)],
     [fuelL > profile.usableFuelL, words.fuelOver(`${number(fromLitres(profile.usableFuelL, unit))} ${unitName(unit)}`)],
     [fuel2L > second, words.secondFuelOver(number(second))],
-    [tripL > fuelL + fuel2L, words.tripOverFuel],
+    // Before any fuel is entered the taxi fuel is not missed yet.
+    [tripL + (onBoard > 0 ? taxiL : 0) > onBoard + EPSILON, words.tripOverFuel],
     [zeroFuel.massKg > (profile.maxZeroFuelKg ?? Infinity) + EPSILON, words.zeroFuelOver(profile.maxZeroFuelKg ?? 0)],
     [takeoff.massKg > weighed.maxTakeoffKg + EPSILON, words.takeoffMassOver(weighed.maxTakeoffKg)],
     [landing.massKg > profile.maxLandingKg + EPSILON, words.landingMassOver(profile.maxLandingKg)],
@@ -126,7 +130,7 @@ function weightProblems(
 }
 
 export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Loading): Result {
-  const { pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL } = loading;
+  const { pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL, taxiL } = loading;
   const words = t().mb;
   const seatArm = (aft: number) => profile.seatArmForeM + (profile.seatArmAftM - profile.seatArmForeM) * aft;
   const dry = (pilotSeat: number, passengerSeat: number): Part[] => [
@@ -146,11 +150,13 @@ export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Lo
     aftM: Math.max(...states.map((tanks) => point([...dry(1, 1), ...fuel(tanks)]).armM)),
   });
   const zeroFuel = point(dry(loading.pilotSeat, loading.passengerSeat));
-  const takeoff = judged(profile, flown([[fuelL, fuel2L]]), weighed.maxTakeoffKg);
+  // No more is burnt than there is, so that empty tanks stay empty.
+  const afterBurning = (litres: number) => flown(remaining(fuelL, fuel2L, Math.min(litres, fuelL + fuel2L)));
+  const takeoff = judged(profile, afterBurning(taxiL), weighed.maxTakeoffKg);
   const landingMax = Math.min(profile.maxLandingKg, weighed.maxTakeoffKg);
-  const landing = judged(profile, flown(remaining(fuelL, fuel2L, tripL)), landingMax);
+  const landing = judged(profile, afterBurning(taxiL + tripL), landingMax);
 
-  const entered = [pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL];
+  const entered = [pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL, taxiL];
   if (entered.some((value) => !(value >= 0))) {
     return { zeroFuel, takeoff, landing, problems: [words.onlyNumbers] };
   }

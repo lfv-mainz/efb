@@ -8,6 +8,7 @@ loading:
   fuelArmM: 2.41
   usableFuelL: 182
   fuelKgPerL: 0.72
+  taxiL: 4.2 # start-up and taxi, from the club loading sheet of D-ETIK
   # Normal category only.
   cgForeM: [[885, 2.11], [1107, 2.24]]
   cgAftM: 2.36

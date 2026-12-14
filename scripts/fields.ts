@@ -15,3 +15,6 @@ export const personName = z
   .string()
   .min(1)
   .regex(/^[^0-9@]+$/, 'names only, no phone numbers or e-mail addresses');
+
+/** A sentence in both languages of the app. */
+export const bilingual = z.strictObject({ de: z.string().min(1), en: z.string().min(1) });

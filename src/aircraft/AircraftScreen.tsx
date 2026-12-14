@@ -3,6 +3,7 @@ import { ButtonLink } from '../ButtonLink';
 import type { Aircraft } from '../data';
 import { t } from '../i18n';
 import { day, number } from '../i18n/format';
+import { language } from '../i18n/language';
 import { Icon } from '../navigation/Icon';
 import { PageTitle } from '../PageTitle';
 import { AircraftChips } from './AircraftChips';
@@ -13,10 +14,14 @@ const PAGES = { mb: 'mb', tl: 'tl', perf: 'leistung', speeds: 'speeds' } as cons
 const exact = (value: number) => number(value, { maximumFractionDigits: 3 });
 
 /** What is known about an aircraft; a line for which there is nothing is left out. */
-function factsOf({ category, pate, weighing }: Aircraft): [string, string][] {
+function factsOf(aircraft: Aircraft): [string, string][] {
+  const { category, pate, weighing } = aircraft;
   const words = t().aircraft;
   const facts: [string, string | null | undefined][] = [
     [words.category, words.categories[category]],
+    [words.engine, aircraft.engine],
+    [words.fuel, aircraft.fuel],
+    [words.oil, aircraft.oil],
     [words.pate, pate],
     [words.weighed, weighing && day(weighing.date)],
     [words.emptyMass, weighing && `${exact(weighing.emptyMassKg)} kg`],
@@ -40,6 +45,11 @@ function Details({ aircraft }: { aircraft: Aircraft }) {
             </div>
           ))}
         </dl>
+        {aircraft.servicingNotes?.map((note) => (
+          <p key={note.de} className="notice">
+            {note[language()]}
+          </p>
+        ))}
       </div>
       <div>
         <div className="buttons">

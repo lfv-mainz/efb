@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { link, personName } from './fields';
+import { bilingual, link, personName } from './fields';
 
 const weighing = z
   .strictObject({
@@ -20,6 +20,12 @@ const aircraft = z.strictObject({
   documentsUrl: link.nullable(),
   websiteUrl: link.nullable(),
   pate: personName.nullable(),
+  engine: z.string().min(1),
+  /** The one to fill; the flight manual names what else is approved. */
+  fuel: z.string().min(1),
+  oil: z.string().min(1).nullable(),
+  /** What to watch when refuelling or topping up oil. */
+  servicingNotes: z.array(bilingual).optional(),
   /** Which figures apply: the id in the loading, distance, cruise and speed files. */
   dataType: z.string().min(1),
   weighing: weighing.nullable(),

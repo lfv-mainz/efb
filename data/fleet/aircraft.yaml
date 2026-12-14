@@ -4,7 +4,12 @@
 # dataType: which figures the aircraft uses; the same name appears in the other data files.
 # weighing: from the latest weighing report. A second person checks every change.
 
+# engine: flight manuals. fuel: the one to fill, approved by the manual and sold at EDFZ. oil: what the club fills (reservation system notes, 2026-12-14);
+# SAE 15W-50 for the Lycoming and Continental engines, as the club uses.
 - registration: D-ELHW
+  engine: Lycoming IO-390-C3B6
+  fuel: AVGAS 100LL
+  oil: SAE 15W-50
   dataType: sr20g6
   type: Cirrus SR20 G6
   category: motor
@@ -18,6 +23,12 @@
     maxTakeoffKg: 1428.8
 
 - registration: D-EQBK
+  engine: Rotax 912 S3
+  fuel: Super Plus
+  oil: XPS 5W50
+  servicingNotes:
+    - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
+      en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a211
   type: Aquila A211 GX
   category: motor
@@ -31,6 +42,12 @@
     maxTakeoffKg: 750
 
 - registration: D-EQRS
+  engine: Rotax 912 iSc3
+  fuel: Super Plus
+  oil: XPS 5W50
+  servicingNotes:
+    - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
+      en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a211i
   type: Aquila A211i
   category: motor
@@ -44,6 +61,9 @@
     maxTakeoffKg: 750
 
 - registration: D-ETIK
+  engine: Lycoming O-320-D3G
+  fuel: AVGAS 100LL
+  oil: SAE 15W-50
   dataType: pa28-161
   type: Piper PA-28-161 Warrior III
   category: motor
@@ -57,6 +77,12 @@
     maxTakeoffKg: 1107
 
 - registration: D-EUKS
+  engine: Rotax 912 S3
+  fuel: Super Plus
+  oil: XPS 5W50
+  servicingNotes:
+    - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
+      en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a211
   type: Aquila A211 GX
   category: motor
@@ -70,6 +96,9 @@
     maxTakeoffKg: 750
 
 - registration: D-EUMZ
+  engine: Continental IO-360-ES
+  fuel: AVGAS 100LL
+  oil: SAE 15W-50
   dataType: sr20g1
   type: Cirrus SR20 G1
   category: motor
@@ -83,6 +112,9 @@
     maxTakeoffKg: 1361
 
 - registration: D-EUPS
+  engine: Lycoming O-360-A
+  fuel: AVGAS 100LL
+  oil: SAE 15W-50
   dataType: dr400
   type: Robin DR 401
   category: motor
@@ -96,6 +128,12 @@
     maxTakeoffKg: 1100
 
 - registration: D-EWER
+  engine: Rotax 912 S3
+  fuel: Super Plus
+  oil: XPS 5W50
+  servicingNotes:
+    - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
+      en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a210
   type: Aquila A210
   category: motor
@@ -109,6 +147,12 @@
     maxTakeoffKg: 750
 
 - registration: D-EZHS
+  engine: Rotax 912 iSc3
+  fuel: Super Plus
+  oil: XPS 5W50
+  servicingNotes:
+    - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
+      en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a211i
   type: Aquila A211i
   category: motor
@@ -122,6 +166,9 @@
     maxTakeoffKg: 750
 
 - registration: D-MMZG
+  engine: Rotax 912 ULS
+  fuel: Super Plus
+  oil: AeroShell Sport Plus 4
   dataType: fk9-ft
   type: FK9 Mk VI
   category: ul
@@ -135,6 +182,9 @@
     maxTakeoffKg: 600
 
 - registration: D-MMZH
+  engine: Rotax 912 ULS
+  fuel: Super Plus
+  oil: AeroShell Sport Plus 4
   dataType: fk9-wt
   type: FK9 Mk VI
   category: ul
@@ -148,6 +198,9 @@
     maxTakeoffKg: 600
 
 - registration: D-MMZI
+  engine: Rotax 912 iS
+  fuel: Super Plus
+  oil: null
   dataType: wt9
   type: Dynamic WT-9
   category: ul

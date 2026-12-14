@@ -10,8 +10,8 @@ type Found = Fix & { ageMin: number; stale: boolean };
 
 function Coordinates({ latitude, longitude, accuracy, ageMin, stale, children }: Found & { children: ReactNode }) {
   const words = t().emergency;
-  // The position leaves the device only once the pilot has said so.
-  const [allowed, setAllowed] = useAddressConsent();
+  // Can be switched off in the settings; the position then stays on the device.
+  const [allowed] = useAddressConsent();
   const address = useAddress(latitude, longitude, allowed);
   const decimal = new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   return (
@@ -29,16 +29,6 @@ function Coordinates({ latitude, longitude, accuracy, ageMin, stale, children }:
       <p className="address">{fromAirfield(latitude, longitude)}</p>
       {/* Decimal degrees with a point, as rescue control centres and maps take them. */}
       <p className="hint">{`${latitude.toFixed(5)}, ${longitude.toFixed(5)} · ${words.accuracy(Math.round(accuracy))}`}</p>
-      {!allowed && (
-        <>
-          <p className="hint">{words.askAddress}</p>
-          <div className="buttons stacked">
-            <button type="button" className="action wide" onClick={() => setAllowed(true)}>
-              {words.lookUp}
-            </button>
-          </div>
-        </>
-      )}
       {children}
       <p className="hint">{address ? words.addressSource : words.mapCredit}</p>
     </>
@@ -48,7 +38,7 @@ function Coordinates({ latitude, longitude, accuracy, ageMin, stale, children }:
 interface Props {
   position: Position;
   retry: () => void;
-  /** The call buttons: shown after the position, above the map credit. */
+  /** The call buttons: shown after the position, above the map credit */
   children: ReactNode;
 }
 

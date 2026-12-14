@@ -34,13 +34,13 @@ it('DR400: shows the landing distance and why there is no take-off distance', as
   await fill();
   expect(row('Start')).toHaveTextContent('E-614');
   expect(row('Landung')).toHaveTextContent(/\d+ m/);
-  expect(screen.getByText(/Seiten 5-9, 5-10/)).toBeVisible();
+  expect(screen.getByText(/Seiten 5-9, 5-10/)).toBeInTheDocument();
 });
 it('SR20: names the manual and leaves out the Aquila speeds', async () => {
   render(<TlScreen registration="D-EUMZ" />);
   await fill();
   expect(row('Start')).toHaveTextContent(/\d+ m/);
-  expect(screen.getByText(/11934-003/)).toBeVisible();
+  expect(screen.getByText(/11934-003/)).toBeInTheDocument();
   expect(screen.queryByText(/Abheben 50/)).toBeNull();
 });
 it('SR20 G6: says what the air conditioner adds to the take-off', () => {

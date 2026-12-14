@@ -21,9 +21,9 @@ it.each(['D-ELHW', 'D-EUMZ'])('%s: takes the fuel for mass and balance in US gal
   await type(/Pilot \(kg\)/, '80');
   await type(/Kraftstoff \(US gal\)/, '30');
   expect(box(/Verbrauch \(US gal\)/)).toBeVisible();
-  // 30 US gal are 113.56 l, or 81.8 kg.
-  const empty = registration === 'D-ELHW' ? 958.9 : 971;
-  const takeoff = Math.ceil(empty + 80 + 81.76);
+  // Of 30 US gal the taxi fuel is gone at take-off; a gallon is 2.73 kg.
+  const [empty, taxiGal] = registration === 'D-ELHW' ? [958.9, 1.5] : [971, 1];
+  const takeoff = Math.ceil(empty + 80 + (30 - taxiGal) * 3.785411784 * 0.72);
   expect(screen.getByText('Start', { selector: 'dt' }).nextElementSibling).toHaveTextContent(`${takeoff} kg`);
 });
 it('D-EUMZ: allows the 56 US gal usable and no more', async () => {
@@ -82,6 +82,6 @@ it('D-EUMZ: hands the take-off page the mass with the fuel read as gallons', asy
   await type(/Pilot \(kg\)/, '80');
   await type(/Kraftstoff \(US gal\)/, '30');
   const weighed = { emptyMassKg: 971, armM: 3.582, maxTakeoffKg: 1361 };
-  // 971 + 80 + 81.76 kg, shown rounded up.
-  expect(massesFromMb('D-EUMZ', profileFor('D-EUMZ')!, weighed)).toEqual({ takeoffKg: '1133', landingKg: '1133' });
+  // 971 + 80 kg + 29 US gal after taxiing (79.04 kg), shown rounded up.
+  expect(massesFromMb('D-EUMZ', profileFor('D-EUMZ')!, weighed)).toEqual({ takeoffKg: '1131', landingKg: '1131' });
 });

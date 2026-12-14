@@ -1,6 +1,7 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AircraftChips } from '../aircraft/AircraftChips';
 import { AircraftTitle } from '../aircraft/AircraftTitle';
+import { ClearButton } from '../aircraft/ClearButton';
 import { fuelUnitFor, profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
 import { unitSuffix } from '../fuelUnits';
 import { t } from '../i18n';
@@ -16,9 +17,10 @@ interface PlannerProps {
   usableFuelL: number;
   hasMb: boolean;
   model: Model;
+  titleAction: HTMLElement | null;
 }
 
-function Planner({ registration, usableFuelL, hasMb, model }: PlannerProps) {
+function Planner({ registration, usableFuelL, hasMb, model, titleAction }: PlannerProps) {
   const unit = fuelUnitFor(registration);
   // Weather and altitude are the same whichever aircraft; the tanks are each aircraft's own.
   const [flight, setFlight] = useSaved('efb.perf.flight.v1', NEW_FLIGHT);
@@ -39,8 +41,9 @@ function Planner({ registration, usableFuelL, hasMb, model }: PlannerProps) {
           onFlight={setFlight}
           tanks={tanks}
           onTanks={setTanks}
-          onClear={clear}
+          titleAction={titleAction}
         />
+        <ClearButton into={titleAction} onClear={clear} />
       </div>
       <div>
         <Results model={model} evaluation={evaluate(model, usableFuelL, flight, tanks.fuelL, unit)} unit={unit} />
@@ -51,6 +54,7 @@ function Planner({ registration, usableFuelL, hasMb, model }: PlannerProps) {
 
 export function PerfScreen({ registration }: { registration?: string }) {
   const { listed, aircraft } = useAircraft(registration, 'perf');
+  const [titleAction, setTitleAction] = useState<HTMLElement | null>(null);
 
   useEffect(() => {
     if (registration) rememberAircraft(registration);
@@ -66,7 +70,7 @@ export function PerfScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <AircraftTitle aircraft={aircraft} />
+      <AircraftTitle aircraft={aircraft} actionRef={setTitleAction} />
       <AircraftChips screen="leistung" listed={listed} current={aircraft.registration} />
       {model && usableFuelL !== undefined ? (
         <Planner
@@ -75,6 +79,7 @@ export function PerfScreen({ registration }: { registration?: string }) {
           usableFuelL={usableFuelL}
           hasMb={profile !== undefined}
           model={model}
+          titleAction={titleAction}
         />
       ) : (
         <p>{t().perf.unavailable}</p>

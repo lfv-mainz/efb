@@ -108,7 +108,7 @@ it('shows the FK9 speeds in km/h, by flap setting, from the manual', () => {
   ]);
   expect(speeds('Richtwerte', 'Vne')).toEqual([['230']]);
   expect(screen.getByText(/über 7500 ft nur 205 km\/h/)).toBeVisible();
-  expect(screen.getByText(/600 kg/)).toBeVisible();
+  expect(screen.getByText(/600 kg/)).toBeInTheDocument();
   expect(screen.queryByText(/Standardplatzrunde/)).toBeNull();
 });
 it('D-MMZI: has no speeds for now', () => {

@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, expect, it, vi } from 'vitest';
 import { App } from '../App';
 import { airport, contacts } from '../data';
-import { writeStored } from '../storage';
 import { en } from './en';
 import { language } from './language';
 
@@ -21,9 +20,9 @@ it('follows the device: German on a German one, English on any other', () => {
 });
 
 it('switches the whole app from the settings and remembers it', async () => {
-  writeStored('efb.disclaimer.v1', true);
   location.hash = '#/einstellungen';
   render(<App />);
+  await userEvent.click(screen.getByRole('button', { name: 'Verstanden' }));
   await userEvent.click(screen.getByRole('radio', { name: 'English' }));
   expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
   expect(screen.getByRole('link', { name: 'Weather' })).toBeVisible();
@@ -42,7 +41,7 @@ it('has English for every German label that comes from the data files', () => {
     '112',
     'ELT',
     'LFV Mainz Cloud',
-    'AIS (DFS)',
+    'AIS',
     'AIS',
     'SAR Münster',
     'SAR',

@@ -3,11 +3,11 @@
 # Public numbers only. Codes: SERA.13005; BFU number from bfu-web.de.
 emergency:
   calls:
-    - { label: Notruf 112, short: '112', number: '112' }
+    - { label: Notruf, short: '112', number: '112' }
     - { label: BFU Unfallmeldung, short: BFU, number: +49 531 35480 }
   flightPlan:
     # AIS from ais.dfs.de; SAR from the DFS guide "Sicherer Sichtflug", March 2023.
-    - { label: AIS (DFS), short: AIS, number: +49 6103 707 5500 }
+    - { label: AIS, short: AIS, number: +49 6103 707 5500 }
     - { label: SAR Münster, short: SAR, number: +49 251 135757 }
   codes:
     - { label: Notfrequenz, value: '121,5 MHz' }

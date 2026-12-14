@@ -6,6 +6,7 @@ loading:
   maxBaggageKg: 40
   fuelArmM: 0.325
   fuelKgPerL: 0.72
+  taxiL: 2 # start-up and taxi, flight manual section 5
   usableFuelL: 97 # 48.5 l per tank, POH 2.12
   cgForeM: 0.427
   cgAftM: 0.523

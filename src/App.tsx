@@ -1,10 +1,10 @@
 import { AircraftScreen } from './aircraft/AircraftScreen';
 import { useLanguage } from './i18n/language';
 import { t } from './i18n';
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
+import { TitleSlot } from './TitleBar';
 import { OfflineStart } from './pwa/OfflineStart';
 import { RefreshButton } from './pwa/RefreshButton';
-import { Footer } from './Footer';
 import { InfoScreen } from './info/InfoScreen';
 import { AirportScreen } from './airport/AirportScreen';
 import { EmergencyScreen } from './emergency/EmergencyScreen';
@@ -18,10 +18,7 @@ import { PerfScreen } from './perf/PerfScreen';
 import { SpeedsScreen } from './speeds/SpeedsScreen';
 import { Disclaimer } from './disclaimer/Disclaimer';
 import { type Route, useRoute } from './route';
-import { useStored } from './useStored';
 import { WeatherScreen } from './weather/WeatherScreen';
-
-const ACCEPTED_KEY = 'efb.disclaimer.v1';
 
 function Screen({ route }: { route: Route }) {
   if (route.screen === 'mb') return <MbScreen registration={route.registration} />;
@@ -37,12 +34,12 @@ function Screen({ route }: { route: Route }) {
   return <WeatherScreen />;
 }
 
-function Header({ route }: { route: Route }) {
+function Header({ route, titleRef }: { route: Route; titleRef: (slot: HTMLElement | null) => void }) {
   return (
     <header>
       <div className="brand">
         <img src={`${import.meta.env.BASE_URL}badge.png`} alt="Luftfahrtverein Mainz" />
-        <span>Electronic Flight Bag</span>
+        <div className="bar-title" ref={titleRef} />
         <RefreshButton />
         <a
           className="tool emergency"
@@ -51,6 +48,7 @@ function Header({ route }: { route: Route }) {
           aria-current={route.screen === 'emergency' ? 'page' : undefined}
         >
           <Icon name="emergency" />
+          <span className="label">{t().emergency.title}</span>
         </a>
       </div>
       <Navigation route={route} />
@@ -65,15 +63,19 @@ export function App() {
     document.documentElement.lang = lang;
   }, [lang]);
   const route = useRoute();
-  const [accepted, setAccepted] = useStored(ACCEPTED_KEY, (raw) => raw === true, false);
+  const [titleSlot, setTitleSlot] = useState<HTMLElement | null>(null);
+  // Asked again at every start; in an emergency nothing has to be agreed to first.
+  const [accepted, setAccepted] = useState(false);
 
   return (
     <Fragment key={lang}>
-      {accepted ? (
+      {accepted || route.screen === 'emergency' ? (
         <>
-          <Header route={route} />
+          <Header route={route} titleRef={setTitleSlot} />
           <main>
-            <Screen route={route} />
+            <TitleSlot.Provider value={titleSlot}>
+              <Screen route={route} />
+            </TitleSlot.Provider>
           </main>
         </>
       ) : (
@@ -93,7 +95,6 @@ export function App() {
           )}
         </>
       )}
-      <Footer />
     </Fragment>
   );
 }

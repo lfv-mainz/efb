@@ -2,9 +2,9 @@ import { t } from '../i18n';
 import { useCallback, useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { Icon } from '../navigation/Icon';
-import { requestRefresh } from '../refresh';
 
-// One button for "give me the latest": data on screen, and a new app version if one is waiting.
+// Looks for a new app version, and offers it with a button once one is waiting. The data on
+// screen fetches itself: on opening a page, on coming back and when the connection returns.
 export function RefreshButton() {
   const [registration, setRegistration] = useState<ServiceWorkerRegistration>();
   const {
@@ -30,18 +30,14 @@ export function RefreshButton() {
     return () => document.removeEventListener('visibilitychange', checkForUpdate);
   }, [checkForUpdate]);
 
-  const press = () => {
-    if (needRefresh) return void updateServiceWorker(true);
-    requestRefresh();
-    void checkForUpdate();
-  };
+  if (!needRefresh) return null;
 
   return (
     <button
       type="button"
-      className={needRefresh ? 'tool waiting' : 'tool'}
-      aria-label={needRefresh ? t().header.refreshWaiting : t().header.refresh}
-      onClick={press}
+      className="tool waiting"
+      aria-label={t().header.refreshWaiting}
+      onClick={() => void updateServiceWorker(true)}
     >
       <Icon name="reload" />
     </button>

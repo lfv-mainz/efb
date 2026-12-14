@@ -15,7 +15,6 @@ const atFinthen = () => stubLocation((ok) => ok({ coords: { latitude: 49.96853, 
 beforeEach(() => vi.stubGlobal('fetch', () => new Promise<Response>(() => {})));
 afterEach(() => vi.unstubAllGlobals());
 
-const lookUp = () => screen.getByRole('button', { name: 'Adresse nachschlagen' });
 const inFlight = () => screen.getByRole('region', { name: 'Im Flug' });
 const onGround = () => screen.getByRole('region', { name: 'Am Boden' });
 
@@ -82,7 +81,6 @@ it('adds the street address when online, and says that the position was sent for
   }));
   atFinthen();
   render(<EmergencyScreen />);
-  await userEvent.click(lookUp());
   expect(await screen.findByText('Am Flugplatz, Mainz')).toBeInTheDocument();
   expect(screen.getByText(/an OpenStreetMap gesendet/)).toBeInTheDocument();
 });
@@ -134,24 +132,22 @@ it('credits OpenStreetMap in one line', async () => {
   vi.stubGlobal('fetch', async () => ({ ok: true, json: async () => ({ address: { road: 'Am Flugplatz' } }) }));
   atFinthen();
   render(<EmergencyScreen />);
-  await userEvent.click(lookUp());
   await screen.findByText('Am Flugplatz');
   expect(screen.getAllByText(/OpenStreetMap/)).toHaveLength(1);
 });
 
-it('sends the position nowhere until that was confirmed, and asks only once', async () => {
+it('looks up the street by itself, unless that is switched off in the settings', async () => {
   const fetcher = vi.fn(async () => ({ ok: true, json: async () => ({ address: { road: 'Am Flugplatz' } }) }));
   vi.stubGlobal('fetch', fetcher);
   atFinthen();
   const first = render(<EmergencyScreen />);
-  expect(onGround()).toHaveTextContent('an OpenStreetMap gesendet');
-  expect(fetcher).not.toHaveBeenCalled();
-  await userEvent.click(lookUp());
   await screen.findByText('Am Flugplatz');
+  expect(screen.queryByRole('button', { name: /nachschlagen/ })).toBeNull();
   first.unmount();
+  fetcher.mockClear();
+  localStorage.setItem('efb.address.v1', 'false');
   render(<EmergencyScreen />);
-  await screen.findByText('Am Flugplatz');
-  expect(screen.queryByRole('button', { name: 'Adresse nachschlagen' })).toBeNull();
+  expect(fetcher).not.toHaveBeenCalled();
 });
 
 it('prints every number on its button, for dialling from another phone', () => {
@@ -175,4 +171,21 @@ it('credits OpenStreetMap below the call buttons', () => {
   const credit = within(onGround()).getByText(/OpenStreetMap-Mitwirkende/);
   const last = within(onGround()).getAllByRole('link').at(-1)!;
   expect(last.compareDocumentPosition(credit) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});
+
+it('lists 112 first among the other numbers, below the position', () => {
+  atFinthen();
+  render(<EmergencyScreen />);
+  const [first, second] = within(onGround()).getAllByRole('link');
+  expect(first).toHaveAttribute('href', 'tel:112');
+  expect(first!.parentElement).toBe(second!.parentElement);
+  const position = within(onGround()).getByText(/Flugplatz Mainz-Finthen/);
+  expect(position.compareDocumentPosition(first!)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});
+
+it('writes 112 on its button like the other numbers', () => {
+  render(<EmergencyScreen />);
+  const first = within(onGround()).getAllByRole('link')[0]!;
+  expect(first.querySelector('.dial')).toHaveTextContent('112');
+  expect(first).toHaveTextContent('Notruf112');
 });

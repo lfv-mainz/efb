@@ -26,6 +26,8 @@ const profile = z
     fuelArmM: positive,
     fuelKgPerL: positive,
     usableFuelL: positive,
+    /** Fuel burnt on the ground before take-off. */
+    taxiL: positive,
     secondTank: z.strictObject({ armM: positive, usableFuelL: positive }).optional(),
     cgForeM: limit,
     cgAftM: limit,

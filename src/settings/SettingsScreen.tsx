@@ -1,4 +1,5 @@
 import { PageTitle } from '../PageTitle';
+import { UpdateCheck } from './UpdateCheck';
 import { chooseLanguage, chosenLanguage, type LanguageChoice } from '../i18n/language';
 import { t } from '../i18n';
 import { useState } from 'react';
@@ -98,30 +99,39 @@ export function SettingsScreen() {
   return (
     <>
       <PageTitle title={words.title}>{words.local}</PageTitle>
-      <Picker title={words.language} name="language" options={languages} value={choice} onChange={pickLanguage} />
-      <Picker title={words.appearance} name="theme" options={themes} value={theme} onChange={pickTheme} />
-      <section aria-label={words.privacy}>
-        <h2>{words.privacy}</h2>
-        <label className="row">
-          <input
-            type="checkbox"
-            checked={addressAllowed}
-            onChange={(event) => setAddressAllowed(event.target.checked)}
+      <div className="split">
+        <div>
+          <Picker title={words.language} name="language" options={languages} value={choice} onChange={pickLanguage} />
+          <Picker title={words.appearance} name="theme" options={themes} value={theme} onChange={pickTheme} />
+          <section aria-label={words.privacy}>
+            <h2>{words.privacy}</h2>
+            <label className="row">
+              <input
+                type="checkbox"
+                checked={addressAllowed}
+                onChange={(event) => setAddressAllowed(event.target.checked)}
+              />
+              {words.addressLookup}
+            </label>
+          </section>
+          <Choices
+            storageKey="efb.hiddenStations.v1"
+            groups={[
+              { title: words.stations, options: stations.map((s) => ({ id: s.id, label: `${s.name} (${s.id})` })) },
+            ]}
           />
-          {words.addressLookup}
-        </label>
-      </section>
-      <Choices
-        storageKey="efb.hidden.v1"
-        groups={[
-          { title: words.planes, options: aircraftOptions('motor') },
-          { title: words.microlights, options: aircraftOptions('ul') },
-        ]}
-      />
-      <Choices
-        storageKey="efb.hiddenStations.v1"
-        groups={[{ title: words.stations, options: stations.map((s) => ({ id: s.id, label: `${s.name} (${s.id})` })) }]}
-      />
+          <UpdateCheck />
+        </div>
+        <div>
+          <Choices
+            storageKey="efb.hidden.v1"
+            groups={[
+              { title: words.planes, options: aircraftOptions('motor') },
+              { title: words.microlights, options: aircraftOptions('ul') },
+            ]}
+          />
+        </div>
+      </div>
     </>
   );
 }

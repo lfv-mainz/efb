@@ -1,7 +1,6 @@
 import { PageTitle } from '../PageTitle';
 import { clock } from '../i18n/format';
 import { t } from '../i18n';
-import { ButtonLink } from '../ButtonLink';
 import { Meteogram } from './Meteogram';
 import { fetchMetar, loadMetar, saveMetar, type MetarFile } from '../metar/data';
 import { MetarSection } from '../metar/MetarSection';
@@ -54,15 +53,6 @@ export function WeatherScreen({ load = latestWeather, metar = latestMetar, now =
                 <DaylightCells time={time} />
               </Readings>
               <p className="hint">{t().weather.source}</p>
-              <div className="buttons stacked">
-                <ButtonLink
-                  href="https://www.dwd.de/DE/leistungen/beobachtung/beobachtung.html"
-                  icon="globe"
-                  short="DWD"
-                  title={t().weather.dwd}
-                  wide
-                />
-              </div>
             </>
           ) : (
             <dl className="readings">

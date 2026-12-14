@@ -196,6 +196,7 @@ shared:
     pilotMinKg: 60
     baggageArmM: 1.38
     fuelKgPerL: 0.72 # not in the manual; from the club's sheet
+    taxiL: 2 # start-up and taxi, from the club loading sheet of D-MMZG
     cgForeM: 0.24
     cgAftM: 0.456
     maxLandingKg: 600

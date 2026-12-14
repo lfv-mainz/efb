@@ -20,4 +20,5 @@ export const toLoading = (text: Inputs, unit: FuelUnit = 'l'): Loading => ({
   fuelL: toLitres(toNumber(text.fuelL), unit),
   fuel2L: toLitres(toNumber(text.fuel2L), unit),
   tripL: toLitres(toNumber(text.tripL), unit),
+  taxiL: toLitres(toNumber(text.taxiL), unit),
 });

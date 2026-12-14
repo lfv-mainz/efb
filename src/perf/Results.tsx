@@ -6,6 +6,7 @@ import { t } from '../i18n';
 import type { Evaluation, Plan } from './evaluate';
 import type { Model } from './model';
 import { CruiseTable, SegmentHint, SegmentTable, TripTable } from './Tables';
+import { SmallPrint } from '../SmallPrint';
 
 const signed = (value: number) => (value >= 0 ? '+' : '') + number(value, { maximumFractionDigits: 0 });
 
@@ -96,7 +97,9 @@ export function Results({ model, evaluation, unit }: { model: Model; evaluation:
         </>
       )}
       {source.kind === 'flow' && <p className="notice">{t().perf.sampleManual}</p>}
-      <p className="hint">{t().perf.source(source.data.manual, pagesOf(model))}</p>
+      <SmallPrint>
+        <p className="hint">{t().perf.source(source.data.manual, pagesOf(model))}</p>
+      </SmallPrint>
     </>
   );
 }

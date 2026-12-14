@@ -18,6 +18,7 @@ describe('calc', () => {
     baggageKg: 0,
     fuelL: 60,
     tripL: 0,
+    taxiL: 0,
     ...over,
   });
 
@@ -127,6 +128,7 @@ describe('moreAircraft', () => {
     baggageKg: 0,
     fuelL: 0,
     fuel2L: 0,
+    taxiL: 0,
     tripL: 0,
     ...over,
   });
@@ -232,5 +234,40 @@ describe('moreAircraft', () => {
     expect(etik.armM).toBeCloseTo(2.1459, 4);
     const front = calculate(profile('D-ETIK'), etik, load({ pilotKg: 80, passengerKg: 75, fuelL: 120 }));
     expect(front.problems).toEqual([]);
+  });
+});
+
+describe('taxi fuel', () => {
+  const a211 = profiles.find((p) => p.id === 'a211')!;
+  const weighed = { emptyMassKg: 506, armM: 0.44, maxTakeoffKg: 750 };
+  const flight = (over: Partial<Loading>) =>
+    calculate(a211, weighed, {
+      pilotKg: 80,
+      pilotSeat: 0.5,
+      passengerKg: 0,
+      passengerSeat: 0.5,
+      rearKg: 0,
+      baggageKg: 0,
+      fuelL: 60,
+      fuel2L: 0,
+      tripL: 0,
+      taxiL: 0,
+      ...over,
+    });
+
+  it('comes off before take-off, and so off the landing mass too', () => {
+    const [without, withIt] = [flight({ tripL: 20 }), flight({ tripL: 20, taxiL: 2 })];
+    expect(without.takeoff.massKg - withIt.takeoff.massKg).toBeCloseTo(1.44);
+    expect(without.landing.massKg - withIt.landing.massKg).toBeCloseTo(1.44);
+    expect(withIt.zeroFuel.massKg).toBe(without.zeroFuel.massKg);
+  });
+  it('never takes more than there is', () => {
+    const empty = flight({ fuelL: 0, taxiL: 2 });
+    expect(empty.takeoff.massKg).toBe(empty.zeroFuel.massKg);
+    expect(empty.problems).toEqual([]);
+  });
+  it('counts towards the fuel that is needed', () => {
+    expect(flight({ tripL: 59, taxiL: 2 }).problems).toContain('Verbrauch größer als Kraftstoff');
+    expect(flight({ tripL: 58, taxiL: 2 }).problems).toEqual([]);
   });
 });

@@ -19,24 +19,19 @@ function CallButton({ call }: { call: (typeof ORDER)[number] }) {
     >
       <Icon name="phone" />
       <span>{fromData(call.label)}</span>
-      {/* 112 is its own label. */}
-      {call.number.length > 3 && <span className="dial">{call.number}</span>}
+      <span className="dial">{call.number}</span>
     </a>
   );
 }
 
 export function OnGround({ position, retry, active }: { position: Position; retry: () => void; active: boolean }) {
   const words = t().emergency;
-  const [first, ...others] = ORDER;
   return (
     <section className="view" aria-label={words.onGround} data-active={active || undefined}>
       <h2>{words.onGround}</h2>
-      <div className="buttons stacked">
-        <CallButton call={first!} />
-      </div>
       <MyPosition position={position} retry={retry}>
         <div className="buttons stacked">
-          {others.map((call) => (
+          {ORDER.map((call) => (
             <CallButton key={call.number} call={call} />
           ))}
         </div>

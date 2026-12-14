@@ -36,10 +36,50 @@
   stroke: currentColor;
   stroke-width: 2;
 }
-/* The number beside its label on a wide call button. */
+/* Call buttons read as a list: the names on one line down the left, the numbers down the right. */
+.view .buttons.stacked a.wide {
+  justify-content: flex-start;
+  text-align: left;
+}
 .dial {
-  margin-left: 0.5rem;
+  margin-left: auto;
   font-family: var(--text);
   font-weight: 400;
   white-space: nowrap;
+}
+/* Light signals: a dot in the lamp's colour, ringed where it flashes, beside the words. */
+.lights summary {
+  min-height: 44px;
+  color: var(--heading);
+  font: 600 1.05rem/44px var(--display);
+  cursor: pointer;
+}
+.lights table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  text-align: left;
+}
+.lights th,
+.lights td {
+  padding: 0.3rem 0.4rem 0.3rem 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.lights thead th {
+  color: var(--quiet);
+  font-weight: 400;
+}
+.lamp {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.35rem;
+  border: 1px solid var(--quiet);
+  border-radius: 50%;
+  background: currentcolor;
+}
+.lamp.flashing {
+  outline: 2px dotted currentcolor;
+  outline-offset: 2px;
 }

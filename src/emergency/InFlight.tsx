@@ -1,6 +1,7 @@
 import { contacts as data } from '../data';
 import { fromData, t } from '../i18n';
 import { useOwnAircraft } from './ownAircraft';
+import { LightSignals } from './LightSignals';
 import type { Position } from './position';
 import { fromAirfield } from './Surroundings';
 
@@ -43,6 +44,7 @@ export function InFlight({ position, active }: { position: Position; active: boo
       </dl>
       <p className="hint">{words.frequencyFirst}</p>
       <Mayday position={position} />
+      <LightSignals />
     </section>
   );
 }

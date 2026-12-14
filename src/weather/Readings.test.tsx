@@ -14,16 +14,12 @@ const report = {
   pressureMslHpa: null,
 };
 
-it('keeps the cloud base short and links the DWD observations', async () => {
+it('keeps the cloud base short and marks what is calculated', async () => {
   render(<WeatherScreen load={async () => report} metar={() => new Promise<never>(() => {})} />);
   expect(await screen.findByText('Wolkenbasis GND')).toBeVisible();
   for (const label of ['Wolkenbasis GND', 'Wolkenbasis MSL', 'Druckhöhe EDFZ']) {
     expect(screen.getByText(label).parentElement).toHaveTextContent(/berechnet$/);
   }
-  expect(screen.getByRole('link', { name: 'Messwerte beim DWD' })).toHaveAttribute(
-    'href',
-    'https://www.dwd.de/DE/leistungen/beobachtung/beobachtung.html',
-  );
 });
 it('shows temperature, dew point and pressure as whole numbers', () => {
   const measure = (value: number) => ({ value, station: 'x', distanceM: 1500 });

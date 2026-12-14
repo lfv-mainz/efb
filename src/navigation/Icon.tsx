@@ -12,6 +12,8 @@ const PATHS = {
   calendar: 'M4 6h16v15H4Z M4 10h16 M8 3v5 M16 3v5',
   form: 'M8 4h8v3H8Z M8 5H5v16h14V5h-3 M9 14l2 2 4-4',
   aircraft: 'M12 3l1.500 2v5l7.500 4v2l-7.500-2v4l2.500 2v1L12 20l-4 1v-1l2.500-2v-4L3 16v-2l7.500-4V5Z',
+  // The attitude indicator: instrument flight.
+  gauge: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M3.5 12H8l4 3 4-3h4.5',
   speeds: 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18 M12 12l4-3 M12 6v1',
   perf: 'M3 17a9 9 0 0 1 18 0 M12 17l4-6 M3 17h18',
   noise: 'M4 9v6h4l5 4V5L8 9Z M17 9a4 4 0 0 1 0 6 M20 7a8 8 0 0 1 0 10',

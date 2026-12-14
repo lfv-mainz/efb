@@ -71,23 +71,10 @@ header nav a {
 header nav a[aria-current='page'] {
   border-bottom-color: var(--sky);
 }
-main,
-footer > div {
+main {
   max-width: var(--page);
   margin: 0 auto;
   padding: 1rem max(1rem, env(safe-area-inset-left));
-}
-/* The disclaimer band. */
-footer {
-  margin-top: 1.5rem;
-  border-top: 4px solid var(--action);
-  background: var(--surface);
-  color: var(--quiet);
-  font-size: 0.85rem;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-footer p {
-  margin: 0.4rem 0;
 }
 h1,
 h2,
@@ -122,22 +109,48 @@ h2 {
 /* The info button sits beside the callsign; the type keeps its line below. */
 .aircraft-title {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
   column-gap: 0.25rem;
 }
 .aircraft-title .subtitle {
   grid-area: 2 / 1 / 3 / -1;
 }
-.aircraft-title a {
-  grid-area: 1 / 2;
-  justify-self: start;
-  display: grid;
-  place-content: center;
+.title-action {
+  grid-area: 1 / 3;
+  display: flex;
+  gap: 0.25rem;
+}
+.page-actions {
+  display: contents;
+}
+/* Every button beside the callsign: the same square, icon over at most one word. */
+.title-action > a,
+.title-action button {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   width: 44px;
   height: 44px;
-  margin-block: -0.5rem;
-  color: var(--heading);
+  min-height: 44px;
+  padding: 0;
+  background: var(--action);
+  color: var(--on-action);
+}
+.title-action svg {
+  width: 26px;
+  height: 26px;
+}
+.title-action button span {
+  text-align: center;
+  font-size: 0.52rem;
+  line-height: 1.1;
+}
+.title-action button:has(span) svg {
+  width: 20px;
+  height: 20px;
 }
 .facts {
   margin: 0.5rem 0;
@@ -219,7 +232,6 @@ button:disabled {
   gap: 1px;
   margin: 0.5rem 0;
   background: var(--line);
-  border-block: 1px solid var(--line);
 }
 .readings div {
   display: flex;

@@ -121,13 +121,13 @@ it('takes the masses over from M&B on request and notices later changes', async 
   const first = render(<TlScreen registration="D-EUKS" />);
   expect(box(/Startmasse/)).toHaveValue('');
   await click('Massen aus M&B übernehmen');
-  expect(box(/Startmasse/)).toHaveValue('669');
-  expect(box(/Landemasse/)).toHaveValue('647');
+  expect(box(/Startmasse/)).toHaveValue('668');
+  expect(box(/Landemasse/)).toHaveValue('646');
   expect(screen.queryByText('M&B hat sich geändert')).toBeNull();
   first.unmount();
   saveLoading('90');
   render(<TlScreen registration="D-EUKS" />);
-  expect(box(/Startmasse/)).toHaveValue('669');
+  expect(box(/Startmasse/)).toHaveValue('668');
   expect(screen.getByText('M&B hat sich geändert')).toBeVisible();
 });
 it('says when M&B has nothing to hand over', async () => {
@@ -177,7 +177,7 @@ it('warns that the weather is from Finthen when another airfield is chosen', asy
 });
 it('gives heights in feet with their reference', async () => {
   render(<TlScreen registration="D-EUKS" />);
-  expect(screen.getByText(/EDFZ: 1000 m, 760 ft MSL/)).toBeVisible();
+  expect(screen.getByText(/EDFZ: 1000 m, 760 ft MSL/)).toBeInTheDocument();
   await userEvent.click(other());
   expect(box(/Höhe \(ft MSL\)/)).toBeVisible();
 });
@@ -311,7 +311,7 @@ it('counts gusts also without a mean wind', async () => {
 
 it('names what the manual adds for humidity and contaminated runways', () => {
   render(<TlScreen registration="D-EUKS" />);
-  expect(screen.getByText(/Luftfeuchtigkeit: Start bis \+10 %.*Schnee/)).toBeVisible();
+  expect(screen.getByText(/Luftfeuchtigkeit: Start bis \+10 %.*Schnee/)).toBeInTheDocument();
 });
 
 it('states the pressure altitude the distances are worked out for, with its source', async () => {

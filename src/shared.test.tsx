@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react';
 import { expect, it, afterEach, vi, describe } from 'vitest';
-import { Footer } from './Footer';
 import { AirportScreen } from './airport/AirportScreen';
 import { ContactsScreen } from './contacts/ContactsScreen';
 import { EmergencyScreen } from './emergency/EmergencyScreen';
@@ -11,13 +10,6 @@ import { MbScreen } from './mb/MbScreen';
 import { SettingsScreen } from './settings/SettingsScreen';
 import { TlScreen } from './tl/TlScreen';
 import { WeatherScreen } from './weather/WeatherScreen';
-
-describe('Footer', () => {
-  it('leads to the Info page, under a name that also says Impressum', () => {
-    render(<Footer />);
-    expect(screen.getByRole('link', { name: 'Info & Impressum' })).toHaveAttribute('href', '#/info');
-  });
-});
 
 describe('ButtonLink', () => {
   it.each([

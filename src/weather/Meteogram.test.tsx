@@ -1,6 +1,5 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { requestRefresh } from '../refresh';
 import { Meteogram } from './Meteogram';
 
 const URL = 'https://www.yr.no/en/content/2-2874225/meteogram.svg';
@@ -26,12 +25,6 @@ it('opens full screen without leaving the app', () => {
 afterEach(() => {
   delete document.documentElement.dataset.theme;
   vi.useRealTimers();
-});
-it('tries again on refresh after a failure', () => {
-  render(<Meteogram />);
-  fireEvent.error(image());
-  act(() => requestRefresh());
-  expect(image()).toBeVisible();
 });
 it('tries again when the connection or the app comes back', () => {
   for (const [target, name] of [

@@ -2,6 +2,7 @@ import { t } from '../i18n';
 import { useState } from 'react';
 import type { LoadingProfile } from '../../scripts/loading-schema';
 import type { Weighed } from '../mb/calc';
+import { IntoTitle } from '../aircraft/IntoTitle';
 import { massesFromMb } from './fromMb';
 import { OTHER } from './runway';
 import type { Conditions, Masses } from './saved';
@@ -17,12 +18,22 @@ interface Props {
   onMasses: (patch: Partial<Masses>) => void;
   conditions: Conditions;
   onConditions: (patch: Partial<Conditions>) => void;
+  titleAction: HTMLElement | null;
 }
 
 const stamp = (m: { takeoffKg: string; landingKg: string }) => `${m.takeoffKg}/${m.landingKg}`;
 
 // Fills the fields from M&B and from the weather, on request only.
-export function Prefill({ registration, profile, weighed, masses, onMasses, conditions, onConditions }: Props) {
+export function Prefill({
+  registration,
+  profile,
+  weighed,
+  masses,
+  onMasses,
+  conditions,
+  onConditions,
+  titleAction,
+}: Props) {
   const [empty, setEmpty] = useState(false);
   const [note, setNote] = useState('');
   const [refused, setRefused] = useState<string[]>([]);
@@ -45,7 +56,7 @@ export function Prefill({ registration, profile, weighed, masses, onMasses, cond
 
   return (
     <>
-      <div className="buttons">
+      <IntoTitle into={titleAction}>
         {profile && <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().tl.copyMb} onClick={takeMasses} />}
         <TransferButton
           icon="weather"
@@ -53,7 +64,7 @@ export function Prefill({ registration, profile, weighed, masses, onMasses, cond
           title={t().tl.copyWeather}
           onClick={() => void takeWeather()}
         />
-      </div>
+      </IntoTitle>
       {empty && <p className="hint">{t().tl.noLoading}</p>}
       {refused.length > 0 && <p className="notice">{t().tl.notTaken(refused.join(', '))}</p>}
       {changed && <p className="notice">{t().tl.mbChanged}</p>}

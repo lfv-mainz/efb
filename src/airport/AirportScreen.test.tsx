@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
 import { AirportScreen } from './AirportScreen';
 
@@ -50,4 +50,44 @@ it('has at most five tiles in a row, each with a word short enough for a fifth o
   const row = screen.getByRole('link', { name: /Flugleitung anrufen/ }).parentElement!;
   const words = [...row.children].map((tile) => tile.textContent);
   expect(words).toEqual(['Flugleitung', 'Verein', 'Buchen', 'PPR', 'Cloud']);
+});
+
+const fob = () => screen.getByRole('region', { name: 'Fliegen ohne Betriebsleitung' });
+/** The text of one part, found by the title one taps to open it. */
+const part = (title: RegExp) => within(fob()).getByText(title).closest('details')!.textContent;
+
+it('tells the rules for flying without a tower, during and outside opening hours', () => {
+  render(<AirportScreen />);
+  expect(part(/^Während der Öffnungszeiten/)).toMatch(/5 Minuten vor dem Einflug in die Platzrunde/);
+  expect(part(/^Außerhalb der Öffnungszeiten/)).toMatch(/Nur für eingewiesene.*Vereinsmitglieder/);
+  expect(part(/^Außerhalb der Öffnungszeiten/)).toMatch(/spätestens eine Stunde vor/);
+  expect(within(fob()).getByRole('link', { name: /edfz\.de/ })).toHaveAttribute(
+    'href',
+    'https://edfz.de/flugplatz/pilot-briefing/fob/',
+  );
+});
+it('has the radio calls and how to switch on the runway lights', () => {
+  render(<AirportScreen />);
+  expect(part(/^Funksprüche/)).toMatch(/Endanflug Piste 07\/25/);
+  expect(part(/^Funksprüche/)).toMatch(/Rollhalt Piste 07\/25, abflugbereit/);
+  expect(part(/^Landebahnbefeuerung/)).toMatch(/7-mal innerhalb von 8 Sekunden/);
+});
+it('says nothing about keys or the alarm system, which are not for the public', () => {
+  render(<AirportScreen />);
+  expect(fob().textContent).not.toMatch(/Alarm|Schlüssel|Tresor|Kaution/i);
+});
+it('has the same parts in English', () => {
+  Object.defineProperty(navigator, 'language', { get: () => 'en-GB', configurable: true });
+  render(<AirportScreen />);
+  const region = screen.getByRole('region', { name: 'Flying without a tower' });
+  expect(region.querySelectorAll('details')).toHaveLength(4);
+  expect(region.textContent).toMatch(/7 times within 8 seconds/);
+  Object.defineProperty(navigator, 'language', { get: () => 'de-DE', configurable: true });
+});
+
+it('draws something in every button on the page', () => {
+  const { container } = render(<AirportScreen />);
+  const icons = [...container.querySelectorAll('a.action')];
+  expect(icons.length).toBeGreaterThan(8);
+  for (const link of icons) expect(link.querySelector('path')?.getAttribute('d'), link.textContent!).toBeTruthy();
 });

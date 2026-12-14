@@ -1,7 +1,6 @@
 import { t } from '../i18n';
 import { useCallback, useState } from 'react';
 import { useDark } from '../preferences/useDark';
-import { useOnRefresh } from '../refresh';
 import { useOnReturn } from '../useOnReturn';
 import { ZoomableImage } from '../ZoomableImage';
 
@@ -24,7 +23,6 @@ export function Meteogram() {
     setUpd(slot());
     setFailed(false);
   }, []);
-  useOnRefresh(reload);
   useOnReturn(reload);
 
   return (

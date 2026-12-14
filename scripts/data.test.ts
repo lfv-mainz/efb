@@ -25,6 +25,9 @@ describe('aircraft-schema', () => {
     pate: null,
     dataType: 'dr400',
     weighing: null,
+    engine: 'x',
+    fuel: 'AVGAS 100LL',
+    oil: null,
   };
   const one = (patch: object) => parseFleet([{ ...ok, ...patch }]);
 
@@ -62,6 +65,12 @@ describe('loading-schema', () => {
   const of = (id: string) => data.find((p) => p.id === id);
 
   describe('the loading figures', () => {
+    it('takes the same taxi fuel as the cruise figures of the manual', () => {
+      const litres = Object.fromEntries(data.map((p) => [p.id, p.taxiL]));
+      for (const c of parts().cruise) expect(litres[c.profile]).toBe(c.fuel.taxiL);
+      for (const c of parts().cruiseTables)
+        if (c.taxiGal) expect(litres[c.profile]).toBeCloseTo(c.taxiGal * 3.785411784, 3);
+    });
     it('gives the A211i its smaller usable fuel', () => {
       expect(of('a211i')?.usableFuelL).toBe(97);
       expect(of('a211')?.usableFuelL).toBe(109.6);
@@ -203,6 +212,7 @@ describe('pages-schema', () => {
     briefing: [],
     phones: [{ label: 'Verein', short: 'Verein', number: '+49 1', emergency: true }],
     online: [{ title: 't', short: 't', icon: 'map', url }],
+    fob: [],
   });
 
   it.each(['https://lfv-mainz.cloud/f/123', 'https://edfz.de/doc.pdf'])('accepts the link %s', (url) =>

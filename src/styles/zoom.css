@@ -12,7 +12,7 @@
   z-index: 10;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
+  background: var(--paper);
   padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
 }
 .overlay-tools {

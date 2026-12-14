@@ -18,6 +18,7 @@ export function InfoScreen() {
           <ButtonLink key={href} href={href} icon={icon} short={name} title={name} wide />
         ))}
       </div>
+      <p className="hint">{t().disclaimer.text}</p>
     </>
   );
 }

@@ -35,10 +35,10 @@ it('lists all planes with what the app can do for each', () => {
   const item = (call: string) => planes().find((li) => li.textContent!.startsWith(call))!;
   expect(within(item('D-EUKS')).getByText('M&B')).toHaveClass('flag');
   expect(within(item('D-EUKS')).getByText('Start/Ldg')).toHaveClass('flag');
-  expect(within(item('D-EUKS')).getByText('Leistung')).toHaveClass('flag');
+  expect(within(item('D-EUKS')).getByText('Perf')).toHaveClass('flag');
   expect(within(item('D-EUPS')).getByText('M&B')).toHaveClass('flag');
   expect(within(item('D-ETIK')).getByText('Start/Ldg')).toHaveClass('flag');
-  expect(within(item('D-ETIK')).getByText('Leistung')).toHaveClass('flag');
+  expect(within(item('D-ETIK')).getByText('Perf')).toHaveClass('flag');
   // The WT9 is listed, but left out for now.
   expect(item('D-MMZI').querySelector('.flag')).toBeNull();
   expect(within(item('D-MMZI')).queryByRole('checkbox')).toBeNull();
@@ -60,17 +60,17 @@ it('keeps what was deselected in one section when something is deselected in the
 it('names the pages in English on an English device', () => {
   Object.defineProperty(navigator, 'language', { get: () => 'en-GB', configurable: true });
   render(<SettingsScreen />);
-  expect(screen.getAllByText('Performance').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Perf').length).toBeGreaterThan(0);
   expect(screen.queryByText('Leistung')).toBeNull();
   Object.defineProperty(navigator, 'language', { get: () => 'de-DE', configurable: true });
 });
 
-it('lets the pilot allow the address lookup and take it back', async () => {
+it('has the address lookup on, and lets the pilot switch it off and on', async () => {
   render(<SettingsScreen />);
   const consent = box(/OpenStreetMap/);
-  expect(consent).not.toBeChecked();
-  await userEvent.click(consent);
-  expect(localStorage.getItem('efb.address.v1')).toBe('true');
+  expect(consent).toBeChecked();
   await userEvent.click(consent);
   expect(localStorage.getItem('efb.address.v1')).toBe('false');
+  await userEvent.click(consent);
+  expect(localStorage.getItem('efb.address.v1')).toBe('true');
 });

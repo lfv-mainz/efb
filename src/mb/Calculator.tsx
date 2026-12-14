@@ -2,13 +2,14 @@ import { unitName } from '../fuelUnits';
 import { day } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
-import { Icon } from '../navigation/Icon';
+import { ClearButton } from '../aircraft/ClearButton';
 import { Remarks } from './Cautions';
 import { calculate, type Weighed } from './calc';
 import { Envelope } from './Envelope';
 import { Results } from './Results';
-import { EMPTY, useSavedInputs } from './savedInputs';
+import { emptyFor, useSavedInputs } from './savedInputs';
 import { toLoading } from './toLoading';
+import { SmallPrint } from '../SmallPrint';
 
 // Only the fields this aircraft has a place for, with their labels.
 const fieldsFor = (profile: LoadingProfile) => {
@@ -24,6 +25,7 @@ const fieldsFor = (profile: LoadingProfile) => {
     { key: 'baggageKg', label: words.baggage, shown: true },
     { key: 'fuelL', label: two ? words.mainFuel : words.fuel(unit), shown: true },
     { key: 'fuel2L', label: words.secondFuel, shown: two },
+    { key: 'taxiL', label: words.taxi(unit), shown: true },
     { key: 'tripL', label: words.trip(unit), shown: true },
   ] as const;
 };
@@ -32,9 +34,10 @@ interface Props {
   registration: string;
   profile: LoadingProfile;
   weighed: Weighed & { date: string };
+  titleAction: HTMLElement | null;
 }
 
-export function Calculator({ registration, profile, weighed }: Props) {
+export function Calculator({ registration, profile, weighed, titleAction }: Props) {
   const [text, setText] = useSavedInputs(registration);
   const unit = profile.fuelUnit ?? 'l';
   const loading = toLoading(text, unit);
@@ -59,22 +62,14 @@ export function Calculator({ registration, profile, weighed }: Props) {
               </label>
             ))}
         </div>
-        <div className="buttons">
-          <button
-            type="button"
-            className="action tile"
-            onClick={() => setText(EMPTY)}
-            aria-label={t().mb.clear}
-            title={t().mb.clear}
-          >
-            <Icon name="trash" />
-          </button>
-        </div>
+        <ClearButton into={titleAction} onClear={() => setText(emptyFor(registration))} />
       </div>
       <div>
         <Results result={result} hasPilot={loading.pilotKg > 0} weighed={weighed} />
         <Envelope profile={profile} weighed={weighed} result={result} />
-        <p className="hint">{t().mb.note(profile.source, day(weighed.date))}</p>
+        <SmallPrint>
+          <p className="hint">{t().mb.note(profile.source, day(weighed.date))}</p>
+        </SmallPrint>
         <Remarks profile={profile} />
       </div>
     </div>

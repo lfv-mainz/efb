@@ -69,13 +69,12 @@ describe('WeatherScreen', () => {
   });
 });
 
-it('gives the DWD link a full-width button with its whole name', () => {
+it('names DWD as the source without a button to its site', () => {
   saveReport(report());
   vi.stubGlobal('fetch', () => new Promise<never>(() => {}));
   render(<WeatherScreen />);
-  const link = screen.getByRole('link', { name: 'Messwerte beim DWD' });
-  expect(link).toHaveClass('wide');
-  expect(link).toHaveTextContent('Messwerte beim DWD');
+  expect(screen.getByText(/Deutscher Wetterdienst/)).toBeVisible();
+  expect(screen.queryByRole('link', { name: 'Messwerte beim DWD' })).toBeNull();
   vi.unstubAllGlobals();
 });
 

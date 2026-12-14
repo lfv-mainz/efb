@@ -4,6 +4,7 @@ import { AircraftChips } from '../aircraft/AircraftChips';
 import { AircraftTitle } from '../aircraft/AircraftTitle';
 import { rememberAircraft, sheetFor, useAircraft } from '../aircraft/selection';
 import { fromData, t } from '../i18n';
+import { SmallPrint } from '../SmallPrint';
 
 const REFERENCE = [
   ['vx', 'Vx'],
@@ -62,9 +63,11 @@ function Sheet({ sheet }: { sheet: SpeedSheet }) {
           </tbody>
         </table>
         {sheet.remark && <p className="notice">{words[sheet.remark]}</p>}
-        <p className="hint">
-          {sheet.basis === 'manual' ? words.manualSource(sheet.source) : words.source(sheet.source)}
-        </p>
+        <SmallPrint>
+          <p className="hint">
+            {sheet.basis === 'manual' ? words.manualSource(sheet.source) : words.source(sheet.source)}
+          </p>
+        </SmallPrint>
       </div>
     </div>
   );

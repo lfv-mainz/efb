@@ -8,6 +8,7 @@ loading:
   fuelArmM: 3.9065 # FS 153.8 in
   usableFuelL: 212
   fuelKgPerL: 0.72 # 6 lb per US gallon
+  taxiL: 3.785 # start-up and taxi, 1 US gal from the flight manual
   fuelUnit: gal
   diagramFromKg: 950
   # Figure 2-4, converted from lb and inches.

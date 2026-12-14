@@ -4,7 +4,7 @@ import { fromLitres, unitName } from '../fuelUnits';
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import { readInputs } from '../mb/savedInputs';
-import { Icon } from '../navigation/Icon';
+import { IntoTitle } from '../aircraft/IntoTitle';
 import { Field } from '../tl/Fields';
 import { TransferButton } from '../tl/TransferButton';
 import type { Flight, Tanks } from './saved';
@@ -18,10 +18,10 @@ interface Props {
   onFlight: (patch: Partial<Flight>) => void;
   tanks: Tanks;
   onTanks: (patch: Partial<Tanks>) => void;
-  onClear: () => void;
+  titleAction: HTMLElement | null;
 }
 
-export function Inputs({ registration, usableFuelL, hasMb, flight, onFlight, tanks, onTanks, onClear }: Props) {
+export function Inputs({ registration, usableFuelL, hasMb, flight, onFlight, tanks, onTanks, titleAction }: Props) {
   const [noFuel, setNoFuel] = useState(false);
   const unit = fuelUnitFor(registration);
   const inMb = readInputs(registration)?.fuelL.trim() ?? '';
@@ -36,12 +36,11 @@ export function Inputs({ registration, usableFuelL, hasMb, flight, onFlight, tan
 
   return (
     <>
-      <div className="buttons">
-        {hasMb && <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().perf.copyMb} onClick={copy} />}
-        <button type="button" className="action tile" onClick={onClear} aria-label={t().mb.clear} title={t().mb.clear}>
-          <Icon name="trash" />
-        </button>
-      </div>
+      {hasMb && (
+        <IntoTitle into={titleAction}>
+          <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().perf.copyMb} onClick={copy} />
+        </IntoTitle>
+      )}
       {noFuel && <p className="hint">{t().perf.noMbFuel}</p>}
       {changed && <p className="notice">{t().tl.mbChanged}</p>}
       <div className="fields">

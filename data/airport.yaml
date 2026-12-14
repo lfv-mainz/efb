@@ -28,7 +28,7 @@ briefing:
     url: https://edfz.de/flugplatz/pilot-briefing/oeffnungszeiten/
   - title: VFR An- und Abflüge
     short: VFR
-    icon: plane
+    icon: aircraft
     url: https://edfz.de/flugplatz/pilot-briefing/vfr-an-un-dabfluege/
   - title: Lärmschutz
     short: Lärm
@@ -42,6 +42,94 @@ briefing:
     short: IFR
     icon: gauge
     url: https://edfz.de/flugplatz/pilot-briefing/ifr-an-und-abfluege/
+# Flying without a tower. Summarised from the sources named in each part; this repository and the
+# app are public, so nothing about keys, the alarm system, access or people belongs here.
+fob:
+  - title:
+      de: 'Während der Öffnungszeiten (alle)'
+      en: 'During opening hours (everyone)'
+    items:
+      - de: 'Seit 14.09.2026 für den nicht gewerblichen Verkehr erlaubt. Zeiten: siehe Öffnungszeiten.'
+        en: 'Allowed for non-commercial traffic since 14 Sep 2026. Times: see opening hours.'
+      - de: 'PPR nötig: gewerblicher Verkehr, Grenzabfertigung, Flüge außerhalb der Öffnungszeiten, Tanken ohne Tankchip.'
+        en: 'PPR needed: commercial traffic, border clearance, flights outside opening hours, refuelling without a fuel chip.'
+      - de: 'Jeden Start und jede Landung unmittelbar davor oder danach in my.airport.software erfassen. Fehlt eine Meldung: Gebühr in Höhe des Landeentgelts, mindestens 25 €.'
+        en: 'Log every take-off and landing in my.airport.software right before or after it. A missing entry costs the landing fee, at least 25 €.'
+      - de: 'Ankunft spätestens 5 Minuten vor dem Einflug in die Platzrunde über Funk ankündigen, in der Platzrunde Positionsmeldungen abgeben.'
+        en: 'Announce your arrival by radio at least 5 minutes before entering the circuit, and report positions in the circuit.'
+      - de: 'Piste vor dem Start selbst prüfen (Glätte, Nässe, Hindernisse, Wild); mit der Meldung dokumentierst du das.'
+        en: 'Check the runway yourself before take-off (ice, wet, obstacles, wildlife); your log entry records this.'
+      - de: 'Betriebsrichtung selbst festlegen und dich mit anderem Verkehr abstimmen.'
+        en: 'Choose the runway direction yourself and coordinate with other traffic.'
+      - de: 'Tanken nur mit eigenem Tankchip; ohne Chip ist kein Tanken möglich.'
+        en: 'Refuelling only with your own fuel chip; without one it is not possible.'
+      - de: 'Wochenende und Feiertage: keine Platzrunden vor 09:00 und nach 20:00 LT.'
+        en: 'Weekends and holidays: no circuits before 09:00 or after 20:00 LT.'
+      - de: 'Rolltor am Tower geschlossen halten, nur zur Durchfahrt öffnen.'
+        en: 'Keep the rolling gate at the tower closed; open it only to drive through.'
+      - de: 'Notfälle: 112. Unfälle, Schäden und Störungen sofort dem Platzbetreiber melden.'
+        en: 'Emergencies: 112. Report accidents, damage and hazards to the airfield operator at once.'
+    source:
+      de: 'Öffentliche Regeln des Flugplatzes, Stand 14.09.2026'
+      en: 'Public airfield rules, as of 14 Sep 2026'
+    url: https://edfz.de/flugplatz/pilot-briefing/fob/
+  - title:
+      de: 'Außerhalb der Öffnungszeiten (Vereinsmitglieder)'
+      en: 'Outside opening hours (club members)'
+    items:
+      - de: 'Nur für eingewiesene und vom Vorstand bestätigte aktive Vereinsmitglieder, mit bestätigtem Flugzeug. Sonst nur mit PPR.'
+        en: 'Only for briefed active club members confirmed by the board, with a confirmed aircraft. Otherwise only with PPR.'
+      - de: 'Start in EDFZ vor Öffnung: Landung in EDFZ erst wieder ab der Öffnung. Beispiel: Start 07:00, Öffnung 08:00, Landung ab 08:00.'
+        en: 'Take-off from EDFZ before opening: land at EDFZ again only once it is open. Example: off at 07:00, opening 08:00, land from 08:00.'
+      - de: 'Landung in EDFZ nach Schließung: nur, wenn der Start in EDFZ spätestens eine Stunde vor Schließung war. Beispiel: Schließung 20:00, Start bis 19:00. Gilt nicht für Starts an anderen Plätzen.'
+        en: 'Landing at EDFZ after closing: only if you took off from EDFZ at least one hour before closing. Example: closing 20:00, take off by 19:00. Does not apply to departures from elsewhere.'
+      - de: 'Ausgenommen davon: Notfälle sowie Früh- und Spätabfertigungen.'
+        en: 'Except emergencies and early or late handling.'
+      - de: 'Start- und Landemeldung über my.airport.software/FOF/EDFZ. Einen Flugplan selbst bei AIS schließen.'
+        en: 'Report take-off and landing at my.airport.software/FOF/EDFZ. Close a flight plan with AIS yourself.'
+      - de: 'Vor jedem Start und jeder Landung über die gültigen Regeln informieren.'
+        en: 'Check the current rules before every take-off and landing.'
+    source:
+      de: 'Regelungen des LFV Mainz, Stand 21.10.2026, vollständig in der Vereinscloud'
+      en: 'LFV Mainz rules of 21 Oct 2026, in full in the club cloud'
+  - title:
+      de: 'Funksprüche (Blindmeldungen)'
+      en: 'Radio calls (blind transmissions)'
+    items:
+      - de: 'Jede Meldung beginnt mit „Mainz Radio, D-…“.'
+        en: 'Every call starts with "Mainz Radio, D-…".'
+      - de: '5 Minuten vor Ankunft: Muster, Position, Höhe, Absicht. „PA28, 10 NM südlich, 3000 ft, im Sinkflug auf 1700 ft, zur Landung Piste 07/25“.'
+        en: '5 minutes before arrival: type, position, altitude, intentions. "PA28, 10 NM south, 3000 ft, descending to 1700 ft, for landing runway 07/25".'
+      - de: '„Einflug in die Platzrunde, 1700 ft, fliege in rechten/linken Gegenanflug Piste 07/25“.'
+        en: '"Entering the circuit, 1700 ft, proceeding right-hand/left-hand downwind runway 07/25".'
+      - de: '„Rechter/linker Gegenanflug Piste 07/25“, dann „… Queranflug Piste 07/25“.'
+        en: '"Right-hand/left-hand downwind runway 07/25", then "… base runway 07/25".'
+      - de: '„Endanflug Piste 07/25 zur Abschlusslandung“.'
+        en: '"On final runway 07/25 for full stop landing".'
+      - de: '„Verlasse Piste 07/25“.'
+        en: '"Leaving runway 07/25".'
+      - de: 'Vor dem Rollen: „PA28, Platzposition, rolle über A zum Rollhalt Piste 07/25“.'
+        en: 'Before taxiing: "PA28, position on airfield, taxiing via A, holding point runway 07/25".'
+      - de: '„Rollhalt Piste 07/25, abflugbereit“. Ohne Gegenruf und bei freiem Anflugsektor auf die Piste rollen.'
+        en: '"Holding point runway 07/25, ready for departure". With no call from others and a clear approach sector, enter the runway.'
+      - de: '„Startet auf Piste 07/25, verlasse die Platzrunde Richtung Süden, steige auf 3000 ft“.'
+        en: '"Departing runway 07/25, leaving direction south, climbing to 3000 ft".'
+    source:
+      de: 'Hinweise Funk v1.1 des LFV Mainz'
+      en: 'LFV Mainz radio notes v1.1'
+  - title:
+      de: 'Landebahnbefeuerung'
+      en: 'Runway lights'
+    items:
+      - de: 'Bei schlechter Sicht aus dem Flugzeug einschaltbar: Sprechtaste 7-mal innerhalb von 8 Sekunden drücken.'
+        en: 'In poor visibility they can be switched on from the aircraft: press the transmit button 7 times within 8 seconds.'
+      - de: 'Erneutes Drücken verlängert die Leuchtdauer.'
+        en: 'Pressing again keeps them on longer.'
+      - de: 'Vorzeitig abschalten ist per Funk nicht möglich.'
+        en: 'They cannot be switched off early by radio.'
+    source:
+      de: 'Hinweis des LFV Mainz zur Befeuerung'
+      en: 'LFV Mainz note on the lighting'
 # Mainz-Finthen: aerodrome chart of 16 DEC 2021 as published on edfz.de, concrete runway
 # (the grass runway beside it is 074/254, also 1000 m).
 # The elevation is not on that chart; 760 ft is from ourairports.com.

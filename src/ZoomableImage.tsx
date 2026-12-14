@@ -1,5 +1,6 @@
 import { t } from './i18n';
 import { useEffect, useState } from 'react';
+import { useKeptMiddle } from './useKeptMiddle';
 import { Icon } from './navigation/Icon';
 
 interface Props {
@@ -15,6 +16,11 @@ const firstStep = () => (window.matchMedia?.('(max-width: 45.9rem)').matches ? 2
 
 function Overlay({ src, alt, onClose }: Props & { onClose: () => void }) {
   const [step, setStep] = useState(firstStep);
+  const { view, keepMiddle, restoreMiddle } = useKeptMiddle(step);
+  const zoomTo = (next: number) => {
+    keepMiddle();
+    setStep(next);
+  };
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
     window.addEventListener('keydown', onKey);
@@ -22,8 +28,8 @@ function Overlay({ src, alt, onClose }: Props & { onClose: () => void }) {
   }, [onClose]);
 
   const tools = [
-    { name: 'minus', label: t().zoom.shrink, off: step === 0, press: () => setStep(step - 1) },
-    { name: 'plus', label: t().zoom.enlarge, off: step === STEPS.length - 1, press: () => setStep(step + 1) },
+    { name: 'minus', label: t().zoom.shrink, off: step === 0, press: () => zoomTo(step - 1) },
+    { name: 'plus', label: t().zoom.enlarge, off: step === STEPS.length - 1, press: () => zoomTo(step + 1) },
     { name: 'close', label: t().zoom.close, off: false, press: onClose },
   ] as const;
 
@@ -43,8 +49,8 @@ function Overlay({ src, alt, onClose }: Props & { onClose: () => void }) {
           </button>
         ))}
       </div>
-      <div className="overlay-scroll">
-        <img src={src} alt={alt} style={{ width: `${(STEPS[step] ?? 1) * 100}%` }} />
+      <div className="overlay-scroll" ref={view}>
+        <img src={src} alt={alt} style={{ width: `${(STEPS[step] ?? 1) * 100}%` }} onLoad={restoreMiddle} />
       </div>
     </div>
   );
