@@ -103,12 +103,27 @@ const byFlow = z.strictObject({
     .refine(byAltitude, 'altitudes out of order'),
 });
 
-const entry = z.discriminatedUnion('kind', [table, fixed, byRpm, byFlow]);
+// rpm, manifold pressure, then %power, l/h and km/h at each of the three temperatures, as printed.
+const byPressure = z.strictObject({
+  ...common,
+  // A supplement counts its own pages.
+  pages: z.string().regex(/^\d+$/),
+  kind: z.literal('map'),
+  taxiL: positive,
+  deviationsC: z.tuple([z.number(), z.number(), z.number()]).refine(rising, 'temperatures out of order'),
+  cruise: z
+    .array(z.strictObject({ altitudeFt: some, rows: z.array(row).min(2) }))
+    .min(2)
+    .refine(byAltitude, 'altitudes out of order'),
+});
+
+const entry = z.discriminatedUnion('kind', [table, fixed, byRpm, byFlow, byPressure]);
 
 export type CruiseTables = z.infer<typeof table>;
 export type FixedCruise = z.infer<typeof fixed>;
 export type RpmCruise = z.infer<typeof byRpm>;
 export type FlowCruise = z.infer<typeof byFlow>;
+export type MapCruise = z.infer<typeof byPressure>;
 export type Simple = z.infer<typeof entry>;
 
 export function parseTables(input: unknown): Simple[] {

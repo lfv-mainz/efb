@@ -23,7 +23,13 @@ const pagesOf = ({ source }: Model) => (source.kind === 'aquila' ? aquilaPages(s
 function cruiseNotes({ source }: Model, plan: Plan): string {
   const words = t().perf;
   if (source.kind !== 'aquila')
-    return { table: words.tableHint, fixed: words.fixedHint, rpm: words.rpmHint, flow: words.flowHint }[source.kind];
+    return {
+      table: words.tableHint,
+      fixed: words.fixedHint,
+      rpm: words.rpmHint,
+      flow: words.flowHint,
+      map: words.mapHint,
+    }[source.kind];
   return [
     plan.settings.some((s) => s.noEco) ? `${words.noEco}.` : '',
     words.cruiseHint,

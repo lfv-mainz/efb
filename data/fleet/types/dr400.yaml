@@ -17,13 +17,37 @@ loading:
   diagramFromKg: 650 # lower edge of the diagram in the manual
   cautions: [normalCategory]
 distances:
-  # The take-off distances are in supplement E-614 (MTV-22-B), which the club's PDF of the
-  # manual does not contain. Temperatures are the difference from standard at that altitude.
-  manual: Flight manual DR400/180, 1002875 Issue O
-  pages: '5-9, 5-10'
+  # Take-off: supplement E-614 (MTV-22-B, MT-Propeller, 3 March 1999, courtesy translation), p. 4,
+  # bound into the club's PDF of the manual. Its text is scanned or wrongly encoded, so a search
+  # does not find it. Wind: flight manual p. 5-4. Temperatures are the difference from standard.
+  manual: 'Flight manual DR400/180, 1002875 Issue O (take-off: supplement E-614, p. 4)'
+  pages: '5-4, 5-9, 5-10'
   unit: m
   crosswindLimitKt: 22
-  takeoff: null
+  takeoff:
+    headwind: [[0, 1], [10, 0.85], [20, 0.65], [30, 0.55]]
+    tailwind: { percentPer2Kt: 10, maxKt: 10 }
+    grass: { percent: 0, of: all } # dry grass has its own columns in the supplement
+    wetGrass: { percent: 15, of: all } # no wet figure printed: 15 % on top of grass
+    wetPaved: { percent: 0, of: all }
+    kind: table
+    temperature: isaDeviation
+    tempsC: [-20, 0, 20]
+    altitudesFt: [0, 4000, 8000]
+    masses:
+      - kg: 900
+        roll: [[159, 177, 199], [212, 238, 265], [282, 322, 362]]
+        total: [[274, 305, 335], [362, 404, 446], [484, 545, 606]]
+      - kg: 1100
+        roll: [[247, 278, 309], [331, 371, 419], [450, 512, 574]]
+        total: [[419, 465, 515], [560, 629, 701], [770, 869, 976]]
+    grassTable:
+      - kg: 900
+        roll: [[199, 225, 252], [278, 318, 357], [397, 459, 525]]
+        total: [[309, 347, 381], [419, 473, 526], [583, 663, 747]]
+      - kg: 1100
+        roll: [[331, 379, 428], [477, 547, 627], [715, 834, 971]]
+        total: [[492, 553, 617], [686, 781, 880], [999, 1147, 1319]]
   landing:
     headwind: [[0, 1], [10, 0.85], [20, 0.65], [30, 0.55]]
     tailwind: { percentPer2Kt: 10, maxKt: 10 }
@@ -41,6 +65,56 @@ distances:
       - kg: 1045
         roll: [[230, 250, 270], [260, 280, 300], [295, 320, 340]]
         total: [[500, 530, 560], [550, 585, 620], [610, 650, 690]]
+cruiseTable:
+  # Supplement E-614, p. 5, as printed, the odd figures too (warmer burning more at 2200 rpm below
+  # 6000 ft). It names no climb; the manual gives only rates of climb.
+  kind: map
+  manual: 'Flight manual DR400/180, supplement E-614 (MT-Propeller, 3 March 1999)'
+  pages: '5'
+  massKg: 1100
+  taxiL: 4 # as in loading
+  deviationsC: [-20, 0, 20]
+  # [rpm, manifold pressure, then %power, l/h, km/h at ISA-20, ISA and ISA+20]
+  cruise:
+    - altitudeFt: 2000
+      rows:
+        - [2500, 26, 92, 50.0, 244, 90, 49.0, 238, 87, 48.0, 225]
+        - [2500, 24.5, 85, 46.0, 224, 82, 45.0, 218, 80, 44.0, 207]
+        - [2500, 23, 80, 43.0, 205, 78, 42.0, 198, 76, 41.0, 190]
+        - [2200, 24, 75, 37.5, 211, 73, 36.3, 206, 73, 41.3, 201]
+        - [2200, 22, 69, 34.9, 197, 67, 33.9, 191, 68, 37.3, 187]
+        - [2200, 21, 63, 32.6, 184, 61, 31.8, 179, 57, 31.1, 175]
+    - altitudeFt: 4000
+      rows:
+        - [2500, 26, 93, 52.1, 245, 89, 49.3, 239, 86, 46.8, 234]
+        - [2500, 24, 85, 44.1, 231, 82, 41.5, 226, 79, 39.2, 221]
+        - [2500, 23, 76, 38.4, 214, 73, 36.1, 201, 71, 34.0, 205]
+        - [2200, 23, 73, 36.6, 213, 72, 35.5, 206, 70, 36.6, 199]
+        - [2200, 22, 69, 34.9, 188, 66, 33.9, 181, 59, 29.4, 175]
+    - altitudeFt: 6000
+      rows:
+        - [2500, 24, 86, 46.4, 245, 83, 44.2, 237, 80, 42.2, 230]
+        - [2500, 22, 77, 43.0, 232, 74, 41.1, 225, 72, 39.3, 218]
+        - [2500, 21, 69, 34.6, 197, 66, 32.9, 191, 64, 31.3, 185]
+        - [2200, 23.5, 77, 38.5, 237, 75, 37.2, 230, 72, 36.1, 222]
+        - [2200, 22, 71, 35.7, 217, 68, 34.6, 211, 66, 33.7, 203]
+        - [2200, 21, 67, 34.0, 194, 64, 33.1, 192, 62, 32.3, 185]
+    - altitudeFt: 8000
+      rows:
+        - [2500, 22.5, 81, 44.0, 235, 78, 41.9, 229, 75, 40.0, 224]
+        - [2500, 21, 74, 39.3, 219, 72, 37.3, 214, 69, 35.6, 209]
+        - [2500, 19, 66, 33.5, 201, 63, 31.7, 196, 61, 30.2, 192]
+        - [2200, 22.3, 75, 37.5, 224, 72, 36.2, 223, 70, 35.2, 217]
+        - [2200, 21, 69, 34.7, 210, 66, 33.7, 208, 64, 32.9, 203]
+        - [2200, 19, 62, 33.7, 194, 60, 32.9, 193, 58, 32.2, 190]
+    - altitudeFt: 10000
+      rows:
+        - [2500, 20.5, 73, 43.8, 221, 70, 41.0, 215, 68, 38.5, 209]
+        - [2500, 19, 68, 36.1, 205, 65, 33.5, 199, 63, 31.2, 194]
+        - [2500, 18, 64, 34.4, 196, 61, 31.9, 191, 59, 29.7, 186]
+        - [2200, 20.5, 68, 34.6, 200, 66, 33.6, 197, 65, 32.8, 195]
+        - [2200, 19, 62, 32.2, 192, 59, 31.4, 189, 57, 30.8, 187]
+        - [2200, 18, 58, 30.8, 187, 55, 30.1, 184, 53, 29.6, 182]
 speeds:
   source: Platzrunde DR 400/180, Rev. 0.4 (20.09.2021)
   reference: { vx: 70, vy: 92, vfe: 92, vs0: 51 }

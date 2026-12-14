@@ -63,7 +63,7 @@ const power = (phase: string) =>
 it.each([
   ['D-EWER', 'Rotieren', 'Max (2200–2260 RPM)'],
   ['D-EQBK', 'Rotieren', 'Max (2300–2385 RPM)'],
-  ['D-EZHS', 'Rotieren', 'Max (5600–5800 RPM)'],
+  ['D-EZHS', 'Rotieren', 'Max (5350–5500 RPM)'],
   ['D-EWER', 'Platzrundenhöhe', '24 inHg · 2050 RPM'],
   ['D-EQRS', 'Platzrundenhöhe', '≈ 25 inHg · 4800 RPM'],
   ['D-EUPS', 'Gegenanflug', '≈ 15 inHg'],

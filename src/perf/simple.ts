@@ -1,5 +1,5 @@
 import { GAL_L } from '../fuelUnits';
-import type { CruiseTables, FixedCruise, FlowCruise, RpmCruise } from '../../scripts/tables-schema';
+import type { CruiseTables, FixedCruise, FlowCruise, MapCruise, RpmCruise } from '../../scripts/tables-schema';
 import { interpolate } from '../tl/calc';
 import { climbSegment, isaTempC, type Setting } from './calc';
 
@@ -158,5 +158,44 @@ export function flowSettings(data: FlowCruise, paFt: number): Setting[] {
             paFt,
           );
     return setting(`${flow} l/h`, data.rpm, oneDecimal(read('mp')), flow, read('kmh') / KMH_PER_KT);
+  });
+}
+
+/** One altitude's rows at a temperature, by propeller speed, highest manifold pressure first. */
+function atRpm(rows: MapCruise['cruise'][number]['rows'], deviationsC: number[], deviationC: number, rpm: number) {
+  return rows
+    .filter(([r]) => r === rpm)
+    .toSorted((a, b) => b[1] - a[1])
+    .map(([, mp, ...values]) => {
+      const column = (i: number) => interpolate(deviationsC, [values[i]!, values[i + 3]!, values[i + 6]!], deviationC);
+      return { mp, power: column(0), lph: column(1), kmh: column(2) };
+    });
+}
+
+/**
+ * The manual's own rows, each a manifold pressure at a propeller speed. Between two altitudes
+ * the rows of one speed are paired from the highest pressure down; a row without a partner is left out.
+ */
+export function mapSettings(data: MapCruise, paFt: number, tempC: number): Setting[] {
+  const deviation = Math.round((tempC - isaTempC(paFt)) * 10) / 10;
+  const { cruise: blocks, deviationsC } = data;
+  if (deviation < deviationsC[0] || deviation > deviationsC[2]) return [];
+  const upper = blocks.findIndex((b) => b.altitudeFt >= paFt);
+  if (upper < 0 || paFt < blocks[0]!.altitudeFt) return [];
+  const above = blocks[upper]!;
+  const below = above.altitudeFt === paFt ? above : blocks[upper - 1]!;
+  const share = below === above ? 0 : (paFt - below.altitudeFt) / (above.altitudeFt - below.altitudeFt);
+  const speeds = [...new Set(above.rows.map(([rpm]) => rpm))].toSorted((a, b) => a - b);
+  return speeds.flatMap((rpm) => {
+    const high = atRpm(above.rows, deviationsC, deviation, rpm);
+    const low = atRpm(below.rows, deviationsC, deviation, rpm);
+    return low
+      .slice(0, high.length)
+      .map((row, i) => {
+        const read = (key: keyof typeof row) => row[key] + (high[i]![key] - row[key]) * share;
+        const name = `${Math.round(read('power'))} % · ${rpm}`;
+        return setting(name, rpm, oneDecimal(read('mp')), oneDecimal(read('lph')), read('kmh') / KMH_PER_KT);
+      })
+      .toReversed();
   });
 }

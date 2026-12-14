@@ -63,8 +63,17 @@ it('FK9: corrects the sea level figures for altitude, heat and wet grass (p. 5-2
   expect(at('fk9-wt', 'takeoff', 0, -5, 600)).toEqual(metres(153, 375));
   expect(at('fk9-wt', 'takeoff', 0, 15, 600, -3)).toHaveProperty('outside');
 });
+it('DR400: reads take-off from supplement E-614, p. 4, concrete and grass', () => {
+  expect(at('dr400', 'takeoff', 0, 15, 1100)).toEqual(metres(278, 465));
+  expect(at('dr400', 'takeoff', 4000, 27, 900)).toEqual(metres(265, 446));
+  expect(at('dr400', 'takeoff', 8000, 19, 1100)).toEqual(metres(574, 976));
+  // Grass has its own columns in the supplement, so no percentage is added.
+  expect(at('dr400', 'takeoff', 0, 15, 1100, 0, { ...PAVED, grass: true })).toEqual(metres(379, 553));
+  // Wind as the flight manual counts it, p. 5-4.
+  expect(at('dr400', 'takeoff', 0, 15, 1100, 10)).toEqual(metres(278 * 0.85, 465 * 0.85));
+  expect(at('dr400', 'takeoff', 0, 15, 1101)).toHaveProperty('outside');
+});
 it('DR400: has the landing table, by difference from standard temperature (p. 5-10)', () => {
-  expect(distancesFor('dr400')!.has('takeoff')).toBe(false);
   expect(at('dr400', 'landing', 0, 15, 1045)).toEqual(metres(250, 530));
   expect(at('dr400', 'landing', 4000, 27, 845)).toEqual(metres(240, 520));
   expect(at('dr400', 'landing', 0, 15, 1045, 10)).toEqual(metres(250 * 0.85, 530 * 0.85));
@@ -107,4 +116,7 @@ it('WT9: has its own grass table and tailwind rule (p. 5-5, 5-17)', () => {
   expect(at('wt9', 'landing', 0, 15, 600)).toEqual(metres(123, 414));
   expect(at('wt9', 'landing', 0, 15, 600, 0, { ...PAVED, grass: true })).toEqual(metres(230, 524));
   expect(at('wt9', 'takeoff', 0, 15, 600, -4)).toEqual(metres(136 * 1.2, 263 * 1.2));
+});
+it('SR20 G1: takes the lower of the manual’s two crosswind figures, p. 4-4 and 5-11', () => {
+  expect(distancesFor('sr20g1')!.crosswindLimitKt).toBe(20);
 });

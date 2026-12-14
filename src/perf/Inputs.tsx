@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { fuelUnitFor } from '../aircraft/selection';
 import { fromLitres, unitName } from '../fuelUnits';
 import { number } from '../i18n/format';
+import { given } from '../number';
 import { t } from '../i18n';
 import { readInputs } from '../mb/savedInputs';
 import { IntoTitle } from '../aircraft/IntoTitle';
@@ -21,10 +22,17 @@ interface Props {
   titleAction: HTMLElement | null;
 }
 
+/** The fuel typed into the M&B, of both tanks where there are two; '' without any. */
+function fuelInMb(registration: string): string {
+  const stored = readInputs(registration);
+  const [main, second] = [stored?.fuelL.trim() ?? '', stored?.fuel2L.trim() ?? ''];
+  return main !== '' && second !== '' ? number(given(main) + given(second)) : main || second;
+}
+
 export function Inputs({ registration, usableFuelL, hasMb, flight, onFlight, tanks, onTanks, titleAction }: Props) {
   const [noFuel, setNoFuel] = useState(false);
   const unit = fuelUnitFor(registration);
-  const inMb = readInputs(registration)?.fuelL.trim() ?? '';
+  const inMb = fuelInMb(registration);
   const changed = tanks.fromMb !== '' && inMb !== tanks.fromMb;
   const copy = () => {
     setNoFuel(inMb === '');
