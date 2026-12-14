@@ -26,6 +26,7 @@ without it, do all of them.
 | Other roles (billing, licences, technicians, avionics) | `data/contacts.yaml` | not found on edfz.de: ask the user |
 | Airport phones and address | `data/airport.yaml` | footer of edfz.de |
 | Reservation, PPR and briefing links | `data/airport.yaml` | https://edfz.de/flugplatz/pilot-briefing/ |
+| Opening hours and closed days (`hours`) | `data/airport.yaml` | https://edfz.de/flugplatz/pilot-briefing/oeffnungszeiten/ |
 | Flying without a tower (`fob`) | `data/airport.yaml` | https://edfz.de/flugplatz/pilot-briefing/fob/ and the folder `Verein/Fliegen ohne Betriebsleitung` in the club cloud |
 | Runway | `data/airport.yaml` | aerodrome chart on edfz.de (see the comment in the file) |
 | Emergency numbers and codes | `data/contacts.yaml` | the sources named in the comments there |

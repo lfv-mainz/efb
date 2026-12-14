@@ -1,4 +1,4 @@
-# Only stable general facts. Hours, frequencies and procedures are linked, not copied.
+# Only stable general facts. Frequencies and procedures are linked, not copied.
 address: Flugplatz Mainz, Am Flugplatz 36, 55126 Mainz
 phones:
   - label: Flugleitung
@@ -42,6 +42,15 @@ briefing:
     short: IFR
     icon: gauge
     url: https://edfz.de/flugplatz/pilot-briefing/ifr-an-und-abfluege/
+# Copied from edfz.de (Pilot Briefing > Öffnungszeiten) for the day graphic, local time, the same
+# on weekdays, weekends and holidays. Summer is German summer time. Without `latest` the airfield
+# is open until sunset. Check after a change there: the app cannot.
+hours:
+  summer: { open: '08:00', staffedFrom: '10:00', staffedTo: '18:00', latest: '20:00' }
+  winter: { open: '09:00', staffedFrom: '10:00', staffedTo: '16:00' }
+  special:
+    - { name: { de: Weihnachten, en: Christmas }, status: closed, dates: ['12-24', '12-25', '12-26'] }
+    - { name: { de: Silvester und Neujahr, en: New Year }, status: ppr, dates: ['12-31', '01-01'] }
 # Flying without a tower. Summarised from the sources named in each part; this repository and the
 # app are public, so nothing about keys, the alarm system, access or people belongs here.
 fob:

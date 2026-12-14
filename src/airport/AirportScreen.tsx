@@ -3,6 +3,7 @@ import { fromData, t } from '../i18n';
 import { ButtonLink } from '../ButtonLink';
 import { CallButtons } from '../CallButtons';
 import { airport as data } from '../data';
+import { AirfieldDay } from './AirfieldDay';
 import { Fob } from './Fob';
 import { Webcam } from './Webcam';
 
@@ -30,6 +31,7 @@ export function AirportScreen() {
           <CallButtons>
             <LinkButtons links={data.online} />
           </CallButtons>
+          <AirfieldDay />
           <Webcam />
         </div>
         <div>

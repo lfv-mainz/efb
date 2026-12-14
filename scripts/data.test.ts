@@ -213,6 +213,11 @@ describe('pages-schema', () => {
     phones: [{ label: 'Verein', short: 'Verein', number: '+49 1', emergency: true }],
     online: [{ title: 't', short: 't', icon: 'map', url }],
     fob: [],
+    hours: {
+      summer: { open: '08:00', staffedFrom: '10:00', staffedTo: '18:00' },
+      winter: { open: '09:00', staffedFrom: '10:00', staffedTo: '16:00' },
+      special: [],
+    },
   });
 
   it.each(['https://lfv-mainz.cloud/f/123', 'https://edfz.de/doc.pdf'])('accepts the link %s', (url) =>
