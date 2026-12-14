@@ -58,6 +58,8 @@ climb and descent graphs are the same in all three manuals and are therefore ent
 ```text
 Cruise and climb of the aircraft whose manuals give plain tables or a few fixed settings,
 read on 2026-12-13. The SR20 tables were extracted from the manuals' text by script.
+The DR400 rows are those of supplement E-614 (kind: map), typed from the scan on 2026-12-14; its
+take-off distances are under distances.
 A second person checks every change.
 ```
 
@@ -69,7 +71,7 @@ Speeds in kt from the flight school's pattern sheets ("Platzrunde (Standard)"), 
 the manual counts. A second person checks every change.
 Power: manifold pressure and RPM per phase. The Aquila sheet gives propeller RPM, with its own
 take-off values for D-EQBK (and so D-EUKS). The A211i shows engine RPM: converted with the gear
-ratio 2.43. Its speeds are the same as the other Aquilas'.
+ratio 2.43. Its take-off RPM come from its own manual, not from the sheet. Its speeds are the same as the other Aquilas'.
 stall: stall speeds by flap setting at 0, 30, 45 and 60 degrees of bank, as the flight manual prints
 them (IAS, maximum mass, idle). null where it prints none: the app then shows straight speed x the
 square root of the load factor, marked with *. Never enter a calculated figure here.

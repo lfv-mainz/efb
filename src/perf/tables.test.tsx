@@ -96,6 +96,7 @@ it('lists every aircraft with performance data', () => {
     'D-ETIK',
     'D-EUKS',
     'D-EUMZ',
+    'D-EUPS',
     'D-EWER',
     'D-EZHS',
     'D-MMZG',
@@ -133,4 +134,56 @@ it('D-EZHS: shows the engine RPM alone, without the propeller’s', async () => 
     .slice(1);
   expect(rows.length).toBeGreaterThan(0);
   for (const row of rows) expect(row.children[1]!.textContent).toMatch(/^\d{4}$/);
+});
+it.each([
+  ['D-EZHS', 4900],
+  ['D-EQBK', 2000],
+])('%s: names the descent RPM the tachometer shows, p. 5-14', async (registration, rpm) => {
+  render(<PerfScreen registration={registration} />);
+  await flight();
+  expect(screen.getByText(/Sinken: 121 KIAS/)).toHaveTextContent(`${rpm} U/min`);
+});
+const dr400 = (paFt: number, tempC: number) =>
+  at('dr400', paFt, tempC).map((s) => [s.name, s.mpInHg, s.fuelLph, s.ktas]);
+
+it('DR400: shows the rows of supplement E-614, p. 5, at 2000 ft and standard temperature', () => {
+  expect(dr400(2000, 11)).toEqual([
+    ['61 % · 2200', 21, 31.8, 97],
+    ['67 % · 2200', 22, 33.9, 103],
+    ['73 % · 2200', 24, 36.3, 111],
+    ['78 % · 2500', 23, 42, 107],
+    ['82 % · 2500', 24.5, 45, 118],
+    ['90 % · 2500', 26, 49, 129],
+  ]);
+});
+it('DR400: reads between altitudes and temperatures, rows of one RPM from the highest MAP down', () => {
+  // 4000 ft, 20 °C above standard, has two rows at 2200 rpm.
+  expect(dr400(4000, 27).slice(0, 2)).toEqual([
+    ['59 % · 2200', 22, 29.4, 94],
+    ['70 % · 2200', 23, 36.6, 107],
+  ]);
+  // Half way between 2000 and 4000 ft at standard temperature, and between the two highest MAP rows.
+  expect(dr400(3000, 9)).toContainEqual(['73 % · 2200', 23.5, 35.9, 111]);
+});
+it('DR400: gives nothing outside the table of E-614', () => {
+  expect(at('dr400', 1500, 12)).toEqual([]);
+  expect(at('dr400', 10500, -6)).toEqual([]);
+  expect(at('dr400', 2000, 37)).toEqual([]);
+});
+it('D-EUPS: counts both tanks and says where the settings come from', async () => {
+  render(<PerfScreen registration="D-EUPS" />);
+  expect(screen.getByText(/189 l/)).toBeVisible();
+  await flight();
+  expect(screen.getByRole('table', { name: 'Reiseflug' })).toBeVisible();
+  expect(screen.getByText(/18 inHg/)).toBeVisible();
+  expect(screen.getByText(/E-614/)).toBeInTheDocument();
+});
+it('D-EUPS: takes the fuel of both tanks from M&B', async () => {
+  localStorage.setItem(
+    'efb.mb.loading.v1.D-EUPS',
+    JSON.stringify({ pilotKg: '', passengerKg: '', baggageKg: '', fuelL: '100', fuel2L: '50', tripL: '' }),
+  );
+  render(<PerfScreen registration="D-EUPS" />);
+  await userEvent.click(screen.getByRole('button', { name: /M&B/ }));
+  expect(screen.getByRole('textbox', { name: /Kraftstoff/ })).toHaveValue('150');
 });

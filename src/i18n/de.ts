@@ -207,7 +207,7 @@ export const de = {
     tailwindPlain: (kt: number) => `Rückenwind ${kt} kt`,
     outsideTable: 'außerhalb der Tabelle',
     noTailwindFigure: 'Rückenwind: keine Angabe im Handbuch',
-    noTakeoffData: 'keine Daten (Ergänzung E-614 fehlt)',
+    noTakeoffData: 'keine Daten',
     tableNote: (manual: string, pages: string, supplementsGiven: boolean) =>
       `Nur zur Abschätzung: ${manual}, Seiten ${pages}${supplementsGiven ? ', mit den Zuschlägen für Wind und Piste von dort' : ''}. Nasse befestigte Piste bei der Landung mindestens +15 %; Sicherheit Start × 1,33, Landung × 1,43. Neigung, Schnee, weicher Boden und hohes Gras sind nicht eingerechnet. Maßgeblich ist das Flughandbuch.`,
     readFromGraphs:
@@ -313,6 +313,8 @@ export const de = {
     climbFromGraph:
       'Steigflug aus dem Diagramm eines Scans abgemessen, mit 10 % Zuschlag, und nicht von einer zweiten Person geprüft.',
     noClimb: 'Steigflug ist nicht eingerechnet. Entsprechend mehr Reserve einplanen.',
+    mapHint:
+      'Zeilen der Handbuch-Ergänzung bei höchster Abflugmasse, Klappen eingefahren, Gemisch für beste Leistung; die Prozentzahl ist die Leistung bei dieser Temperatur. Zwischen 2200 und 2400 U/min nicht über 18 inHg Ladedruck.',
     rpmHint:
       'Aus den Tabellen des Handbuchs bei 1043 kg: 55 und 65 % mit dem Gemisch für sparsamsten Verbrauch, 75 % für beste Leistung.',
     simpleEnduranceHint: (taxi: string | null, minutes: string) =>

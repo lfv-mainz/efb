@@ -29,12 +29,12 @@ it('lists the aircraft with distances', () => {
     'D-MMZH',
   ]);
 });
-it('DR400: shows the landing distance and why there is no take-off distance', async () => {
+it('DR400: shows take-off and landing distances and names the supplement', async () => {
   render(<TlScreen registration="D-EUPS" />);
   await fill();
-  expect(row('Start')).toHaveTextContent('E-614');
+  expect(row('Start')).toHaveTextContent(/\d+ m/);
   expect(row('Landung')).toHaveTextContent(/\d+ m/);
-  expect(screen.getByText(/Seiten 5-9, 5-10/)).toBeInTheDocument();
+  expect(screen.getByText(/E-614.*Seiten 5-4, 5-9, 5-10/)).toBeInTheDocument();
 });
 it('SR20: names the manual and leaves out the Aquila speeds', async () => {
   render(<TlScreen registration="D-EUMZ" />);

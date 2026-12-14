@@ -3,7 +3,7 @@ import type { Simple } from '../../scripts/tables-schema';
 import { GAL_L } from '../fuelUnits';
 import { cruise, cruiseTables } from '../data';
 import { climbSegment, cruiseSettings, densityAltitude, descentSegment, type Segment, type Setting } from './calc';
-import { fixedSettings, flowSettings, rpmSettings, tableClimb, tableSettings } from './simple';
+import { fixedSettings, flowSettings, mapSettings, rpmSettings, tableClimb, tableSettings } from './simple';
 
 /** What the page needs to know about an aircraft, however its manual presents it. */
 export interface Model {
@@ -41,13 +41,15 @@ function plain(data: Simple): Model {
     (data.kind === 'table' || data.kind === 'rpm') && data.climb
       ? { climb: data.climb, climbPercent: data.climbPercent, pages: data.pages }
       : undefined;
+  const taxiL = data.kind === 'map' ? data.taxiL : table ? data.taxiGal * GAL_L : 0;
   return {
     massKg: data.massKg,
     ...(data.kind === 'flow' ? { usableFuelL: data.usableFuelL } : {}),
-    fuel: { taxiL: table ? data.taxiGal * GAL_L : 0, reserveL: 0, reserveMin: 30 },
+    fuel: { taxiL, reserveL: 0, reserveMin: 30 },
     settings: (paFt, tempC) => {
       if (data.kind === 'table') return tableSettings(data, paFt, tempC);
       if (data.kind === 'flow') return flowSettings(data, paFt);
+      if (data.kind === 'map') return mapSettings(data, paFt, tempC);
       return data.kind === 'rpm' ? rpmSettings(data, paFt, tempC) : fixedSettings(data);
     },
     densityFt: (paFt, tempC) => paFt + DENSITY_FT_PER_C * (tempC - 15 + (2 * paFt) / 1000),

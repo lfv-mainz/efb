@@ -90,7 +90,7 @@ cruise:
     # Straight lines, no wind, all masses and temperatures; 13000 ft values, linear from 0.
     speedKias: 121
     rateFtPerMin: 750
-    rpm: 2000
+    rpm: 4900 # engine RPM, as the tachometer shows it; 2000 at the propeller
     mpInHg: 15
     altitudesFt: *descentAltitudes
     fuelL: *descentFuel
@@ -119,7 +119,9 @@ speeds:
   # pattern is a club pilot's own setting (2026-12-14), not the sheet's; the others are unknown.
   pattern: *aquila
   power:
-    rotate: Max (5600–5800 RPM)
+    # POH 2.4 and 5.2.5: at most 5500 engine RPM (2260 at the propeller). The take-off check of
+    # section 4 wants 5350 to 5500. The sheet's take-off RPM are the A211's.
+    rotate: Max (5350–5500 RPM)
     cleanUp: 5500 RPM
     levelOff: ≈ 25 inHg · 4800 RPM
     final: Max RPM

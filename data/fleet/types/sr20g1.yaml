@@ -20,7 +20,8 @@ distances:
   manual: Cirrus SR20 POH 11934-003
   pages: '5-13, 5-14, 5-28'
   unit: ft
-  crosswindLimitKt: 21
+  # POH p. 4-4 says 21 kt, p. 5-11 says 20 kt: the lower one counts.
+  crosswindLimitKt: 20
   takeoff:
     headwind: [[0, 1], [12, 0.9], [24, 0.8]]
     tailwind: { percentPer2Kt: 10, maxKt: 10 }

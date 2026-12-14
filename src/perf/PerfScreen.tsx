@@ -66,7 +66,7 @@ export function PerfScreen({ registration }: { registration?: string }) {
   const profile = aircraft.weighing ? profileFor(aircraft.registration) : undefined;
   const type = typeFor(aircraft.registration);
   const model = type ? modelFor(type) : undefined;
-  const usableFuelL = profile?.usableFuelL ?? model?.usableFuelL;
+  const usableFuelL = profile ? profile.usableFuelL + (profile.secondTank?.usableFuelL ?? 0) : model?.usableFuelL;
 
   return (
     <>

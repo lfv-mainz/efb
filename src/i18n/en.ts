@@ -202,7 +202,7 @@ const words: Texts = {
     tailwindPlain: (kt) => `Tailwind ${kt} kt`,
     outsideTable: 'outside the table',
     noTailwindFigure: 'Tailwind: the manual gives no figure',
-    noTakeoffData: 'no data (supplement E-614 missing)',
+    noTakeoffData: 'no data',
     tableNote: (manual, pages, supplementsGiven) =>
       `Estimate only: ${manual}, pages ${pages}${supplementsGiven ? ', with the wind and runway supplements given there' : ''}. Wet paved runway at least +15 % for landing; safety take-off × 1.33, landing × 1.43. Slope, snow, soft ground and high grass are not included. The flight manual takes precedence.`,
     readFromGraphs:
@@ -305,6 +305,8 @@ const words: Texts = {
       `Climb: full throttle at maximum mass, + ${percent} % for every started 10 °C above ISA. Descent is counted as cruise.`,
     climbFromGraph: 'Climb measured from the graph of a scan, with 10 % added, and not checked by a second person.',
     noClimb: 'The climb is not included. Plan a larger reserve.',
+    mapHint:
+      'Rows of the flight manual supplement at maximum take-off mass, flaps up, mixture for best power; the percentage is the power at this temperature. Between 2200 and 2400 rpm no more than 18 inHg manifold pressure.',
     rpmHint: 'From the manual’s tables at 1043 kg: 55 and 65 % leaned for best economy, 75 % for best power.',
     simpleEnduranceHint: (taxi, minutes) =>
       `Flight time from take-off to landing, in still air. ${taxi ? `Deducted: ${taxi} start-up and taxi, ` : 'Start-up and taxi are not deducted. Deducted: '}the climb where given, and ${minutes} min reserve.`,
