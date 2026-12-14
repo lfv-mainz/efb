@@ -190,7 +190,6 @@ const words: Texts = {
     sampleManual: 'Caution: a sample manual, not made for D-MMZI. Check against the aircraft’s papers before use.',
     manualSource: (manual) => `From the flight manual: ${manual}. Not a flight school pattern. A reminder; the flight manual takes precedence.`,
     levelOff: 'Pattern altitude',
-    engineRpm: 'RPM: engine, converted from the sheet with 2.43; propeller in brackets. Level flight: a value from practice, less works too. The other A211i manifold pressures are still missing.',
     joining: 'Joining the pattern',
     downwind: 'Downwind',
     base: 'Base',

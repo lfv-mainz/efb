@@ -31,13 +31,6 @@ function Table({ name, columns, children }: { name: string; columns: string[]; c
   );
 }
 
-const Rpm = ({ setting }: { setting: Setting }) => (
-  <>
-    {setting.rpm}
-    {setting.propRpm !== null && <span className="second"> ({setting.propRpm})</span>}
-  </>
-);
-
 export function CruiseTable({ settings, unit }: { settings: Setting[]; unit: FuelUnit }) {
   const words = t().perf;
   return (
@@ -49,7 +42,7 @@ export function CruiseTable({ settings, unit }: { settings: Setting[]; unit: Fue
             {s.noEco && ' *'}
           </th>
           <td>
-            <Rpm setting={s} />
+            {s.rpm}
           </td>
           <td>{s.mpInHg === null ? '–' : fixed(s.mpInHg)}</td>
           <td>{fixed(fromLitres(s.fuelLph, unit))}</td>

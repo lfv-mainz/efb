@@ -188,7 +188,6 @@ export const de = {
     sampleManual: 'Achtung: Musterhandbuch, nicht auf D-MMZI angepasst. Vor Nutzung mit den Unterlagen des Flugzeugs abgleichen.',
     manualSource: (manual: string) => `Aus dem Flughandbuch: ${manual}. Keine Platzrunde der Flugschule. Zur Erinnerung; maßgeblich ist das Flughandbuch.`,
     levelOff: 'Platzrundenhöhe',
-    engineRpm: 'RPM: Motordrehzahl, aus dem Blatt mit 2,43 umgerechnet; in Klammern Propeller. Platzrundenhöhe: Wert aus der Praxis, weniger geht auch. Die übrigen Ladedrücke der A211i fehlen noch.',
     joining: 'Einflug Platzrunde',
     downwind: 'Gegenanflug',
     base: 'Queranflug',

@@ -25,7 +25,7 @@ const sheet = z
     reference: z.strictObject({
       vx: z.union([knots, printed]), vy: knots, vfe: knots, vs0: knots, va: knots.optional(), vne: knots.optional(),
     }),
-    remark: z.enum(['arcAboveStall', 'engineRpm', 'sampleManual', 'vneAtAltitude']).optional(),
+    remark: z.enum(['arcAboveStall', 'sampleManual', 'vneAtAltitude']).optional(),
     power: z.partialRecord(phase, z.string().min(1)),
     pattern: z.array(step).min(1),
   })

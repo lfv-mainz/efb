@@ -118,3 +118,10 @@ it('D-MMZI: shows cruise without a weighing', async () => {
   expect(screen.getByRole('table', { name: 'Flugdauer und Reichweite' })).toBeVisible();
   expect(screen.getByText(/Musterhandbuch/)).toBeVisible();
 });
+it('D-EZHS: shows the engine RPM alone, without the propeller’s', async () => {
+  render(<PerfScreen registration="D-EZHS" />);
+  await flight();
+  const rows = within(screen.getByRole('table', { name: 'Reiseflug' })).getAllByRole('row').slice(1);
+  expect(rows.length).toBeGreaterThan(0);
+  for (const row of rows) expect(row.children[1]!.textContent).toMatch(/^\d{4}$/);
+});

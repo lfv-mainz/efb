@@ -47,9 +47,9 @@ const power = (phase: string) =>
 it.each([
   ['D-EWER', 'Rotieren', 'Max · 2200–2260 RPM'],
   ['D-EQBK', 'Rotieren', 'Max · 2300–2385 RPM'],
-  ['D-EZHS', 'Rotieren', 'Max · 5600–5800 RPM (2300–2385)'],
+  ['D-EZHS', 'Rotieren', 'Max · 5600–5800 RPM'],
   ['D-EWER', 'Platzrundenhöhe', '24 inHg · 2050 RPM'],
-  ['D-EQRS', 'Platzrundenhöhe', '≈ 25 inHg · 4800 RPM (1975)'],
+  ['D-EQRS', 'Platzrundenhöhe', '≈ 25 inHg · 4800 RPM'],
   ['D-EUPS', 'Gegenanflug', '≈ 15 inHg'],
   ['D-EUMZ', 'Gegenanflug', '20 inHg'],
   ['D-ELHW', 'Queranflug', '≈ 20 %'],
@@ -58,15 +58,11 @@ it.each([
   render(<SpeedsScreen registration={registration} />);
   expect(power(phase)).toContain(expected);
 });
-it('says that the engine RPM of the A211i are converted', () => {
-  render(<SpeedsScreen registration="D-EZHS" />);
-  expect(screen.getByText(/Motordrehzahl/)).toBeVisible();
-});
-it.each(['D-EQRS', 'D-EZHS'])('%s: has only the one pattern setting from practice, and says so', (registration) => {
+it.each(['D-EQRS', 'D-EZHS'])('%s: shows the one pattern setting from practice, with no note', (registration) => {
   render(<SpeedsScreen registration={registration} />);
-  expect(power('Platzrundenhöhe')).toContain('≈ 25 inHg · 4800 RPM (1975)');
+  expect(power('Platzrundenhöhe')).toContain('≈ 25 inHg · 4800 RPM');
   expect(screen.getAllByText(/\d inHg/)).toHaveLength(1);
-  expect(screen.getByText(/aus der Praxis, weniger geht auch/)).toBeVisible();
+  expect(screen.queryByText(/Motordrehzahl|aus der Praxis|Propeller/)).toBeNull();
 });
 it('gives the D-EWER no reduction to 2260 after take-off', () => {
   render(<SpeedsScreen registration="D-EWER" />);
