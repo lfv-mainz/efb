@@ -1,6 +1,9 @@
 import { z } from 'zod';
 
 const positive = z.number().positive();
+// A fixed limit, or [mass, arm] points with straight lines between them.
+const limit = z.union([positive, z.array(z.tuple([positive, positive])).min(2)]);
+const arms = (value: z.infer<typeof limit>) => (typeof value === 'number' ? [value] : value.map(([, arm]) => arm));
 
 const profile = z
   .strictObject({
@@ -9,16 +12,22 @@ const profile = z
     source: z.string().min(1),
     seatArmForeM: positive,
     seatArmAftM: positive,
+    rearArmM: positive.optional(),
+    seatMaxKg: positive.optional(),
+    pilotMinKg: positive.optional(),
     baggageArmM: positive,
     maxBaggageKg: positive,
     fuelArmM: positive,
     fuelKgPerL: positive,
     usableFuelL: positive,
-    cgForeM: positive,
-    cgAftM: positive,
+    secondTank: z.strictObject({ armM: positive, usableFuelL: positive }).optional(),
+    cgForeM: limit,
+    cgAftM: limit,
     maxLandingKg: positive,
+    maxZeroFuelKg: positive.optional(),
+    cautions: z.array(z.enum(['normalCategory', 'densityNotFromManual', 'emptyCgInDoubt', 'noWeighingReport'])).optional(),
   })
-  .refine((p) => p.cgAftM > p.cgForeM && p.seatArmAftM >= p.seatArmForeM, {
+  .refine((p) => Math.min(...arms(p.cgAftM)) > Math.min(...arms(p.cgForeM)) && p.seatArmAftM >= p.seatArmForeM, {
     message: 'fore and aft values are reversed',
   });
 

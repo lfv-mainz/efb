@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import profiles from '../generated/loading.json';
+import { profiles } from './profiles';
 import { calculate, type Loading } from './calc';
 
 const a210 = profiles.find((p) => p.registrations.includes('D-EWER'))!;
@@ -7,7 +7,7 @@ const a211 = profiles.find((p) => p.registrations.includes('D-EUKS'))!;
 const a211i = profiles.find((p) => p.registrations.includes('D-EZHS'))!;
 const weighing = (emptyMassKg: number, armM: number) => ({ emptyMassKg, armM, maxTakeoffKg: 750 });
 const loading = (over: Partial<Loading> = {}): Loading => ({
-  pilotKg: 80, pilotSeat: 0.75, passengerKg: 0, passengerSeat: 0.75,
+  pilotKg: 80, pilotSeat: 0.75, passengerKg: 0, passengerSeat: 0.75, rearKg: 0, fuel2L: 0,
   baggageKg: 0, fuelL: 60, tripL: 0, ...over,
 });
 
@@ -64,8 +64,8 @@ describe('calculate, seat positions nobody entered', () => {
     }));
 
   it('checks the aft limit with both seats fully aft', () => {
-    expect(two().takeoff.armM).toBeLessThan(a211.cgAftM);
-    expect(two().takeoff.aftM).toBeGreaterThan(a211.cgAftM);
+    expect(two().takeoff.armM).toBeLessThan((a211.cgAftM as number));
+    expect(two().takeoff.aftM).toBeGreaterThan((a211.cgAftM as number));
     expect(two().problems).toContain('Schwerpunkt beim Start zu weit hinten (Sitze ganz hinten)');
     expect(two().problems).toContain('Schwerpunkt bei der Landung zu weit hinten (Sitze ganz hinten)');
   });

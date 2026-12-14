@@ -10,11 +10,11 @@ const status = () => screen.getByRole('status');
 
 it('offers only the aircraft it can calculate, in callsign order', () => {
   render(<MbScreen />);
-  expect(chips().map((c) => c.textContent)).toEqual(['D-EQBK', 'D-EQRS', 'D-EUKS', 'D-EWER', 'D-EZHS']);
+  expect(chips().map((c) => c.textContent)).toEqual(['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH']);
 });
 it('starts with an aircraft that can be calculated and remembers the last one', () => {
   const first = render(<MbScreen />);
-  expect(heading()).toBe('D-EQBK');
+  expect(heading()).toBe('D-ELHW');
   first.unmount();
   render(<MbScreen registration="D-EUKS" />).unmount();
   render(<MbScreen />);
@@ -62,16 +62,16 @@ it('does not ask for seat positions and says it assumes the middle', () => {
   expect(screen.getByText(/Sitze in Mittelstellung/)).toBeVisible();
 });
 it('says so for an aircraft it cannot calculate', () => {
-  render(<MbScreen registration="D-EUPS" />);
+  render(<MbScreen registration="D-MMZI" />);
   expect(screen.getByText('M&B noch nicht verfügbar')).toBeVisible();
   expect(screen.queryByText(/Pate:/)).toBeNull();
   expect(screen.queryByRole('textbox')).toBeNull();
 });
 it('follows the selection from the settings', () => {
-  localStorage.setItem('efb.hidden.v1', JSON.stringify(['D-EQBK']));
+  localStorage.setItem('efb.hidden.v1', JSON.stringify(['D-ELHW']));
   render(<MbScreen />);
-  expect(chips().map((c) => c.textContent)).not.toContain('D-EQBK');
-  expect(heading()).toBe('D-EQRS');
+  expect(chips().map((c) => c.textContent)).not.toContain('D-ELHW');
+  expect(heading()).toBe('D-EQBK');
 });
 it('scrolls the picker to the current aircraft', () => {
   const scroll = vi.fn();
@@ -92,4 +92,27 @@ it('shows only mass and balance: the empty mass with its date, nothing else abou
 it('puts the clear button into the button grid like all others', () => {
   render(<MbScreen registration="D-EUKS" />);
   expect(screen.getByRole('button', { name: 'Eingaben leeren' }).parentElement).toHaveClass('buttons');
+});
+
+it('asks for rear seats and wing tanks only where there are some', () => {
+  const first = render(<MbScreen registration="D-EUPS" />);
+  for (const name of [/Rücksitze \(kg\)/, /Haupttank \(l\)/, /Flächentanks \(l\)/]) {
+    expect(screen.getByRole('textbox', { name })).toBeVisible();
+  }
+  expect(screen.getByText(/Nur Kategorie Normal/)).toBeVisible();
+  first.unmount();
+  render(<MbScreen registration="D-EUKS" />);
+  expect(screen.queryByRole('textbox', { name: /Rücksitze|Flächentanks/ })).toBeNull();
+});
+
+it('warns where the empty weight is in doubt, before any result', () => {
+  const pa28 = render(<MbScreen registration="D-ETIK" />);
+  expect(screen.getByRole('alert')).toHaveTextContent('Leerschwerpunkt ungeklärt. Gerechnet mit den Radhebelarmen des Handbuchs');
+  pa28.unmount();
+  const g6 = render(<MbScreen registration="D-ELHW" />);
+  expect(screen.getByRole('alert')).toHaveTextContent('kein Wägebericht');
+  expect(screen.queryByText(/Wägung vom/)).toBeNull();
+  g6.unmount();
+  render(<MbScreen registration="D-EUKS" />);
+  expect(screen.queryByRole('alert')).toBeNull();
 });

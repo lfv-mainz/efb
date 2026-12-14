@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import type { Aircraft } from './fleet';
 
 interface Props {
-  screen: 'mb' | 'tl';
+  screen: 'mb' | 'tl' | 'leistung' | 'speeds';
   listed: Aircraft[];
   current: string;
 }

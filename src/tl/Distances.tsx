@@ -1,11 +1,8 @@
 import { number } from '../i18n/format';
 import { t } from '../i18n';
-import data from '../generated/performance.json';
 import { SAFETY } from './calc';
 import type { Evaluation, Row } from './evaluate';
 import { Reserve } from './Reserve';
-
-const { liftOff, takeoffAt15m, approach, touchdown } = data.speedsKias;
 
 function Lines({ name, row, safety }: { name: string; row: Row; safety: number }) {
   if ('reason' in row) {
@@ -68,10 +65,12 @@ export function Distances({ evaluation }: { evaluation: Evaluation }) {
       )}
       <Reserve name={t().mb.takeoff} row={evaluation.takeoff} />
       <Reserve name={t().mb.landing} row={evaluation.landing} />
-      <p className="speeds">
-        <span>{t().tl.speedsTakeoff(liftOff, takeoffAt15m)}</span>
-        <span>{t().tl.speedsLanding(approach, touchdown)}</span>
-      </p>
+      {evaluation.speedsKias && (
+        <p className="speeds">
+          <span>{t().tl.speedsTakeoff(evaluation.speedsKias.liftOff, evaluation.speedsKias.takeoffAt15m)}</span>
+          <span>{t().tl.speedsLanding(evaluation.speedsKias.approach, evaluation.speedsKias.touchdown)}</span>
+        </p>
+      )}
     </>
   );
 }

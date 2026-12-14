@@ -43,7 +43,7 @@ function Choices({ title, storageKey, options }: Props) {
                 <span className="flags">
                   {flags.map((flag) => (
                     <span key={flag} className="flag">
-                      {flag === 'Start/Ldg' ? t().nav.tl : flag}
+                      {flag === 'Start/Ldg' ? t().nav.tl : flag === 'Leistung' ? t().nav.perf : flag}
                     </span>
                   ))}
                 </span>

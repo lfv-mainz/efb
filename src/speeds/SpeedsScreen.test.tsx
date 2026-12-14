@@ -1,0 +1,95 @@
+import { render, screen, within } from '@testing-library/react';
+import { expect, it } from 'vitest';
+import { SpeedsScreen } from './SpeedsScreen';
+
+const value = (table: string, row: string) =>
+  within(within(screen.getByRole('table', { name: table })).getByRole('row', { name: new RegExp(`^${row}`) }))
+    .getAllByRole('cell')
+    .map((cell) => cell.textContent);
+const chips = () => within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link').map((c) => c.textContent);
+
+it('offers only the aircraft with a pattern sheet', () => {
+  render(<SpeedsScreen />);
+  expect(chips()).toEqual(['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH', 'D-MMZI']);
+});
+it('shows the pattern and the reference speeds', () => {
+  render(<SpeedsScreen registration="D-EUPS" />);
+  expect(value('Platzrunde', 'Rotieren')).toEqual(['54', '']);
+  expect(value('Platzrunde', 'Endanflug')).toEqual(['68', '']);
+  expect(value('Platzrunde', 'Gegenanflug')).toEqual(['<92', '1. Stufe']);
+  expect(value('Richtwerte', 'Vy')).toEqual(['92']);
+});
+it('shows the white arc of the A210 and says what 39 kt is', () => {
+  render(<SpeedsScreen registration="D-EWER" />);
+  expect(value('Richtwerte', 'Vs0')).toEqual(['44']);
+  expect(screen.getByText(/39 kt ist die Überziehgeschwindigkeit/)).toBeVisible();
+});
+it('keeps 39 kt for the A211', () => {
+  render(<SpeedsScreen registration="D-EUKS" />);
+  expect(value('Richtwerte', 'Vs0')).toEqual(['39']);
+  expect(screen.queryByText(/weißen Bogens/)).toBeNull();
+});
+it('is in English on an English device', () => {
+  Object.defineProperty(navigator, 'language', { get: () => 'en-GB', configurable: true });
+  render(<SpeedsScreen registration="D-EUPS" />);
+  expect(value('Traffic pattern', 'Downwind')).toEqual(['<92', '1st notch']);
+  Object.defineProperty(navigator, 'language', { get: () => 'de-DE', configurable: true });
+});
+it.each(['D-EZHS', 'D-EQRS'])('gives %s the Aquila speeds', (registration) => {
+  render(<SpeedsScreen registration={registration} />);
+  expect(value('Platzrunde', 'Endanflug')).toEqual(['60', 'Landung']);
+  expect(value('Richtwerte', 'Vs0')).toEqual(['39']);
+});
+
+const power = (phase: string) =>
+  within(screen.getByRole('table', { name: 'Platzrunde' })).getByRole('row', { name: new RegExp(`^${phase}`) }).firstChild!.textContent;
+
+it.each([
+  ['D-EWER', 'Rotieren', 'Max · 2200–2260 RPM'],
+  ['D-EQBK', 'Rotieren', 'Max · 2300–2385 RPM'],
+  ['D-EZHS', 'Rotieren', 'Max · 5600–5800 RPM (2300–2385)'],
+  ['D-EWER', 'Platzrundenhöhe', '24 inHg · 2050 RPM'],
+  ['D-EQRS', 'Platzrundenhöhe', '≈ 25 inHg · 4800 RPM (1975)'],
+  ['D-EUPS', 'Gegenanflug', '≈ 15 inHg'],
+  ['D-EUMZ', 'Gegenanflug', '20 inHg'],
+  ['D-ELHW', 'Queranflug', '≈ 20 %'],
+  ['D-ETIK', 'Gegenanflug', '2000 RPM'],
+])('%s: power at %s', (registration, phase, expected) => {
+  render(<SpeedsScreen registration={registration} />);
+  expect(power(phase)).toContain(expected);
+});
+it('says that the engine RPM of the A211i are converted', () => {
+  render(<SpeedsScreen registration="D-EZHS" />);
+  expect(screen.getByText(/Motordrehzahl/)).toBeVisible();
+});
+it.each(['D-EQRS', 'D-EZHS'])('%s: has only the one pattern setting from practice, and says so', (registration) => {
+  render(<SpeedsScreen registration={registration} />);
+  expect(power('Platzrundenhöhe')).toContain('≈ 25 inHg · 4800 RPM (1975)');
+  expect(screen.getAllByText(/\d inHg/)).toHaveLength(1);
+  expect(screen.getByText(/aus der Praxis, weniger geht auch/)).toBeVisible();
+});
+it('gives the D-EWER no reduction to 2260 after take-off', () => {
+  render(<SpeedsScreen registration="D-EWER" />);
+  expect(power('Über Grund')).not.toContain('2260');
+});
+
+const speeds = (table: string, start: string) =>
+  within(screen.getByRole('table', { name: table }))
+    .getAllByRole('row', { name: new RegExp(`^${start}`) })
+    .map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
+
+it('shows the FK9 speeds in km/h, by flap setting, from the manual', () => {
+  render(<SpeedsScreen registration="D-MMZG" />);
+  expect(within(screen.getByRole('table', { name: 'Empfohlene Geschwindigkeiten' })).getByRole('columnheader', { name: 'km/h' })).toBeVisible();
+  expect(speeds('Empfohlene Geschwindigkeiten', 'Anflug')).toEqual([['125', 'Stufe 0'], ['115', 'Stufe 1'], ['105', 'Stufe 2']]);
+  expect(speeds('Richtwerte', 'Vne')).toEqual([['230']]);
+  expect(screen.getByText(/über 7500 ft nur 205 km\/h/)).toBeVisible();
+  expect(screen.getByText(/600 kg/)).toBeVisible();
+  expect(screen.queryByText(/Standardplatzrunde/)).toBeNull();
+});
+it('says that the WT9 values come from a sample manual', () => {
+  render(<SpeedsScreen registration="D-MMZI" />);
+  expect(speeds('Richtwerte', 'Vx')).toEqual([['104']]);
+  expect(speeds('Richtwerte', 'Vs0')).toEqual([['61']]);
+  expect(screen.getByText(/Musterhandbuch/)).toBeVisible();
+});

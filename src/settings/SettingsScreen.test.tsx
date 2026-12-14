@@ -33,12 +33,24 @@ it('lists all planes with what the app can do for each', () => {
   const item = (call: string) => planes().find((li) => li.textContent!.startsWith(call))!;
   expect(within(item('D-EUKS')).getByText('M&B')).toHaveClass('flag');
   expect(within(item('D-EUKS')).getByText('Start/Ldg')).toHaveClass('flag');
-  expect(item('D-EUPS')).toHaveTextContent('noch keine Daten');
-  // Nothing to show or hide for a plane without data.
-  expect(within(item('D-EUPS')).queryByRole('checkbox')).toBeNull();
+  expect(within(item('D-EUKS')).getByText('Leistung')).toHaveClass('flag');
+  expect(within(item('D-EUPS')).getByText('M&B')).toHaveClass('flag');
+  expect(within(item('D-ETIK')).getByText('Start/Ldg')).toHaveClass('flag');
+  expect(within(item('D-ETIK')).getByText('Leistung')).toHaveClass('flag');
+  // The WT9 has no weighing yet, only its speeds.
+  expect(within(item('D-MMZI')).getByText('Speeds')).toHaveClass('flag');
+  expect(within(item('D-MMZI')).queryByText('M&B')).toBeNull();
 });
 it('lists the callsigns in alphabetical order', () => {
   render(<SettingsScreen />);
   const calls = planes().map((li) => li.textContent!.slice(0, 6));
   expect(calls).toEqual(calls.toSorted());
+});
+
+it('names the pages in English on an English device', () => {
+  Object.defineProperty(navigator, 'language', { get: () => 'en-GB', configurable: true });
+  render(<SettingsScreen />);
+  expect(screen.getAllByText('Performance').length).toBeGreaterThan(0);
+  expect(screen.queryByText('Leistung')).toBeNull();
+  Object.defineProperty(navigator, 'language', { get: () => 'de-DE', configurable: true });
 });

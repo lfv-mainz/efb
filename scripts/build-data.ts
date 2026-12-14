@@ -1,9 +1,13 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { parseFleet } from './aircraft-schema';
+import { parseDistances } from './distances-schema';
+import { parseCruise } from './cruise-schema';
 import { parseLoading } from './loading-schema';
 import { parsePerformance } from './performance-schema';
 import { parsePlaces } from './places-schema';
+import { parseSpeeds } from './speeds-schema';
+import { parseTables } from './tables-schema';
 import { parseAirport, parseContacts, parseStations } from './pages-schema';
 
 const FILES = [
@@ -14,6 +18,10 @@ const FILES = [
   { source: 'data/loading.yaml', target: 'loading', parser: parseLoading },
   { source: 'data/places.yaml', target: 'places', parser: parsePlaces },
   { source: 'data/performance.yaml', target: 'performance', parser: parsePerformance },
+  { source: 'data/cruise.yaml', target: 'cruise', parser: parseCruise },
+  { source: 'data/speeds.yaml', target: 'speeds', parser: parseSpeeds },
+  { source: 'data/distances.yaml', target: 'distances', parser: parseDistances },
+  { source: 'data/cruise-tables.yaml', target: 'cruise-tables', parser: parseTables },
 ];
 
 mkdirSync('src/generated', { recursive: true });

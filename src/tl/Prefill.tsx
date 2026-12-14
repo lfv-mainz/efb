@@ -10,7 +10,8 @@ import { TransferButton } from './TransferButton';
 
 interface Props {
   registration: string;
-  profile: LoadingProfile;
+  /** Undefined without a weighing: then there is no M&B to take masses from. */
+  profile: LoadingProfile | undefined;
   weighed: Weighed | null;
   masses: Masses;
   onMasses: (patch: Partial<Masses>) => void;
@@ -25,7 +26,7 @@ export function Prefill({ registration, profile, weighed, masses, onMasses, cond
   const [empty, setEmpty] = useState(false);
   const [note, setNote] = useState('');
   const [refused, setRefused] = useState<string[]>([]);
-  const found = weighed ? massesFromMb(registration, profile, weighed) : null;
+  const found = profile && weighed ? massesFromMb(registration, profile, weighed) : null;
   const fromMb = found && 'takeoffKg' in found ? found : null;
   const rejected = found && 'problems' in found ? found.problems : null;
   const changed = masses.fromMb !== '' && (rejected !== null || (fromMb !== null && stamp(fromMb) !== masses.fromMb));
@@ -45,7 +46,7 @@ export function Prefill({ registration, profile, weighed, masses, onMasses, cond
   return (
     <>
       <div className="buttons">
-        <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().tl.copyMb} onClick={takeMasses} />
+        {profile && <TransferButton icon="mb" short={t().tl.copyMbShort} title={t().tl.copyMb} onClick={takeMasses} />}
         <TransferButton icon="weather" short={t().tl.copyWeatherShort} title={t().tl.copyWeather} onClick={() => void takeWeather()} />
       </div>
       {empty && <p className="hint">{t().tl.noLoading}</p>}

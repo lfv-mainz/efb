@@ -2,19 +2,26 @@ import { day } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
 import { Icon } from '../navigation/Icon';
+import { Remarks, Warnings } from './Cautions';
 import { calculate, type Weighed } from './calc';
 import { Envelope } from './Envelope';
 import { Results } from './Results';
 import { EMPTY, useSavedInputs } from './savedInputs';
 import { toLoading } from './toLoading';
 
-const FIELDS = [
-  { key: 'pilotKg', label: 'pilot' },
-  { key: 'passengerKg', label: 'passenger' },
-  { key: 'baggageKg', label: 'baggage' },
-  { key: 'fuelL', label: 'fuel' },
-  { key: 'tripL', label: 'trip' },
-] as const;
+// Only the fields this aircraft has a place for.
+const fieldsFor = (profile: LoadingProfile) => {
+  const two = Boolean(profile.secondTank);
+  return [
+    { key: 'pilotKg', label: 'pilot', shown: true },
+    { key: 'passengerKg', label: 'passenger', shown: true },
+    { key: 'rearKg', label: 'rear', shown: profile.rearArmM !== undefined },
+    { key: 'baggageKg', label: 'baggage', shown: true },
+    { key: 'fuelL', label: two ? 'mainFuel' : 'fuel', shown: true },
+    { key: 'fuel2L', label: 'secondFuel', shown: two },
+    { key: 'tripL', label: 'trip', shown: true },
+  ] as const;
+};
 
 interface Props {
   registration: string;
@@ -31,7 +38,7 @@ export function Calculator({ registration, profile, weighed }: Props) {
     <div className="columns">
       <div>
         <div className="fields">
-          {FIELDS.map(({ key, label }) => (
+          {fieldsFor(profile).filter((f) => f.shown).map(({ key, label }) => (
             <label key={key}>
               {t().mb[label]}
               <input
@@ -57,9 +64,13 @@ export function Calculator({ registration, profile, weighed }: Props) {
         </div>
       </div>
       <div>
+        <Warnings profile={profile} />
         <Results result={result} hasPilot={loading.pilotKg > 0} weighed={weighed} />
         <Envelope profile={profile} weighed={weighed} result={result} />
-        <p className="hint">{t().mb.note(profile.source, day(weighed.date))}</p>
+        <p className="hint">{profile.cautions?.includes('noWeighingReport')
+            ? t().mb.noteUnweighed(profile.source, day(weighed.date))
+            : t().mb.note(profile.source, day(weighed.date))}</p>
+        <Remarks profile={profile} />
       </div>
     </div>
   );

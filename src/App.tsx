@@ -12,6 +12,8 @@ import { SettingsScreen } from './settings/SettingsScreen';
 import { Navigation } from './navigation/Navigation';
 import { MbScreen } from './mb/MbScreen';
 import { TlScreen } from './tl/TlScreen';
+import { PerfScreen } from './perf/PerfScreen';
+import { SpeedsScreen } from './speeds/SpeedsScreen';
 import { Disclaimer } from './disclaimer/Disclaimer';
 import { type Route, useRoute } from './route';
 import { readStored, writeStored } from './storage';
@@ -22,6 +24,8 @@ const ACCEPTED_KEY = 'efb.disclaimer.v1';
 function Screen({ route }: { route: Route }) {
   if (route.screen === 'mb') return <MbScreen registration={route.registration} />;
   if (route.screen === 'tl') return <TlScreen registration={route.registration} />;
+  if (route.screen === 'perf') return <PerfScreen registration={route.registration} />;
+  if (route.screen === 'speeds') return <SpeedsScreen registration={route.registration} />;
   if (route.screen === 'airport') return <AirportScreen />;
   if (route.screen === 'contacts') return <ContactsScreen />;
   if (route.screen === 'settings') return <SettingsScreen />;

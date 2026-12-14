@@ -12,7 +12,9 @@ export const toLoading = (text: Inputs): Loading => ({
   pilotSeat: SEAT_MIDDLE,
   passengerKg: toNumber(text.passengerKg),
   passengerSeat: SEAT_MIDDLE,
+  rearKg: toNumber(text.rearKg),
   baggageKg: toNumber(text.baggageKg),
   fuelL: toNumber(text.fuelL),
+  fuel2L: toNumber(text.fuel2L),
   tripL: toNumber(text.tripL),
 });

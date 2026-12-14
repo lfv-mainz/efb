@@ -48,7 +48,10 @@
   weighing:
     date: '2014-01-15'
     emptyMassKg: 688.8
-    armM: 2.146
+    # The wheel arms of the flight manual (p. 6-4: 0.787 and 2.786 m) applied to the 2014 scale
+    # readings. The weighing report used 1.275 and 2.705 m and says 2.146 m.
+    armM: 1.998
+    filedArmM: 2.146
     maxTakeoffKg: 1107
 
 - registration: D-EUKS
@@ -94,7 +97,7 @@
   websiteUrl: https://edfz.de/flugzeuge/d-eclu-katana-da-20-a1/
   pate: Lars Kauzmann
   weighing:
-    date: '2020-11-04'
+    date: '2020-11-03'
     emptyMassKg: 519.0
     armM: 0.438
     maxTakeoffKg: 750

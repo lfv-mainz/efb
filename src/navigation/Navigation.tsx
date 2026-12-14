@@ -12,6 +12,8 @@ const TABS = [
 
 // Pages that do not fit beside each other on a phone. Wide screens show them as tabs too.
 const REST = [
+  { screen: 'perf', href: '#/leistung' },
+  { screen: 'speeds', href: '#/speeds' },
   { screen: 'contacts', href: '#/kontakte' },
   { screen: 'settings', href: '#/einstellungen' },
 ] as const;

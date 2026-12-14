@@ -3,15 +3,18 @@ import { readStored, writeStored } from '../storage';
 
 const KEYS = ['pilotKg', 'passengerKg', 'baggageKg', 'fuelL', 'tripL'] as const;
 
-export type Inputs = Record<(typeof KEYS)[number], string>;
+// Added later, so values saved before still load.
+const LATER = ['rearKg', 'fuel2L'] as const;
 
-export const EMPTY: Inputs = { pilotKg: '', passengerKg: '', baggageKg: '', fuelL: '', tripL: '' };
+export type Inputs = Record<(typeof KEYS)[number] | (typeof LATER)[number], string>;
+
+export const EMPTY: Inputs = { pilotKg: '', passengerKg: '', rearKg: '', baggageKg: '', fuelL: '', fuel2L: '', tripL: '' };
 
 const parseInputs = (raw: unknown): Inputs | null =>
   typeof raw === 'object' &&
   raw !== null &&
   KEYS.every((key) => typeof (raw as Record<string, unknown>)[key] === 'string')
-    ? (raw as Inputs)
+    ? { ...EMPTY, ...(raw as Partial<Inputs>) }
     : null;
 
 const keyFor = (registration: string) => `efb.mb.loading.v1.${registration}`;

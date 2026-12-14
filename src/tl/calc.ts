@@ -25,7 +25,7 @@ const LANDING_WET = 1.15;
 export const SAFETY = { takeoff: 1.33, landing: 1.43 };
 
 /** Straight lines between the points; xs must rise or fall steadily and contain x. */
-function interpolate(xs: number[], ys: number[], x: number): number {
+export function interpolate(xs: number[], ys: number[], x: number): number {
   const last = xs.length - 1;
   for (let i = 0; i < last; i++) {
     const a = xs[i]!;

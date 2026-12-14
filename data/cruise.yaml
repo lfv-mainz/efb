@@ -1,0 +1,309 @@
+# Cruise, climb, descent and fuel of the Aquilas, from section 5 of the flight manuals (read on
+# 2026-12-13). Page numbers are the ones printed in the manuals. A second person checks every change.
+#   a210:  Flughandbuch AT01, FM-AT01-1010-100, rev. B.25
+#   a211:  Flughandbuch AT01-100C, FM-AT01-1010-103, rev. A09
+#   a211i: POH AT01-300A, FM-AT01-1010-107, issue A.01
+# Tables are copied. Graph values are read from the drawings; the true airspeed, density altitude,
+# climb and descent graphs are the same in all three manuals and are therefore entered once.
+- profile: a210
+  manual: 'Flughandbuch AT01, Rev. B.25'
+  massKg: 750
+  fairingsLossPercent: 5
+  lowFuelIndication: false
+  power:
+    page: '5-10'
+    mpPercentPer10C: 3
+    fuelPercentPer10C: 5
+    settings:
+      - name: '55 %'
+        rows:
+          - [0, 1900, 24.6, 14.0]
+          - [2000, 1900, 24.0, 15.0]
+          - [4000, 1900, 23.3, 16.0]
+          - [6000, 2000, 22.0, 17.0]
+          - [8000, 2100, 21.0, 18.0]
+          - [10000, 2200, 19.7, 19.0]
+          - [12000, 2260, 18.5, 19.0]
+      - name: '65 %'
+        rows:
+          - [0, 2000, 25.7, 15.6]
+          - [2000, 2000, 24.7, 16.0]
+          - [4000, 2100, 23.3, 16.8]
+          - [6000, 2200, 22.7, 19.3]
+          - [8000, 2200, 21.5, 21.5]
+          - [10000, 2260, 20.1, 22.0]
+      - name: '75 %'
+        rows:
+          - [0, 2100, 27.0, 21.0]
+          - [2000, 2200, 25.7, 21.3]
+          - [4000, 2260, 24.3, 21.5]
+          - [6000, 2260, 23.3, 22.3]
+          - [8000, 2260, 21.5, 23.0]
+      - name: '85 %'
+        rows:
+          - [0, 2260, 27.7, 24.0]
+          - [2000, 2260, 26.7, 22.0]
+          - [4000, 2260, 25.2, 22.0]
+      - name: 'MCP'
+        rows:
+          - [0, 2260, 28.0, 26.0]
+          - [2000, 2260, 27.0, 26.0]
+  trueAirspeed:
+    page: '5-12'
+    # Graph "TAS", 750 kg: straight power lines and the full throttle curve, [density altitude ft, KTAS].
+    lines: &tasLines
+      '55 %': [[-1860, 95.5], [10390, 108.0]]
+      '65 %': [[-1870, 104.0], [8990, 115.7]]
+      '75 %': [[-1820, 112.5], [6320, 121.4]]
+      '85 %': [[-2160, 120.5], [3870, 125.9]]
+    fullThrottle: &fullThrottle
+      - [0, 129.0]
+      - [1000, 128.8]
+      - [2000, 128.1]
+      - [3000, 127.0]
+      - [4000, 125.6]
+      - [5000, 123.9]
+      - [6000, 122.0]
+      - [7000, 120.0]
+      - [8000, 118.0]
+      - [9000, 115.7]
+      - [9500, 114.1]
+      - [10000, 111.3]
+      - [10300, 108.0]
+  densityAltitude:
+    page: '5-12'
+    # Left half of the TAS graph; null where its lines do not reach. Values above 12000 ft lie on
+    # the lines beyond the frame of the graph.
+    tempsC: &daTemps [-30, -20, -10, 0, 10, 20, 30, 40]
+    pressureAltitudesFt: &daAltitudes [0, 2000, 4000, 6000, 8000, 10000, 12000]
+    values: &daValues
+      - [null, null, null, -1840, -610, 570, 1720, 2810]
+      - [null, -1950, -670, 630, 1870, 3040, 4160, 5230]
+      - [-830, 570, 1890, 3140, 4340, 5490, 6590, 7640]
+      - [1750, 3090, 4380, 5620, 6790, 7920, 9010, 10040]
+      - [4290, 5610, 6880, 8100, 9250, 10360, 11420, 12440]
+      - [6830, 8120, 9360, 10560, 11690, 12780, 13830, 14820]
+      - [9350, 10620, 11840, 13020, 14120, 15190, 16230, 17200]
+  climb:
+    page: '5-9'
+    # Graph at 750 kg, no wind, read every 1000 ft and rounded up to one decimal.
+    isaStepC: 8
+    percent: 10
+    speedsKias: &climbSpeeds [[5000, 65], [10000, 63], [13000, 61]]
+    altitudesFt: &climbAltitudes [0, 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000, 11000, 12000, 13000]
+    fuelL: &climbFuel [0, 0.9, 1.8, 2.7, 3.7, 4.7, 5.8, 6.9, 8.1, 9.4, 10.8, 12.4, 14.2, 16.4]
+    timeMin: &climbTime [0, 1.6, 3.2, 4.9, 6.8, 8.8, 11.0, 13.5, 16.2, 19.4, 23.2, 28.0, 34.0, 41.5]
+    distanceNm: &climbDistance [0, 1.8, 3.6, 5.6, 7.7, 10.0, 12.6, 15.4, 18.6, 22.4, 27.0, 32.9, 40.5, 49.6]
+  descent:
+    page: '5-17'
+    # Straight lines, no wind, all masses and temperatures; 13000 ft values, linear from 0.
+    speedKias: 120
+    rateFtPerMin: 750
+    rpm: 2000
+    mpInHg: 15
+    altitudesFt: &descentAltitudes [0, 13000]
+    fuelL: &descentFuel [0, 2.3]
+    timeMin: &descentTime [0, 17.3]
+    distanceNm: &descentDistance [0, 37.4]
+  fuel:
+    page: '5-13, 5-14'
+    taxiL: 2
+    reserveMin: 30
+    reserveL: 7.5
+  endurance:
+    page: '5-13'
+    # Full-tank endurance graph, [density altitude ft, hours]; used so that no plan reads better.
+    usableFuelL: 109.6
+    curves: &enduranceCurves
+      '55 %': [[300, 7.21], [2300, 6.70], [4300, 6.24], [6300, 5.80], [7700, 5.52]]
+      '65 %': [[300, 6.48], [2300, 5.99], [4300, 5.53], [6300, 5.11], [8300, 4.72]]
+      '75 %': [[300, 4.76], [2300, 4.67], [4300, 4.59], [6300, 4.50], [8300, 4.42]]
+      '85 %': [[300, 4.13], [2300, 4.17], [4300, 4.22], [6300, 4.26], [8300, 4.31]]
+      'MCP': [[300, 3.72], [2300, 3.80], [4300, 3.89], [6300, 3.99], [8300, 4.08]]
+- profile: a211
+  manual: 'Flughandbuch AT01-100C, Rev. A09'
+  massKg: 750
+  fairingsLossPercent: 10
+  lowFuelIndication: false
+  power:
+    page: '5-11'
+    mpPercentPer10C: 3
+    fuelPercentPer10C: 5
+    settings:
+      - name: '55 %'
+        rows:
+          - [0, 1900, 24.6, 14.0]
+          - [2000, 1900, 24.0, 15.0]
+          - [3000, 1900, 23.7, 15.5]
+          - [4000, 1900, 23.3, 16.0]
+          - [5000, 1950, 22.65, 16.5]
+          - [6000, 2000, 22.0, 17.0]
+          - [8000, 2100, 21.0, 18.0]
+          - [10000, 2200, 19.7, 19.0]
+          - [12000, 2260, 18.5, 19.0]
+      - name: '65 %'
+        rows:
+          - [0, 2000, 25.7, 15.6]
+          - [2000, 2000, 24.7, 16.0]
+          - [3000, 2050, 24.0, 16.4]
+          - [4000, 2100, 23.3, 16.8]
+          - [5000, 2150, 23.0, 18.05]
+          - [6000, 2200, 22.7, 19.3]
+          - [8000, 2200, 21.5, 21.5]
+          - [10000, 2260, 20.1, 22.0]
+      - name: '75 %'
+        rows:
+          - [0, 2100, 27.0, 21.0]
+          - [2000, 2200, 25.7, 21.3]
+          - [3000, 2230, 25.0, 21.4]
+          - [4000, 2260, 24.3, 21.5]
+          - [5000, 2260, 23.8, 21.9]
+          - [6000, 2260, 23.3, 22.3]
+          - [8000, 2260, 21.5, 23.0]
+      - name: '85 %'
+        rows:
+          - [0, 2260, 27.7, 24.0]
+          - [2000, 2260, 26.7, 22.0]
+          - [3000, 2260, 26.0, 22.0]
+          - [4000, 2260, 25.2, 22.0]
+      - name: 'MCP'
+        rows:
+          - [0, 2260, 28.0, 26.0]
+          - [2000, 2260, 27.0, 26.0]
+  trueAirspeed:
+    page: '5-10'
+    lines: *tasLines
+    fullThrottle: *fullThrottle
+  densityAltitude:
+    page: '5-10'
+    tempsC: *daTemps
+    pressureAltitudesFt: *daAltitudes
+    values: *daValues
+  climb:
+    page: '5-9'
+    isaStepC: 8
+    percent: 10
+    speedsKias: *climbSpeeds
+    altitudesFt: *climbAltitudes
+    fuelL: *climbFuel
+    timeMin: *climbTime
+    distanceNm: *climbDistance
+  descent:
+    page: '5-14'
+    # Straight lines, no wind, all masses and temperatures; 13000 ft values, linear from 0.
+    speedKias: 121
+    rateFtPerMin: 750
+    rpm: 2000
+    mpInHg: 15
+    altitudesFt: *descentAltitudes
+    fuelL: *descentFuel
+    timeMin: *descentTime
+    distanceNm: *descentDistance
+  fuel:
+    page: '5-12, 5-13'
+    taxiL: 2
+    reserveMin: 30
+    reserveL: 7.5
+  endurance:
+    page: '5-12'
+    # Full-tank endurance graph, [density altitude ft, hours]; used so that no plan reads better.
+    usableFuelL: 109.6
+    curves: *enduranceCurves
+- profile: a211i
+  manual: 'POH AT01-300A, A.01'
+  massKg: 750
+  fairingsLossPercent: 10
+  lowFuelIndication: true
+  power:
+    page: '5-11'
+    mpPercentPer10C: 1
+    fuelPercentPer10C: 1
+    settings:
+      - name: '55 %'
+        rows:
+          - [0, 4300, 25.1, 13.5, 1800]
+          - [2000, 4300, 24.8, 13.5, 1800]
+          - [3000, 4300, 24.5, 13.5, 1800]
+          - [4000, 4300, 24.1, 13.5, 1800]
+          - [5000, 4300, 23.7, 13.5, 1800]
+          - [6000, 4300, 23.3, 13.5, 1800]
+          - [8000, 4800, 20.3, 14.5, 2000]
+          - [10000, 4800, 19.8, 14.5, 2000]
+          - [12000, 5500, 18.1, 16.0, 2260]
+      - name: '65 %'
+        noEcoFromFt: 10000
+        rows:
+          - [0, 4800, 25.5, 17.0, 2000]
+          - [2000, 4800, 25.2, 17.0, 2000]
+          - [3000, 4800, 24.9, 17.0, 2000]
+          - [4000, 4800, 24.2, 17.0, 2000]
+          - [5000, 4800, 23.6, 17.0, 2000]
+          - [6000, 4800, 23.1, 17.0, 2000]
+          - [8000, 5500, 21.0, 18.5, 2260]
+          - [10000, 5500, 20.5, 21.5, 2260]
+      - name: '75 %'
+        noEcoFromFt: 6000
+        rows:
+          - [0, 5500, 26.1, 21.5, 2260]
+          - [2000, 5500, 25.5, 21.5, 2260]
+          - [3000, 5500, 25.3, 21.5, 2260]
+          - [4000, 5500, 24.5, 21.5, 2260]
+          - [5000, 5500, 23.9, 21.5, 2260]
+          - [6000, 5500, 23.5, 24.0, 2260]
+          - [8000, 5500, 22.0, 23.5, 2260]
+      - name: '85 %'
+        noEcoFromFt: 3000
+        rows:
+          - [0, 5500, 28.0, 23.5, 2260]
+          - [2000, 5500, 26.9, 23.5, 2260]
+          - [3000, 5500, 26.6, 26.5, 2260]
+          - [4000, 5500, 25.8, 26.0, 2260]
+      - name: 'MCP'
+        noEcoFromFt: 0
+        rows:
+          - [0, 5500, 29.6, 28.0, 2260]
+          - [2000, 5500, 27.5, 27.0, 2260]
+  trueAirspeed:
+    page: '5-10'
+    lines: *tasLines
+    fullThrottle: *fullThrottle
+  densityAltitude:
+    page: '5-10'
+    tempsC: *daTemps
+    pressureAltitudesFt: *daAltitudes
+    values: *daValues
+  climb:
+    page: '5-9'
+    isaStepC: 8
+    percent: 10
+    speedsKias: *climbSpeeds
+    altitudesFt: *climbAltitudes
+    fuelL: *climbFuel
+    timeMin: *climbTime
+    distanceNm: *climbDistance
+  descent:
+    page: '5-14'
+    # Straight lines, no wind, all masses and temperatures; 13000 ft values, linear from 0.
+    speedKias: 121
+    rateFtPerMin: 750
+    rpm: 2000
+    mpInHg: 15
+    altitudesFt: *descentAltitudes
+    fuelL: *descentFuel
+    timeMin: *descentTime
+    distanceNm: *descentDistance
+  fuel:
+    page: '5-12, 5-13'
+    taxiL: 2
+    reserveMin: 30
+    reserveL: 7.5
+  endurance:
+    page: '5-12'
+    # Full-tank endurance graph, [density altitude ft, hours]; used so that no plan reads better.
+    usableFuelL: 97
+    curves:
+      '55 %': [[300, 6.61], [2300, 6.42], [4300, 6.24], [6300, 6.06], [8300, 5.89]]
+      '65 %': [[300, 5.60], [2300, 5.25], [4300, 4.92], [6300, 4.62], [8300, 4.34]]
+      '75 %': [[300, 4.18], [2300, 4.03], [4300, 3.88], [6300, 3.74], [8300, 3.60]]
+      '85 %': [[300, 3.79], [2300, 3.57], [4300, 3.37]]
+      'MCP': [[300, 3.14], [2300, 3.25], [4300, 3.37], [6300, 3.48], [8300, 3.60]]

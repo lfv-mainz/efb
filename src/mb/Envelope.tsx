@@ -1,7 +1,7 @@
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
-import type { Flown, Result, Weighed } from './calc';
+import { limitAt, type Flown, type Result, type Weighed } from './calc';
 
 const BOX = { left: 40, right: 312, top: 8, bottom: 188 };
 const MARGIN_M = 0.025;
@@ -17,16 +17,24 @@ interface Props {
 export function Envelope({ profile, weighed, result }: Props) {
   const low = Math.floor((weighed.emptyMassKg - 25) / 50) * 50;
   const high = weighed.maxTakeoffKg + 30;
-  const fore = profile.cgForeM - MARGIN_M;
-  const aft = profile.cgAftM + MARGIN_M;
+  // Every mass where a limit bends, from the bottom of the diagram to the maximum.
+  const bends = [profile.cgForeM, profile.cgAftM].flatMap((l) => (typeof l === 'number' ? [] : l.map(([mass]) => mass!)));
+  const corners = [...new Set([low, ...bends.filter((m) => m > low && m < weighed.maxTakeoffKg), weighed.maxTakeoffKg])].sort((a, b) => a - b);
+  const forward = corners.map((mass) => limitAt(profile.cgForeM, mass));
+  const rear = corners.map((mass) => limitAt(profile.cgAftM, mass));
+  const fore = Math.min(...forward) - MARGIN_M;
+  const aft = Math.max(...rear) + MARGIN_M;
   const x = (arm: number) =>
     BOX.left + ((clamp(arm, fore, aft) - fore) / (aft - fore)) * (BOX.right - BOX.left);
   const y = (mass: number) =>
     BOX.bottom - ((clamp(mass, low, high) - low) / (high - low)) * (BOX.bottom - BOX.top);
   const masses = Array.from({ length: Math.floor((high - low) / 50) + 1 }, (_, i) => low + i * 50);
-  const arms = [profile.cgForeM, (profile.cgForeM + profile.cgAftM) / 2, profile.cgAftM];
+  const [first, last] = [Math.min(...forward), Math.max(...rear)];
+  const arms = [first, (first + last) / 2, last];
   const inside = (p: Flown) =>
-    p.foreM >= profile.cgForeM && p.aftM <= profile.cgAftM && p.massKg <= weighed.maxTakeoffKg;
+    p.foreM >= limitAt(profile.cgForeM, p.massKg) && p.aftM <= limitAt(profile.cgAftM, p.massKg) && p.massKg <= weighed.maxTakeoffKg;
+  const corner = (arm: number, i: number) => `${x(arm)},${y(corners[i]!)}`;
+  const area = [...forward.map(corner), ...rear.map(corner).reverse()].join(' ');
   const marks = [
     { kind: 'start', name: t().mb.takeoff, point: result.takeoff, dy: -8 },
     { kind: 'landung', name: t().mb.landing, point: result.landing, dy: 16 },
@@ -42,13 +50,7 @@ export function Envelope({ profile, weighed, result }: Props) {
           </text>
         </g>
       ))}
-      <rect
-        className="area"
-        x={x(profile.cgForeM)}
-        y={y(weighed.maxTakeoffKg)}
-        width={x(profile.cgAftM) - x(profile.cgForeM)}
-        height={BOX.bottom - y(weighed.maxTakeoffKg)}
-      />
+      <polygon className="area" points={area} />
       {arms.map((arm) => (
         <text key={arm} x={x(arm)} y={BOX.bottom + 14} textAnchor="middle">
           {number(arm, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}

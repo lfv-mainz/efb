@@ -18,3 +18,9 @@ it('knows the take-off and landing page', () => {
   expect(parseRoute('#/tl/D-EUKS')).toEqual({ screen: 'tl', registration: 'D-EUKS' });
   expect(parseRoute('#/tl')).toEqual({ screen: 'tl' });
 });
+
+it('knows the performance page', () => {
+  expect(parseRoute('#/leistung/D-EUKS')).toEqual({ screen: 'perf', registration: 'D-EUKS' });
+  expect(parseRoute('#/leistung')).toEqual({ screen: 'perf' });
+  expect(parseRoute('#/speeds/D-EUPS')).toEqual({ screen: 'speeds', registration: 'D-EUPS' });
+});

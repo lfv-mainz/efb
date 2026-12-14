@@ -23,8 +23,10 @@ const saveLoading = (pilot: string) =>
 it('offers only the aircraft whose distances are known', () => {
   render(<TlScreen />);
   const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
-  expect(chips.map((c) => c.textContent)).toEqual(['D-EQBK', 'D-EQRS', 'D-EUKS', 'D-EWER', 'D-EZHS']);
-  expect(chips[0]).toHaveAttribute('href', '#/tl/D-EQBK');
+  expect(chips.map((c) => c.textContent)).toEqual(
+    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH', 'D-MMZI'],
+  );
+  expect(chips[1]).toHaveAttribute('href', '#/tl/D-EQBK');
 });
 it('says what is missing before it shows a number', () => {
   render(<TlScreen registration="D-EUKS" />);

@@ -8,14 +8,19 @@ export interface Loading {
   pilotSeat: number;
   passengerKg: number;
   passengerSeat: number;
+  rearKg: number;
   baggageKg: number;
   fuelL: number;
+  /** The second tank, where there is one. */
+  fuel2L: number;
   tripL: number;
 }
 
 export interface Weighed {
   emptyMassKg: number;
   armM: number;
+  /** A second, unresolved empty arm; counts wherever it puts the centre of gravity further aft. */
+  filedArmM?: number;
   maxTakeoffKg: number;
 }
 
@@ -48,49 +53,97 @@ const point = (parts: Part[]): Point => {
   return { massKg, armM: moment / massKg };
 };
 
+type Limit = LoadingProfile['cgForeM'];
+
+/** The centre of gravity limit at a mass; beyond the outer points it stays as at the end. */
+export function limitAt(limit: Limit, massKg: number): number {
+  if (typeof limit === 'number') return limit;
+  const points = limit as [number, number][];
+  const next = points.findIndex(([mass]) => mass >= massKg);
+  if (next === 0) return points[0]![1];
+  if (next < 0) return points.at(-1)![1];
+  const [[m0, a0], [m1, a1]] = [points[next - 1]!, points[next]!];
+  return a0 + ((a1 - a0) * (massKg - m0)) / (m1 - m0);
+}
+
 // Where the seats are is not asked, so each limit is checked with them where it is hardest to meet.
-function centreProblems(profile: LoadingProfile, aft: string, fore: string, { aftM, foreM }: Flown): string[] {
+function centreProblems(profile: LoadingProfile, aft: string, fore: string, { massKg, aftM, foreM }: Flown): string[] {
   return [
-    ...(aftM > profile.cgAftM + EPSILON ? [aft] : []),
-    ...(foreM < profile.cgForeM - EPSILON ? [fore] : []),
+    ...(aftM > limitAt(profile.cgAftM, massKg) + EPSILON ? [aft] : []),
+    ...(foreM < limitAt(profile.cgForeM, massKg) - EPSILON ? [fore] : []),
   ];
 }
 
+/** What is left in the two tanks after the trip, for each order in which they might be used. */
+function remaining(main: number, second: number, trip: number): [number, number][] {
+  if (second === 0) return [[main - trip, 0]];
+  const share = (main + second - trip) / (main + second);
+  const after = (first: number, then: number) => [Math.max(0, first - trip), then - Math.max(0, trip - first)];
+  const [mainFirst, secondFirst] = [after(main, second), after(second, main)];
+  // The first entry is the one shown: both tanks used evenly.
+  return [[main * share, second * share], mainFirst as [number, number], [secondFirst[1]!, secondFirst[0]!]];
+}
+
+function seatProblems(profile: LoadingProfile, { pilotKg, passengerKg }: Loading): string[] {
+  const words = t().mb;
+  const { seatMaxKg, pilotMinKg } = profile;
+  return [
+    ...(seatMaxKg && Math.max(pilotKg, passengerKg) > seatMaxKg ? [words.seatOver(seatMaxKg)] : []),
+    ...(pilotMinKg && pilotKg > 0 && pilotKg < pilotMinKg ? [words.pilotUnder(pilotMinKg)] : []),
+  ];
+}
+
+function weightProblems(profile: LoadingProfile, weighed: Weighed, loading: Loading, { zeroFuel, takeoff, landing }: Omit<Result, 'problems'>): string[] {
+  const words = t().mb;
+  const { baggageKg, fuelL, fuel2L, tripL } = loading;
+  const second = profile.secondTank?.usableFuelL ?? 0;
+  const checks: [boolean, string][] = [
+    [baggageKg > profile.maxBaggageKg, words.baggageOver(profile.maxBaggageKg)],
+    [fuelL > profile.usableFuelL, words.fuelOver(number(profile.usableFuelL))],
+    [fuel2L > second, words.secondFuelOver(number(second))],
+    [tripL > fuelL + fuel2L, words.tripOverFuel],
+    [zeroFuel.massKg > (profile.maxZeroFuelKg ?? Infinity) + EPSILON, words.zeroFuelOver(profile.maxZeroFuelKg ?? 0)],
+    [takeoff.massKg > weighed.maxTakeoffKg + EPSILON, words.takeoffMassOver(weighed.maxTakeoffKg)],
+    [landing.massKg > profile.maxLandingKg + EPSILON, words.landingMassOver(profile.maxLandingKg)],
+  ];
+  return checks.filter(([broken]) => broken).map(([, message]) => message);
+}
+
 export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Loading): Result {
-  const { pilotKg, passengerKg, baggageKg, fuelL, tripL } = loading;
+  const { pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL } = loading;
   const words = t().mb;
   const seatArm = (aft: number) =>
     profile.seatArmForeM + (profile.seatArmAftM - profile.seatArmForeM) * aft;
-  const dry = (pilotSeat: number, passengerSeat: number): Part[] => [
-    [weighed.emptyMassKg, weighed.armM],
+  const dry = (pilotSeat: number, passengerSeat: number, emptyArm = weighed.armM): Part[] => [
+    [weighed.emptyMassKg, emptyArm],
     [pilotKg, seatArm(pilotSeat)],
     [passengerKg, seatArm(passengerSeat)],
+    [rearKg, profile.rearArmM ?? 0],
     [baggageKg, profile.baggageArmM],
   ];
-  const fuel = (litres: number): Part => [litres * profile.fuelKgPerL, profile.fuelArmM];
-  const flown = (litres: number): Flown => ({
-    ...point([...dry(loading.pilotSeat, loading.passengerSeat), fuel(litres)]),
-    foreM: point([...dry(0, 0), fuel(litres)]).armM,
-    aftM: point([...dry(1, 1), fuel(litres)]).armM,
+  const fuel = ([main, second]: [number, number]): Part[] => [
+    [main * profile.fuelKgPerL, profile.fuelArmM],
+    [second * profile.fuelKgPerL, profile.secondTank?.armM ?? 0],
+  ];
+  const flown = (states: [number, number][]): Flown => ({
+    ...point([...dry(loading.pilotSeat, loading.passengerSeat), ...fuel(states[0]!)]),
+    foreM: Math.min(...states.map((tanks) => point([...dry(0, 0), ...fuel(tanks)]).armM)),
+    aftM: Math.max(
+      ...states.map((tanks) => point([...dry(1, 1, Math.max(weighed.armM, weighed.filedArmM ?? 0)), ...fuel(tanks)]).armM),
+    ),
   });
   const zeroFuel = point(dry(loading.pilotSeat, loading.passengerSeat));
-  const takeoff = flown(fuelL);
-  const landing = flown(fuelL - tripL);
+  const takeoff = flown([[fuelL, fuel2L]]);
+  const landing = flown(remaining(fuelL, fuel2L, tripL));
 
-  const entered = [pilotKg, passengerKg, baggageKg, fuelL, tripL];
+  const entered = [pilotKg, passengerKg, rearKg, baggageKg, fuelL, fuel2L, tripL];
   if (entered.some((value) => !(value >= 0))) {
     return { zeroFuel, takeoff, landing, problems: [words.onlyNumbers] };
   }
 
-  const checks: [boolean, string][] = [
-    [baggageKg > profile.maxBaggageKg, words.baggageOver(profile.maxBaggageKg)],
-    [fuelL > profile.usableFuelL, words.fuelOver(number(profile.usableFuelL))],
-    [tripL > fuelL, words.tripOverFuel],
-    [takeoff.massKg > weighed.maxTakeoffKg + EPSILON, words.takeoffMassOver(weighed.maxTakeoffKg)],
-    [landing.massKg > profile.maxLandingKg + EPSILON, words.landingMassOver(profile.maxLandingKg)],
-  ];
   const problems = [
-    ...checks.filter(([broken]) => broken).map(([, message]) => message),
+    ...weightProblems(profile, weighed, loading, { zeroFuel, takeoff, landing }),
+    ...seatProblems(profile, loading),
     ...centreProblems(profile, words.aftAtTakeoff, words.foreAtTakeoff, takeoff),
     ...centreProblems(profile, words.aftAtLanding, words.foreAtLanding, landing),
   ];
