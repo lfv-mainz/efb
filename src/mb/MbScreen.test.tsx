@@ -144,13 +144,13 @@ it('keeps a rear weight saved when there was only one field for it', () => {
 const massLabels = () =>
   [...document.querySelectorAll('svg.envelope g > text[text-anchor="end"]')].map((label) => Number(label.textContent));
 
-it('starts the D-EUMZ load diagram at 950 kg', () => {
-  render(<MbScreen registration="D-EUMZ" />);
-  expect(massLabels().slice(0, 2)).toEqual([950, 1000]);
-});
-it('starts the other load diagrams below their empty mass', () => {
-  render(<MbScreen registration="D-ELHW" />);
-  expect(massLabels()[0]).toBe(900);
+// The lower edge of the handbook's diagram where it has one, else just below the empty mass.
+it.each([
+  ['D-ELHW', 950], ['D-EUMZ', 950], ['D-EWER', 550], ['D-EQBK', 550], ['D-EUKS', 550], ['D-EQRS', 550], ['D-EZHS', 550],
+  ['D-EUPS', 650], ['D-ETIK', 650], ['D-MMZG', 300], ['D-MMZH', 300],
+])('starts the %s load diagram at %i kg', (registration, from) => {
+  render(<MbScreen registration={registration as string} />);
+  expect(massLabels().slice(0, 2)).toEqual([from, (from as number) + 50]);
 });
 it('draws the maximum landing mass where it is below the take-off mass', () => {
   const g1 = render(<MbScreen registration="D-EUMZ" />);

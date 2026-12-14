@@ -14,6 +14,7 @@
   cgForeM: 0.427
   cgAftM: 0.523
   maxLandingKg: 750
+  diagramFromKg: 550 # lower edge of the diagram in the manual
 - id: a211
   registrations: [D-EUKS, D-EQBK]
   source: Flughandbuch AT01-100C, Rev. A09
@@ -27,6 +28,7 @@
   cgForeM: 0.427
   cgAftM: 0.523
   maxLandingKg: 750
+  diagramFromKg: 550 # lower edge of the diagram in the manual
 - id: a211i
   registrations: [D-EQRS, D-EZHS]
   source: POH AT01-300A, Rev. A.01
@@ -40,6 +42,7 @@
   cgForeM: 0.427
   cgAftM: 0.523
   maxLandingKg: 750
+  diagramFromKg: 550 # lower edge of the diagram in the manual
 - id: dr400
   registrations: [D-EUPS]
   source: Flight manual DR400/180, 1002875 Issue O Rev. 1 (p. 2-3 to 2-5, 7-16)
@@ -56,6 +59,7 @@
   cgForeM: [[750, 0.205], [1100, 0.428]]
   cgAftM: 0.564
   maxLandingKg: 1045
+  diagramFromKg: 650 # lower edge of the diagram in the manual
   cautions: [normalCategory]
 - id: sr20g1
   registrations: [D-EUMZ]
@@ -139,5 +143,6 @@
   cgForeM: [[952.5, 3.5001], [1224.7, 3.5331], [1428.8, 3.5839]]
   cgAftM: 3.7617 # FS 148.1 in
   maxLandingKg: 1428.8
+  diagramFromKg: 950 # lower edge of the diagram in the manual
   # No weighing report to hand; the club's figures have been checked.
   emptyFromClubSheet: true
