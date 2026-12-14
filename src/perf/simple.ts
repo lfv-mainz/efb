@@ -1,8 +1,8 @@
+import { GAL_L } from '../fuelUnits';
 import type { CruiseTables, FixedCruise, FlowCruise, RpmCruise } from '../../scripts/tables-schema';
 import { interpolate } from '../tl/calc';
 import { climbSegment, isaTempC, type Setting } from './calc';
 
-const GAL_L = 3.785411784;
 const KMH_PER_KT = 1.852;
 const POWERS = [55, 65, 75];
 // The tables' rows at this propeller speed cover the usual cruise powers.

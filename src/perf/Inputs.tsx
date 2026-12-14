@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { fuelUnitFor } from '../aircraft/selection';
+import { fromLitres, unitName } from '../fuelUnits';
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import { readInputs } from '../mb/savedInputs';
@@ -21,6 +23,7 @@ interface Props {
 
 export function Inputs({ registration, usableFuelL, hasMb, flight, onFlight, tanks, onTanks, onClear }: Props) {
   const [noFuel, setNoFuel] = useState(false);
+  const unit = fuelUnitFor(registration);
   const inMb = readInputs(registration)?.fuelL.trim() ?? '';
   const changed = tanks.fromMb !== '' && inMb !== tanks.fromMb;
   const copy = () => {
@@ -46,11 +49,11 @@ export function Inputs({ registration, usableFuelL, hasMb, flight, onFlight, tan
         {field(t().tl.qnh, 'qnhHpa')}
         {field(t().perf.temp, 'tempC', true)}
         {field(t().perf.elevation, 'elevationFt', true)}
-        <Field label={t().perf.fuel} value={tanks.fuelL} onChange={(fuelL) => onTanks({ fuelL })} />
+        <Field label={t().perf.fuel(unitName(unit))} value={tanks.fuelL} onChange={(fuelL) => onTanks({ fuelL })} />
         {field(t().perf.reserve, 'reserveMin')}
       </div>
       <p className="hint">
-        {t().perf.inputHint} {t().perf.usable(number(usableFuelL))}
+        {t().perf.inputHint} {t().perf.usable(`${number(fromLitres(usableFuelL, unit))} ${unitName(unit)}`)}
       </p>
     </>
   );

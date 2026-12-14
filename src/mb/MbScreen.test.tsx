@@ -83,7 +83,7 @@ it('scrolls the picker to the current aircraft', () => {
 });
 it('shows only mass and balance: the empty mass with its date, nothing else about the aircraft', () => {
   render(<MbScreen registration="D-EUKS" />);
-  expect(screen.getByText('Leer').nextElementSibling).toHaveTextContent('525,9 kg · 0,461 m');
+  expect(screen.getByText('Leer').nextElementSibling).toHaveTextContent('526 kg · 0,461 m');
   expect(screen.getByText(/Wägung vom 23\.08\.2022/)).toBeVisible();
   expect(screen.queryByRole('heading', { name: 'Flugzeug' })).toBeNull();
   expect(screen.queryByText(/Pate:|Max\. Startmasse/)).toBeNull();
@@ -96,23 +96,66 @@ it('puts the clear button into the button grid like all others', () => {
 
 it('asks for rear seats and wing tanks only where there are some', () => {
   const first = render(<MbScreen registration="D-EUPS" />);
-  for (const name of [/Rücksitze \(kg\)/, /Haupttank \(l\)/, /Flächentanks \(l\)/]) {
+  for (const name of [/Hinten links \(kg\)/, /Hinten rechts \(kg\)/, /Haupttank \(l\)/, /Flächentanks \(l\)/]) {
     expect(screen.getByRole('textbox', { name })).toBeVisible();
   }
   expect(screen.getByText(/Nur Kategorie Normal/)).toBeVisible();
   first.unmount();
   render(<MbScreen registration="D-EUKS" />);
-  expect(screen.queryByRole('textbox', { name: /Rücksitze|Flächentanks/ })).toBeNull();
+  expect(screen.queryByRole('textbox', { name: /Hinten|Flächentanks/ })).toBeNull();
 });
 
-it('warns where the empty weight is in doubt, before any result', () => {
-  const pa28 = render(<MbScreen registration="D-ETIK" />);
-  expect(screen.getByRole('alert')).toHaveTextContent('Leerschwerpunkt ungeklärt. Gerechnet mit den Radhebelarmen des Handbuchs');
-  pa28.unmount();
-  const g6 = render(<MbScreen registration="D-ELHW" />);
-  expect(screen.getByRole('alert')).toHaveTextContent('kein Wägebericht');
-  expect(screen.queryByText(/Wägung vom/)).toBeNull();
-  g6.unmount();
-  render(<MbScreen registration="D-EUKS" />);
+it('shows no warning about the empty weight for D-ETIK', () => {
+  render(<MbScreen registration="D-ETIK" />);
   expect(screen.queryByRole('alert')).toBeNull();
+  expect(screen.getByText('Leer').nextElementSibling).toHaveTextContent('689 kg · 2,146 m');
+  expect(screen.getByText(/Wägung vom 15\.01\.2014/)).toBeVisible();
+});
+
+it('names the club’s sheet, not a weighing, as the source of the SR20 G6’s empty mass', () => {
+  render(<MbScreen registration="D-ELHW" />);
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect(screen.getByText(/Leermasse stammt aus der Tabelle des Vereins/)).toBeVisible();
+  expect(screen.queryByText(/Wägung vom/)).toBeNull();
+});
+
+it('adds up the two rear passengers', async () => {
+  render(<MbScreen registration="D-EUPS" />);
+  await type(/Pilot \(kg\)/, '80');
+  const zeroFuel = () => screen.getByText('Ohne Kraftstoff').nextElementSibling;
+  await type(/Hinten links/, '70');
+  await type(/Hinten rechts/, '60,5');
+  expect(zeroFuel()).toHaveTextContent('863 kg');
+});
+it('rejects a negative rear weight even when the other seat makes up for it', async () => {
+  render(<MbScreen registration="D-EUPS" />);
+  await type(/Pilot \(kg\)/, '80');
+  await type(/Hinten links/, '-20');
+  await type(/Hinten rechts/, '90');
+  expect(status()).toHaveTextContent('Zahlen');
+});
+it('keeps a rear weight saved when there was only one field for it', () => {
+  localStorage.setItem('efb.mb.loading.v1.D-EUPS', JSON.stringify({ pilotKg: '80', passengerKg: '', rearKg: '90', baggageKg: '', fuelL: '', tripL: '' }));
+  render(<MbScreen registration="D-EUPS" />);
+  expect(screen.getByRole('textbox', { name: /Hinten links/ })).toHaveValue('90');
+  expect(screen.getByRole('textbox', { name: /Hinten rechts/ })).toHaveValue('');
+});
+
+const massLabels = () =>
+  [...document.querySelectorAll('svg.envelope g > text[text-anchor="end"]')].map((label) => Number(label.textContent));
+
+it('starts the D-EUMZ load diagram at 950 kg', () => {
+  render(<MbScreen registration="D-EUMZ" />);
+  expect(massLabels().slice(0, 2)).toEqual([950, 1000]);
+});
+it('starts the other load diagrams below their empty mass', () => {
+  render(<MbScreen registration="D-ELHW" />);
+  expect(massLabels()[0]).toBe(900);
+});
+it('draws the maximum landing mass where it is below the take-off mass', () => {
+  const g1 = render(<MbScreen registration="D-EUMZ" />);
+  expect(document.querySelector('svg.envelope .landing-limit')).toHaveTextContent('Max. Landung 1315 kg');
+  g1.unmount();
+  render(<MbScreen registration="D-EUKS" />);
+  expect(document.querySelector('svg.envelope .landing-limit')).toBeNull();
 });

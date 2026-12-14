@@ -1,5 +1,6 @@
 import type { Cruise } from '../../scripts/cruise-schema';
 import type { Simple } from '../../scripts/tables-schema';
+import { GAL_L } from '../fuelUnits';
 import cruise from '../generated/cruise.json';
 import simple from '../generated/cruise-tables.json';
 import { climbSegment, cruiseSettings, densityAltitude, descentSegment, type Segment, type Setting } from './calc';
@@ -20,7 +21,6 @@ export interface Model {
   source: { kind: 'aquila'; data: Cruise } | { kind: Simple['kind']; data: Simple };
 }
 
-const GAL_L = 3.785411784;
 // Feet of density altitude for each degree above standard temperature.
 const DENSITY_FT_PER_C = 120;
 

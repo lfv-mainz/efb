@@ -48,10 +48,7 @@
   weighing:
     date: '2014-01-15'
     emptyMassKg: 688.8
-    # The wheel arms of the flight manual (p. 6-4: 0.787 and 2.786 m) applied to the 2014 scale
-    # readings. The weighing report used 1.275 and 2.705 m and says 2.146 m.
-    armM: 1.998
-    filedArmM: 2.146
+    armM: 2.1459 # weighing report: 214.59 cm, confirmed by the owner
     maxTakeoffKg: 1107
 
 - registration: D-EUKS

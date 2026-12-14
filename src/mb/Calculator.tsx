@@ -1,8 +1,9 @@
+import { unitName } from '../fuelUnits';
 import { day } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
 import { Icon } from '../navigation/Icon';
-import { Remarks, Warnings } from './Cautions';
+import { Remarks } from './Cautions';
 import { calculate, type Weighed } from './calc';
 import { Envelope } from './Envelope';
 import { Results } from './Results';
@@ -15,13 +16,16 @@ const fieldsFor = (profile: LoadingProfile) => {
   return [
     { key: 'pilotKg', label: 'pilot', shown: true },
     { key: 'passengerKg', label: 'passenger', shown: true },
-    { key: 'rearKg', label: 'rear', shown: profile.rearArmM !== undefined },
+    { key: 'rearLeftKg', label: 'rearLeft', shown: profile.rearArmM !== undefined },
+    { key: 'rearRightKg', label: 'rearRight', shown: profile.rearArmM !== undefined },
     { key: 'baggageKg', label: 'baggage', shown: true },
     { key: 'fuelL', label: two ? 'mainFuel' : 'fuel', shown: true },
     { key: 'fuel2L', label: 'secondFuel', shown: two },
     { key: 'tripL', label: 'trip', shown: true },
   ] as const;
 };
+
+type PlainLabel = 'pilot' | 'passenger' | 'rearLeft' | 'rearRight' | 'baggage' | 'mainFuel' | 'secondFuel';
 
 interface Props {
   registration: string;
@@ -31,7 +35,8 @@ interface Props {
 
 export function Calculator({ registration, profile, weighed }: Props) {
   const [text, setText] = useSavedInputs(registration);
-  const loading = toLoading(text);
+  const unit = profile.fuelUnit ?? 'l';
+  const loading = toLoading(text, unit);
   const result = calculate(profile, weighed, loading);
 
   return (
@@ -40,7 +45,7 @@ export function Calculator({ registration, profile, weighed }: Props) {
         <div className="fields">
           {fieldsFor(profile).filter((f) => f.shown).map(({ key, label }) => (
             <label key={key}>
-              {t().mb[label]}
+              {key === 'fuelL' && !profile.secondTank ? t().mb.fuel(unitName(unit)) : key === 'tripL' ? t().mb.trip(unitName(unit)) : t().mb[label as PlainLabel]}
               <input
                 type="text"
                 inputMode="decimal"
@@ -64,10 +69,9 @@ export function Calculator({ registration, profile, weighed }: Props) {
         </div>
       </div>
       <div>
-        <Warnings profile={profile} />
         <Results result={result} hasPilot={loading.pilotKg > 0} weighed={weighed} />
         <Envelope profile={profile} weighed={weighed} result={result} />
-        <p className="hint">{profile.cautions?.includes('noWeighingReport')
+        <p className="hint">{profile.emptyFromClubSheet
             ? t().mb.noteUnweighed(profile.source, day(weighed.date))
             : t().mb.note(profile.source, day(weighed.date))}</p>
         <Remarks profile={profile} />

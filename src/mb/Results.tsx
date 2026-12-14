@@ -1,10 +1,11 @@
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { Point, Result, Weighed } from './calc';
+import { wholeKg } from './wholeKg';
 
 const show = (point: Point) =>
   Number.isFinite(point.massKg) && Number.isFinite(point.armM)
-    ? `${number(point.massKg)} kg · ${number(point.armM, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} m`
+    ? `${wholeKg(point.massKg)} kg · ${number(point.armM, { minimumFractionDigits: 3, maximumFractionDigits: 3 })} m`
     : '–';
 
 function Verdict({ problems, hasPilot }: { problems: string[]; hasPilot: boolean }) {

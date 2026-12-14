@@ -1,3 +1,4 @@
+import { toLitres, unitName, type FuelUnit } from '../fuelUnits';
 import { t } from '../i18n';
 import { toNumber } from '../mb/toLoading';
 import { pressureAltitude } from '../tl/calc';
@@ -47,6 +48,7 @@ function unusable(flight: Flight): string | null {
 interface TripContext {
   model: Model;
   usableFuelL: number;
+  unit: FuelUnit;
   settings: Setting[];
   climb: Segment | null | undefined;
   descent: Segment | null | undefined;
@@ -56,11 +58,11 @@ interface TripContext {
 const AS_CRUISE: Segment = { fuelL: 0, timeMin: 0, distanceNm: 0 };
 
 function trips(flight: Flight, fuelText: string, context: TripContext): Trips | string {
-  const { model, usableFuelL, settings, climb, descent } = context;
+  const { model, usableFuelL, unit, settings, climb, descent } = context;
   if (fuelText.trim() === '') return t().perf.enterFuel;
-  const fuelL = given(fuelText);
+  const fuelL = toLitres(given(fuelText), unit);
   const reserveMin = given(flight.reserveMin);
-  if (!(fuelL >= 0 && fuelL <= usableFuelL)) return t().tl.checkValue(t().perf.fuel);
+  if (!(fuelL >= 0 && fuelL <= usableFuelL)) return t().tl.checkValue(t().perf.fuel(unitName(unit)));
   if (!(reserveMin >= 0 && reserveMin <= 600)) return t().tl.checkValue(t().perf.reserve);
   if (climb === null || descent === null) return t().perf.aboveChart;
   const input = {
@@ -73,7 +75,7 @@ function trips(flight: Flight, fuelText: string, context: TripContext): Trips | 
   return { reserveMin, rows: settings.map((setting) => ({ setting, trip: tripFor(setting, input) })) };
 }
 
-export function evaluate(model: Model, usableFuelL: number, flight: Flight, fuelText: string): Evaluation {
+export function evaluate(model: Model, usableFuelL: number, flight: Flight, fuelText: string, unit: FuelUnit = 'l'): Evaluation {
   const missing = unusable(flight);
   if (missing) return { status: missing, plan: null };
   const qnh = given(flight.qnhHpa);
@@ -84,7 +86,7 @@ export function evaluate(model: Model, usableFuelL: number, flight: Flight, fuel
   const settings = model.settings(pressureFt, temp);
   const climb = model.climb(fieldPressureFt, pressureFt, isaDeviationC);
   const descent = model.descent(pressureFt, fieldPressureFt);
-  const context = { model, usableFuelL, settings, climb, descent };
+  const context = { model, usableFuelL, unit, settings, climb, descent };
   return {
     status: given(flight.altitudeFt) < given(flight.elevationFt) ? t().perf.belowField : t().perf.ready(model.massKg),
     plan: {

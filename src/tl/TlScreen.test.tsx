@@ -111,13 +111,13 @@ it('takes the masses over from M&B on request and notices later changes', async 
   const first = render(<TlScreen registration="D-EUKS" />);
   expect(box(/Startmasse/)).toHaveValue('');
   await click('Massen aus M&B übernehmen');
-  expect(box(/Startmasse/)).toHaveValue('668,5');
-  expect(box(/Landemasse/)).toHaveValue('646,9');
+  expect(box(/Startmasse/)).toHaveValue('669');
+  expect(box(/Landemasse/)).toHaveValue('647');
   expect(screen.queryByText('M&B hat sich geändert')).toBeNull();
   first.unmount();
   saveLoading('90');
   render(<TlScreen registration="D-EUKS" />);
-  expect(box(/Startmasse/)).toHaveValue('668,5');
+  expect(box(/Startmasse/)).toHaveValue('669');
   expect(screen.getByText('M&B hat sich geändert')).toBeVisible();
 });
 it('says when M&B has nothing to hand over', async () => {

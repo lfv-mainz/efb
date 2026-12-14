@@ -1,3 +1,4 @@
+import { fromLitres, unitName } from '../fuelUnits';
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { LoadingProfile } from '../../scripts/loading-schema';
@@ -19,8 +20,6 @@ export interface Loading {
 export interface Weighed {
   emptyMassKg: number;
   armM: number;
-  /** A second, unresolved empty arm; counts wherever it puts the centre of gravity further aft. */
-  filedArmM?: number;
   maxTakeoffKg: number;
 }
 
@@ -95,11 +94,12 @@ function seatProblems(profile: LoadingProfile, { pilotKg, passengerKg }: Loading
 
 function weightProblems(profile: LoadingProfile, weighed: Weighed, loading: Loading, { zeroFuel, takeoff, landing }: Omit<Result, 'problems'>): string[] {
   const words = t().mb;
+  const unit = profile.fuelUnit ?? 'l';
   const { baggageKg, fuelL, fuel2L, tripL } = loading;
   const second = profile.secondTank?.usableFuelL ?? 0;
   const checks: [boolean, string][] = [
     [baggageKg > profile.maxBaggageKg, words.baggageOver(profile.maxBaggageKg)],
-    [fuelL > profile.usableFuelL, words.fuelOver(number(profile.usableFuelL))],
+    [fuelL > profile.usableFuelL, words.fuelOver(`${number(fromLitres(profile.usableFuelL, unit))} ${unitName(unit)}`)],
     [fuel2L > second, words.secondFuelOver(number(second))],
     [tripL > fuelL + fuel2L, words.tripOverFuel],
     [zeroFuel.massKg > (profile.maxZeroFuelKg ?? Infinity) + EPSILON, words.zeroFuelOver(profile.maxZeroFuelKg ?? 0)],
@@ -114,8 +114,8 @@ export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Lo
   const words = t().mb;
   const seatArm = (aft: number) =>
     profile.seatArmForeM + (profile.seatArmAftM - profile.seatArmForeM) * aft;
-  const dry = (pilotSeat: number, passengerSeat: number, emptyArm = weighed.armM): Part[] => [
-    [weighed.emptyMassKg, emptyArm],
+  const dry = (pilotSeat: number, passengerSeat: number): Part[] => [
+    [weighed.emptyMassKg, weighed.armM],
     [pilotKg, seatArm(pilotSeat)],
     [passengerKg, seatArm(passengerSeat)],
     [rearKg, profile.rearArmM ?? 0],
@@ -129,7 +129,7 @@ export function calculate(profile: LoadingProfile, weighed: Weighed, loading: Lo
     ...point([...dry(loading.pilotSeat, loading.passengerSeat), ...fuel(states[0]!)]),
     foreM: Math.min(...states.map((tanks) => point([...dry(0, 0), ...fuel(tanks)]).armM)),
     aftM: Math.max(
-      ...states.map((tanks) => point([...dry(1, 1, Math.max(weighed.armM, weighed.filedArmM ?? 0)), ...fuel(tanks)]).armM),
+      ...states.map((tanks) => point([...dry(1, 1), ...fuel(tanks)]).armM),
     ),
   });
   const zeroFuel = point(dry(loading.pilotSeat, loading.passengerSeat));

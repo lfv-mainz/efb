@@ -7,8 +7,6 @@ const weighing = z
     emptyMassKg: z.number().positive(),
     // Metres from the datum. The upper bound catches values entered in centimetres.
     armM: z.number().positive().max(10),
-    // A second value in the documents that is still unresolved; the rear limit is checked with it too.
-    filedArmM: z.number().positive().max(10).optional(),
     maxTakeoffKg: z.number().positive(),
   })
   .refine((value) => value.emptyMassKg < value.maxTakeoffKg, {

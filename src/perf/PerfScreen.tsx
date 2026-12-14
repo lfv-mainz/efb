@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AircraftChips } from '../aircraft/AircraftChips';
-import { profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
+import { fuelUnitFor, profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
+import { unitSuffix } from '../fuelUnits';
 import { t } from '../i18n';
 import { PageTitle } from '../PageTitle';
 import { useSaved } from '../tl/saved';
@@ -18,9 +19,10 @@ interface PlannerProps {
 }
 
 function Planner({ registration, usableFuelL, hasMb, model }: PlannerProps) {
+  const unit = fuelUnitFor(registration);
   // Weather and altitude are the same whichever aircraft; the tanks are each aircraft's own.
   const [flight, setFlight] = useSaved('efb.perf.flight.v1', NEW_FLIGHT);
-  const [tanks, setTanks] = useSaved(`efb.perf.tanks.v1.${registration}`, NO_TANKS);
+  const [tanks, setTanks] = useSaved(`efb.perf.tanks.v1.${registration}${unitSuffix(unit)}`, NO_TANKS);
   const clear = () => {
     setFlight(NEW_FLIGHT);
     setTanks(NO_TANKS);
@@ -41,7 +43,7 @@ function Planner({ registration, usableFuelL, hasMb, model }: PlannerProps) {
         />
       </div>
       <div>
-        <Results model={model} evaluation={evaluate(model, usableFuelL, flight, tanks.fuelL)} />
+        <Results model={model} evaluation={evaluate(model, usableFuelL, flight, tanks.fuelL, unit)} unit={unit} />
       </div>
     </div>
   );

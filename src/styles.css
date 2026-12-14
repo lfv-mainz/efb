@@ -585,6 +585,10 @@ header nav {
   stroke: var(--heading);
   stroke-width: 1.5;
 }
+.envelope .landing-limit line {
+  stroke: var(--heading);
+  stroke-dasharray: 5 4;
+}
 .envelope .path {
   stroke: var(--heading);
   stroke-width: 2;

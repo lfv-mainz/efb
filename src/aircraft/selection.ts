@@ -1,3 +1,4 @@
+import type { FuelUnit } from '../fuelUnits';
 import { profiles } from '../mb/profiles';
 import cruiseTables from '../generated/cruise-tables.json';
 import distanceTables from '../generated/distances.json';
@@ -17,6 +18,8 @@ const unweighed = (registration: string) => {
   return entry?.profile ?? entry?.profiles?.[0];
 };
 const parseText = (raw: unknown) => (typeof raw === 'string' ? raw : null);
+
+export const fuelUnitFor = (registration: string): FuelUnit => profileFor(registration)?.fuelUnit ?? 'l';
 
 export const profileFor = (registration: string) =>
   profiles.find((p) => p.registrations.includes(registration));

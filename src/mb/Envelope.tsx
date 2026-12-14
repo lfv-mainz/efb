@@ -15,7 +15,7 @@ interface Props {
 
 // Mass over centre of gravity: the permitted area, with take-off and landing in it.
 export function Envelope({ profile, weighed, result }: Props) {
-  const low = Math.floor((weighed.emptyMassKg - 25) / 50) * 50;
+  const low = profile.diagramFromKg ?? Math.floor((weighed.emptyMassKg - 25) / 50) * 50;
   const high = weighed.maxTakeoffKg + 30;
   // Every mass where a limit bends, from the bottom of the diagram to the maximum.
   const bends = [profile.cgForeM, profile.cgAftM].flatMap((l) => (typeof l === 'number' ? [] : l.map(([mass]) => mass!)));
@@ -35,6 +35,8 @@ export function Envelope({ profile, weighed, result }: Props) {
     p.foreM >= limitAt(profile.cgForeM, p.massKg) && p.aftM <= limitAt(profile.cgAftM, p.massKg) && p.massKg <= weighed.maxTakeoffKg;
   const corner = (arm: number, i: number) => `${x(arm)},${y(corners[i]!)}`;
   const area = [...forward.map(corner), ...rear.map(corner).reverse()].join(' ');
+  // Where it is the same as the take-off mass, the top edge of the area already shows it.
+  const landingKg = profile.maxLandingKg < weighed.maxTakeoffKg ? profile.maxLandingKg : null;
   const marks = [
     { kind: 'start', name: t().mb.takeoff, point: result.takeoff, dy: -8 },
     { kind: 'landung', name: t().mb.landing, point: result.landing, dy: 16 },
@@ -51,6 +53,19 @@ export function Envelope({ profile, weighed, result }: Props) {
         </g>
       ))}
       <polygon className="area" points={area} />
+      {landingKg !== null && (
+        <g className="landing-limit">
+          <line
+            x1={x(limitAt(profile.cgForeM, landingKg))}
+            x2={x(limitAt(profile.cgAftM, landingKg))}
+            y1={y(landingKg)}
+            y2={y(landingKg)}
+          />
+          <text x={x(limitAt(profile.cgAftM, landingKg)) - 4} y={y(landingKg) - 4} textAnchor="end">
+            {t().mb.landingLimit(landingKg)}
+          </text>
+        </g>
+      )}
       {arms.map((arm) => (
         <text key={arm} x={x(arm)} y={BOX.bottom + 14} textAnchor="middle">
           {number(arm, { minimumFractionDigits: 3, maximumFractionDigits: 3 })}

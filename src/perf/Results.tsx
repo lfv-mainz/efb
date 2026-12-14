@@ -1,5 +1,6 @@
 import type { Cruise } from '../../scripts/cruise-schema';
 import type { Simple } from '../../scripts/tables-schema';
+import { fromLitres, unitName, type FuelUnit } from '../fuelUnits';
 import { number } from '../i18n/format';
 import { t } from '../i18n';
 import type { Evaluation, Plan } from './evaluate';
@@ -41,30 +42,30 @@ function Conditions({ plan }: { plan: Plan }) {
   );
 }
 
-function CruiseSection({ model, plan }: { model: Model; plan: Plan }) {
+function CruiseSection({ model, plan, unit }: { model: Model; plan: Plan; unit: FuelUnit }) {
   if (plan.settings.length === 0) return <p className="notice">{t().perf.noSetting}</p>;
   return (
     <>
-      <CruiseTable settings={plan.settings} />
+      <CruiseTable settings={plan.settings} unit={unit} />
       <p className="hint">{cruiseNotes(model, plan)}</p>
     </>
   );
 }
 
-function TripSection({ model, plan }: { model: Model; plan: Plan }) {
+function TripSection({ model, plan, unit }: { model: Model; plan: Plan; unit: FuelUnit }) {
   const { trips } = plan;
   if (plan.settings.length === 0) return null;
   if (typeof trips === 'string') return <p className="notice">{trips}</p>;
   const { taxiL, reserveL, reserveMin } = model.fuel;
-  const litres = (value: number) => number(value, { maximumFractionDigits: 1 });
+  const amount = (litres: number) => `${number(fromLitres(litres, unit))} ${unitName(unit)}`;
   return (
     <>
-      <TripTable trips={trips} />
+      <TripTable trips={trips} unit={unit} />
       {trips.reserveMin < reserveMin && <p className="notice">{t().perf.lowReserve(trips.reserveMin)}</p>}
       <p className="hint">
         {model.source.kind === 'aquila'
           ? t().perf.enduranceHint(number(taxiL), number(trips.reserveMin), number(reserveL))
-          : t().perf.simpleEnduranceHint(taxiL ? litres(taxiL) : null, number(trips.reserveMin))}
+          : t().perf.simpleEnduranceHint(taxiL ? amount(taxiL) : null, number(trips.reserveMin))}
       </p>
     </>
   );
@@ -77,7 +78,7 @@ function ClimbNote({ data }: { data: Simple }) {
   return <p className="hint">{data.climbRemark ? `${hint} ${t().perf.climbFromGraph}` : hint}</p>;
 }
 
-export function Results({ model, evaluation }: { model: Model; evaluation: Evaluation }) {
+export function Results({ model, evaluation, unit }: { model: Model; evaluation: Evaluation; unit: FuelUnit }) {
   const { plan, status } = evaluation;
   const { source } = model;
   return (
@@ -86,9 +87,9 @@ export function Results({ model, evaluation }: { model: Model; evaluation: Evalu
       <p role="status">{status}</p>
       {plan && (
         <>
-          <CruiseSection model={model} plan={plan} />
-          <TripSection model={model} plan={plan} />
-          {plan.climb !== undefined && <SegmentTable climb={plan.climb} descent={plan.descent} />}
+          <CruiseSection model={model} plan={plan} unit={unit} />
+          <TripSection model={model} plan={plan} unit={unit} />
+          {plan.climb !== undefined && <SegmentTable climb={plan.climb} descent={plan.descent} unit={unit} />}
           {source.kind === 'aquila' && <SegmentHint cruise={source.data} />}
           {source.kind !== 'aquila' && <ClimbNote data={source.data} />}
         </>

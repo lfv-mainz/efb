@@ -78,21 +78,12 @@ it('SR20 G6: the aft limit is FS 148.1 at every mass, as in the limitations sect
   expect(limitAt(profile('D-ELHW').cgAftM, 2550 * 0.45359237)).toBeCloseTo(148.1 * 0.0254, 3);
 });
 
-// D-ETIK: the manual's wheel arms give 1.998 m, the filed weighing 2.146 m.
+// D-ETIK: the weighing report of 15.01.2014, 688.80 kg at 214.59 cm, confirmed by the owner.
 const etik = fleet.find((a) => a.registration === 'D-ETIK')!.weighing!;
 
-it('D-ETIK: the empty centre of gravity is worked out with the arms of the manual', () => {
-  // Scale readings of 2014 with arms 0.787 and 2.786 m, less 130.7 kg of fuel at 2.413 m.
-  const moment = 296 * 0.787 + (259.5 + 264) * 2.786 - 130.7 * 2.413;
-  expect(etik.armM).toBeCloseTo(moment / 688.8, 3);
+it('D-ETIK: takes the empty mass and arm from the weighing report', () => {
+  expect(etik).toMatchObject({ date: '2014-01-15', emptyMassKg: 688.8 });
+  expect(etik.armM).toBeCloseTo(2.1459, 4);
   const front = calculate(profile('D-ETIK'), etik, load({ pilotKg: 80, passengerKg: 75, fuelL: 120 }));
-  expect(front.problems).toContainEqual(expect.stringContaining('Schwerpunkt beim Start zu weit vorn'));
-});
-
-it('D-ETIK: the rear limit is checked with the filed weighing as well', () => {
-  const result = calculate(profile('D-ETIK'), etik, load({ pilotKg: 60, rearKg: 154, baggageKg: 90 }));
-  // With 1.998 m alone this would pass at about 2.30 m.
-  expect(result.takeoff.armM).toBeLessThan(2.36);
-  expect(result.takeoff.aftM).toBeGreaterThan(2.36);
-  expect(result.problems).toContainEqual(expect.stringContaining('Schwerpunkt beim Start zu weit hinten'));
+  expect(front.problems).toEqual([]);
 });

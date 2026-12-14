@@ -25,7 +25,12 @@ const profile = z
     cgAftM: limit,
     maxLandingKg: positive,
     maxZeroFuelKg: positive.optional(),
-    cautions: z.array(z.enum(['normalCategory', 'densityNotFromManual', 'emptyCgInDoubt', 'noWeighingReport'])).optional(),
+    cautions: z.array(z.enum(['normalCategory', 'densityNotFromManual'])).optional(),
+    emptyFromClubSheet: z.boolean().optional(),
+    /** US gallons where the aircraft's gauges show them; the figures here stay in litres. */
+    fuelUnit: z.enum(['l', 'gal']).optional(),
+    /** Where the diagram starts, where not simply below the empty mass. */
+    diagramFromKg: positive.optional(),
   })
   .refine((p) => Math.min(...arms(p.cgAftM)) > Math.min(...arms(p.cgForeM)) && p.seatArmAftM >= p.seatArmForeM, {
     message: 'fore and aft values are reversed',
