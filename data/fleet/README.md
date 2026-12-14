@@ -70,4 +70,7 @@ the manual counts. A second person checks every change.
 Power: manifold pressure and RPM per phase. The Aquila sheet gives propeller RPM, with its own
 take-off values for D-EQBK (and so D-EUKS). The A211i shows engine RPM: converted with the gear
 ratio 2.43. Its speeds are the same as the other Aquilas'.
+stall: stall speeds by flap setting at 0, 30, 45 and 60 degrees of bank, as the flight manual prints
+them (IAS, maximum mass, idle). null where it prints none: the app then shows straight speed x the
+square root of the load factor, marked with *. Never enter a calculated figure here.
 ```

@@ -5,6 +5,7 @@ import { AircraftTitle } from '../aircraft/AircraftTitle';
 import { rememberAircraft, sheetFor, useAircraft } from '../aircraft/selection';
 import { fromData, t } from '../i18n';
 import { SmallPrint } from '../SmallPrint';
+import { StallTable } from './StallTable';
 
 const REFERENCE = [
   ['vx', 'Vx'],
@@ -63,10 +64,12 @@ function Sheet({ sheet }: { sheet: SpeedSheet }) {
           </tbody>
         </table>
         {sheet.remark && <p className="notice">{words[sheet.remark]}</p>}
+        {sheet.stall && <StallTable stall={sheet.stall} unit={sheet.unit} />}
         <SmallPrint>
           <p className="hint">
             {sheet.basis === 'manual' ? words.manualSource(sheet.source) : words.source(sheet.source)}
           </p>
+          {sheet.stall && <p className="hint">{words.stallSource(sheet.stall.source)}</p>}
         </SmallPrint>
       </div>
     </div>

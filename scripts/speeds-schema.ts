@@ -28,6 +28,32 @@ const step = z.strictObject({
   note: z.enum(['windCorrection', 'windCorrectionMax5', 'byWeight', 'byWeightAndWind']).optional(),
 });
 
+// A stall speed as the manual prints it, or null where it gives none for that bank.
+const banked = z.union([knots, z.string().regex(/^>\d{2,3}$/), z.null()]);
+const rising = (speeds: (number | string | null)[]) => {
+  const given = speeds.filter((s) => s !== null).map((s) => parseInt(String(s).replace('>', ''), 10));
+  return given.every((speed, i) => i === 0 || speed >= given[i - 1]!);
+};
+
+const stall = z.strictObject({
+  source: z.string().min(1),
+  massKg: z.number().positive(),
+  // The manual's figures are for the most forward centre of gravity.
+  forwardCg: z.boolean().optional(),
+  note: z.enum(['referenceOnly', 'fromGraph']).optional(),
+  // By flap setting, clean first; speeds at 0, 30, 45 and 60 degrees of bank.
+  rows: z
+    .array(
+      z.strictObject({
+        flaps: z.string().min(1),
+        speeds: z
+          .tuple([knots, banked, banked, banked])
+          .refine(rising, { message: 'stall speeds must rise with the bank' }),
+      }),
+    )
+    .min(2),
+});
+
 const sheet = z
   .strictObject({
     dataTypes: z.array(z.string().min(1)).min(1),
@@ -44,6 +70,7 @@ const sheet = z
       vne: knots.optional(),
     }),
     remark: z.enum(['arcAboveStall', 'sampleManual', 'vneAtAltitude']).optional(),
+    stall: stall.optional(),
     power: z.partialRecord(phase, z.string().min(1)),
     pattern: z.array(step).min(1),
   })
@@ -53,6 +80,17 @@ const sheet = z
     {
       message: 'stall, best angle and best rate speeds are out of order',
     },
+  )
+  // Vs0 is the last row's straight stall; the A210 shows the start of its white arc instead.
+  .refine(
+    (s) => {
+      const landing = s.stall?.rows.at(-1)?.speeds[0];
+      return (
+        landing === undefined ||
+        (s.remark === 'arcAboveStall' ? landing < s.reference.vs0 : landing === s.reference.vs0)
+      );
+    },
+    { message: 'the landing stall speed does not match Vs0' },
   );
 
 export type SpeedSheet = z.infer<typeof sheet>;

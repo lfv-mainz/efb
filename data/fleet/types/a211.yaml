@@ -105,6 +105,7 @@ cruise:
 speeds:
   source: Platzrunde AT01 Aquila, Rev. 1.0 (01.04.2021)
   reference: *ref
+  stall: *aquilaStall
   pattern: *aquila
   power:
     rotate: Max (2300–2385 RPM)

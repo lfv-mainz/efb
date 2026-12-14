@@ -208,6 +208,14 @@ cruiseTable:
 speeds:
   source: Platzrunde SR20 G6, Rev. 1.0 (01.06.2021)
   reference: { vx: 81, vy: 96, vfe: 110, vs0: 62 }
+  stall:
+    source: Flughandbuch SR20 G6, P/N 11934-005, p. 5-17
+    massKg: 1428.8
+    forwardCg: true
+    rows:
+      - { flaps: 0 %, speeds: [71, 76, 83, 98] }
+      - { flaps: 50 %, speeds: [67, 71, 77, 90] }
+      - { flaps: 100 %, speeds: [62, 65, 71, 85] }
   pattern:
     - { phase: rotate, kt: '65–71', note: byWeight }
     - { phase: climb, kt: '80–90' }

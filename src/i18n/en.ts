@@ -264,6 +264,15 @@ const words: Texts = {
     source: (sheet) =>
       `The flight school’s standard pattern: ${sheet}. A reminder; the flight manual takes precedence.`,
     unavailable: 'No speeds for this aircraft yet',
+    stall: 'Stall speeds',
+    stallShort: 'Stall',
+    loadFactor: 'n',
+    stallConditions: (unit: string, mass: string, forwardCg: boolean) =>
+      `Stall in ${unit} IAS, ${mass} kg, idle${forwardCg ? ', most forward CG' : ''}.`,
+    calculated: '* calculated (straight flight × √n): the flight manual gives no figure.',
+    referenceOnly: 'The flight manual gives the figures with bank for reference only.',
+    fromGraph: 'Read from the graph; the flight manual only shows flaps 0° and 40°.',
+    stallSource: (manual: string) => `Stall speeds: ${manual}.`,
   },
   perf: {
     altitude: 'Cruise altitude (ft)',

@@ -187,6 +187,14 @@ cruiseTable:
 speeds:
   source: Platzrunde PA28-161, Rev. 1.0 (01.04.2021)
   reference: { vx: 63, vy: 79, vfe: 103, vs0: 44 }
+  # Read from the drawing, which only has flaps 0 and 40 degrees.
+  stall:
+    source: Flughandbuch PA-28-161, Abb. 5-5, S. 5-11
+    massKg: 1107
+    note: fromGraph
+    rows:
+      - { flaps: 0°, speeds: [50, 54, 59, 71] }
+      - { flaps: 40°, speeds: [44, 47, 52, 62] }
   pattern:
     - { phase: rotate, kt: '55' }
     - { phase: climb, kt: '75–80' }

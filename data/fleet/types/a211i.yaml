@@ -114,6 +114,7 @@ cruise:
 speeds:
   source: Platzrunde AT01 Aquila, Rev. 1.0 (01.04.2021)
   reference: *ref
+  stall: *aquilaStall
   # The sheet's manifold pressures are the A211's and do not hold for the A211i. Level flight in the
   # pattern is a club pilot's own setting (2026-12-14), not the sheet's; the others are unknown.
   pattern: *aquila

@@ -272,6 +272,15 @@ export const de = {
     source: (sheet: string) =>
       `Standardplatzrunde der Flugschule: ${sheet}. Zur Erinnerung; maßgeblich ist das Flughandbuch.`,
     unavailable: 'Noch keine Speeds für dieses Flugzeug',
+    stall: 'Überziehgeschwindigkeiten',
+    stallShort: 'Überziehen',
+    loadFactor: 'n',
+    stallConditions: (unit: string, mass: string, forwardCg: boolean) =>
+      `Überziehen in ${unit} IAS, ${mass} kg, Leerlauf${forwardCg ? ', vorderste Schwerpunktlage' : ''}.`,
+    calculated: '* berechnet (Geradeausflug × √n): Das Flughandbuch nennt dafür keinen Wert.',
+    referenceOnly: 'Werte mit Querneigung sind laut Flughandbuch nur Richtwerte.',
+    fromGraph: 'Aus dem Diagramm abgelesen; das Flughandbuch zeigt nur Klappen 0° und 40°.',
+    stallSource: (manual: string) => `Überziehgeschwindigkeiten: ${manual}.`,
   },
   perf: {
     altitude: 'Reiseflughöhe (ft)',

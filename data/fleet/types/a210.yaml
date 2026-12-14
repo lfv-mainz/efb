@@ -146,6 +146,14 @@ speeds:
   # indicator starts at 44 kt, the higher and therefore the one shown.
   reference: { vx: 52, vy: 65, vfe: 90, vs0: 44 }
   remark: arcAboveStall
+  # Straight flight only in this manual (measured at 31 % MAC).
+  stall:
+    source: Flughandbuch AT01, FM-AT01-1010-100, Abschnitt 5.2.2
+    massKg: 750
+    rows:
+      - { flaps: Reise, speeds: [49, null, null, null] }
+      - { flaps: Start, speeds: [45, null, null, null] }
+      - { flaps: Landung, speeds: [39, null, null, null] }
   pattern: *aquila
   power:
     rotate: Max (2200–2260 RPM)

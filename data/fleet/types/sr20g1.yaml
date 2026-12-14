@@ -200,6 +200,14 @@ speeds:
   # the sheet names N211MZ, which is D-EUMZ
   source: Platzrunde SR20 (N211MZ), Rev. 1.0 (01.06.2021)
   reference: { vx: 81, vy: 96, vfe: 100, vs0: 56 }
+  stall:
+    source: Pilot Manual SR20, rev. A10, figure 5-7
+    massKg: 1361
+    forwardCg: true
+    rows:
+      - { flaps: 0 %, speeds: [65, 70, 78, 92] }
+      - { flaps: 50 %, speeds: [61, 65, 72, 86] }
+      - { flaps: 100 %, speeds: [56, 61, 67, 80] }
   pattern:
     - { phase: rotate, kt: '65–70', note: byWeight }
     - { phase: climb, kt: '80–90' }
