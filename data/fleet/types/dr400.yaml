@@ -44,6 +44,13 @@ distances:
 speeds:
   source: Platzrunde DR 400/180, Rev. 0.4 (20.09.2021)
   reference: { vx: 70, vy: 92, vfe: 92, vs0: 51 }
+  stall:
+    source: Flight manual DR400/180, p. 5-2
+    massKg: 1100
+    rows:
+      - { flaps: Eingefahren, speeds: [57, 61, null, 80] }
+      - { flaps: 1. Stufe, speeds: [53, 57, null, 76] }
+      - { flaps: 2. Stufe, speeds: [51, 55, null, 72] }
   pattern:
     - { phase: rotate, kt: '54' }
     - { phase: climb, kt: '70–81' }

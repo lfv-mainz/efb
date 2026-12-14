@@ -8,6 +8,7 @@ import { parseCruise } from './cruise-schema';
 import { parseAirport, parseContacts, parseStations } from './pages-schema';
 import { parseDistances } from './distances-schema';
 import { parseTables } from './tables-schema';
+import { parseSpeeds } from './speeds-schema';
 import { splitFleet } from './fleet-file';
 import { readFleet } from './read-fleet';
 
@@ -282,5 +283,32 @@ describe('order', () => {
     const rollAndDistance = chart.takeoff.rollAndDistance.map(([roll]: number[], i: number) => [roll, 1000 - i]);
     const charts = [{ ...chart, takeoff: { ...chart.takeoff, rollAndDistance } }, ...rest];
     expect(() => parsePerformance({ ...data, charts })).toThrow('order');
+  });
+});
+
+describe('stall speeds', () => {
+  const sheets = () => parts().speeds;
+  const fk9 = () => sheets().find((s: any) => s.dataTypes.includes('fk9-ft'));
+
+  it('are given for every type with speeds, except the WT9', () => {
+    const without = parseSpeeds(sheets()).filter((s) => !s.stall);
+    expect(without.flatMap((s) => s.dataTypes)).toEqual(['wt9']);
+  });
+  it('are for the maximum mass of the aircraft', () => {
+    for (const { dataTypes, stall } of parseSpeeds(sheets())) {
+      const own = parts().aircraft.filter((a: any) => dataTypes.includes(a.dataType) && a.weighing);
+      if (stall) for (const a of own) expect(a.weighing.maxTakeoffKg).toBe(stall.massKg);
+    }
+  });
+  it('refuses a speed that falls as the bank rises', () => {
+    const raw = sheets();
+    raw.find((s: any) => s.dataTypes.includes('fk9-ft')).stall.rows[0].speeds = [89, 96, 88, 126];
+    expect(() => parseSpeeds(raw)).toThrow(/rise with the bank/);
+  });
+  it('refuses a landing stall speed that is not the Vs0', () => {
+    const raw = sheets();
+    raw.find((s: any) => s.dataTypes.includes('fk9-ft')).stall.rows.at(-1).speeds = [70, null, null, null];
+    expect(() => parseSpeeds(raw)).toThrow(/Vs0/);
+    expect(fk9().reference.vs0).toBe(74);
   });
 });
