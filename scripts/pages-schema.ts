@@ -39,6 +39,21 @@ const rules = z.strictObject({
   url: link.optional(),
 });
 
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+const season = z.strictObject({ open: time, staffedFrom: time, staffedTo: time, latest: time.optional() });
+const hours = z.strictObject({
+  summer: season,
+  winter: season,
+  special: z.array(
+    z.strictObject({
+      name: bilingual,
+      status: z.enum(['closed', 'ppr']),
+      /** Month and day, every year. */
+      dates: z.array(z.string().regex(/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/)).min(1),
+    }),
+  ),
+});
+
 const airport = z.strictObject({
   address: z.string().min(1),
   phones: z
@@ -52,6 +67,7 @@ const airport = z.strictObject({
       }),
     )
     .refine((phones) => phones.some((p) => p.emergency), 'no phone is marked for the emergency page'),
+  hours,
   online: z.array(titledLink),
   briefing: z.array(titledLink),
   /** Flying without a tower (Betriebsleitung). Nothing about access to the buildings: public. */

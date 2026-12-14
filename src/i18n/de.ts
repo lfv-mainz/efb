@@ -89,6 +89,15 @@ export const de = {
     webcamAlt: 'Webcam Flugplatz Mainz-Finthen',
     webcamFailed: 'Webcam nicht erreichbar',
     webcamReload: 'Webcam neu laden',
+    day: (date: string) => `Platz am ${date}`,
+    status: { staffed: 'Betriebsleitung', fob: 'FoB', ppr: 'PPR / zu', night: 'Nacht (SS+30)' },
+    window: 'Rahmen = ohne PPR',
+    windowSpan: (span: string) => `ohne PPR ${span}`,
+    closed: 'geschlossen',
+    pprOnly: 'nur mit PPR',
+    seasons: { summer: 'Sommerzeit', winter: 'Winterzeit' },
+    sun: (rise: string, set: string, night: string) =>
+      `Sonnenaufgang ${rise} · Sonnenuntergang ${set} · Nacht ab ${night} LT (berechnet, ±2 min)`,
   },
   aircraft: {
     nav: 'Flugzeug',
