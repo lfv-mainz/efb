@@ -4,6 +4,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { OfflineStart } from './pwa/OfflineStart';
 import { RefreshButton } from './pwa/RefreshButton';
 import { Footer } from './Footer';
+import { InfoScreen } from './info/InfoScreen';
 import { AirportScreen } from './airport/AirportScreen';
 import { EmergencyScreen } from './emergency/EmergencyScreen';
 import { ContactsScreen } from './contacts/ContactsScreen';
@@ -29,6 +30,7 @@ function Screen({ route }: { route: Route }) {
   if (route.screen === 'airport') return <AirportScreen />;
   if (route.screen === 'contacts') return <ContactsScreen />;
   if (route.screen === 'settings') return <SettingsScreen />;
+  if (route.screen === 'info') return <InfoScreen />;
   if (route.screen === 'emergency') return <EmergencyScreen />;
   return <WeatherScreen />;
 }
@@ -82,7 +84,18 @@ export function App() {
       ) : (
         <>
           <OfflineStart />
-          <Disclaimer onAccept={accept} />
+          {/* Who runs this must be readable without agreeing to anything. */}
+          {route.screen === 'info' ? (
+            <main>
+              <InfoScreen />
+              {/* No menu yet, and an installed app has no back button. */}
+              <a className="action wide" href="#/">
+                {t().info.back}
+              </a>
+            </main>
+          ) : (
+            <Disclaimer onAccept={accept} />
+          )}
         </>
       )}
       <Footer />

@@ -18,7 +18,7 @@
     - { phase: final, kt: '60', flaps: Landung, note: windCorrection }
     - { phase: goAround, kt: '70–75', flaps: Start }
   power:
-    rotate: Max · 2300–2385 RPM
+    rotate: Max (2300–2385 RPM)
     cleanUp: 2260 RPM
     levelOff: 24 inHg · 2050 RPM
     downwind: ≈ 17 inHg
@@ -32,7 +32,7 @@
   # pattern is a club pilot's own setting (2026-12-14), not the sheet's; the others are unknown.
   pattern: *aquila
   power:
-    rotate: Max · 5600–5800 RPM
+    rotate: Max (5600–5800 RPM)
     cleanUp: 5500 RPM
     levelOff: ≈ 25 inHg · 4800 RPM
     final: Max RPM
@@ -45,7 +45,7 @@
   remark: arcAboveStall
   pattern: *aquila
   power:
-    rotate: Max · 2200–2260 RPM
+    rotate: Max (2200–2260 RPM)
     levelOff: 24 inHg · 2050 RPM
     downwind: ≈ 17 inHg
     base: ≈ 15 inHg
@@ -66,7 +66,7 @@
     - { phase: final, kt: '68', note: windCorrectionMax5 }
     - { phase: goAround, kt: '81', flaps: 1. Stufe }
   power:
-    rotate: Max · 2650–2700 RPM
+    rotate: Max (2650–2700 RPM)
     cleanUp: Max · 2500 RPM
     levelOff: ≈ 20 inHg
     joining: ≈ 20 inHg · 2500 RPM
@@ -88,7 +88,7 @@
     - { phase: final, kt: '70–75', note: byWeightAndWind }
     - { phase: goAround, kt: '80–90', flaps: 50 % }
   power:
-    rotate: Max · 2650–2700 RPM
+    rotate: Max (2650–2700 RPM)
     cleanUp: 'evtl. 2500 RPM'
     levelOff: 22 inHg
     joining: 20 inHg
@@ -109,7 +109,7 @@
     - { phase: final, kt: '71–78', note: byWeightAndWind }
     - { phase: goAround, kt: '80–90', flaps: 50 % }
   power:
-    rotate: Max · 2650–2700 RPM
+    rotate: Max (2650–2700 RPM)
     cleanUp: 'evtl. 2500 RPM'
     levelOff: '40 %'
     downwind: '40 %'
@@ -129,7 +129,7 @@
     - { phase: final, kt: '60–65', flaps: 3. Stufe, note: byWeightAndWind }
     - { phase: goAround, kt: '75–80', flaps: Eine Stufe weniger }
   power:
-    rotate: Max · min. 2330 RPM
+    rotate: Max (min. 2330 RPM)
     levelOff: 2300 RPM
     downwind: 2000 RPM
     base: ≈ 1500 RPM

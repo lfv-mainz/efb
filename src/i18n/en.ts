@@ -1,7 +1,7 @@
 import type { Texts } from './de';
 
 const words: Texts = {
-  nav: { weather: 'Weather', airport: 'Airfield', mb: 'M&B', tl: 'T/O & Ldg', perf: 'Performance', speeds: 'Speeds', contacts: 'Contacts', settings: 'Settings', more: 'More' },
+  nav: { weather: 'Weather', airport: 'Airfield', mb: 'M&B', tl: 'T/O & Ldg', perf: 'Performance', speeds: 'Speeds', contacts: 'Contacts', settings: 'Settings', info: 'Info', more: 'More' },
   header: { settings: 'Settings', refresh: 'Refresh', refreshWaiting: 'Refresh, new version available' },
   footer:
     'Disclaimer: all information without guarantee and not intended for flight planning. No liability for accuracy, completeness or currency. Use at your own responsibility. The flight manual and official sources take precedence.',
@@ -308,6 +308,7 @@ const words: Texts = {
     alt: 'Meteogram Mainz',
     hint: 'Tap to enlarge. Forecast for Mainz, not an aviation weather briefing. Wind in m/s (1 m/s ≈ 2 kt). Data: MET Norway and NRK (Yr), CC BY 4.0.',
   },
+  info: { title: 'Info', source: 'Source code on GitHub', back: 'Back' },
   settings: {
     title: 'Settings',
     local: 'Applies to this device only.',

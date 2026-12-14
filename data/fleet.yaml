@@ -142,3 +142,5 @@
   websiteUrl: null
   pate: null
   weighing: null # aircraft not delivered yet
+  # Left out for now: listed, but no M&B, take-off and landing, performance or speeds.
+  withoutFigures: true

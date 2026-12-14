@@ -16,6 +16,7 @@ const REST = [
   { screen: 'speeds', href: '#/speeds' },
   { screen: 'contacts', href: '#/kontakte' },
   { screen: 'settings', href: '#/einstellungen' },
+  { screen: 'info', href: '#/info' },
 ] as const;
 
 function Tab({ screen, href, route, onClick }: { screen: keyof ReturnType<typeof t>['nav'] & Route['screen']; href: string; route: Route; onClick?: () => void }) {

@@ -24,7 +24,7 @@ it('offers only the aircraft whose distances are known', () => {
   render(<TlScreen />);
   const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
   expect(chips.map((c) => c.textContent)).toEqual(
-    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH', 'D-MMZI'],
+    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH'],
   );
   expect(chips[1]).toHaveAttribute('href', '#/tl/D-EQBK');
 });

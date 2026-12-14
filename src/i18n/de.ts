@@ -1,5 +1,5 @@
 export const de = {
-  nav: { weather: 'Wetter', airport: 'Flugplatz', mb: 'M&B', tl: 'Start/Ldg', perf: 'Leistung', speeds: 'Speeds', contacts: 'Kontakte', settings: 'Einstellungen', more: 'Mehr' },
+  nav: { weather: 'Wetter', airport: 'Flugplatz', mb: 'M&B', tl: 'Start/Ldg', perf: 'Leistung', speeds: 'Speeds', contacts: 'Kontakte', settings: 'Einstellungen', info: 'Info', more: 'Mehr' },
   header: { settings: 'Einstellungen', refresh: 'Aktualisieren', refreshWaiting: 'Aktualisieren, neue Version verfügbar' },
   footer:
     'Haftungsausschluss: Alle Angaben ohne Gewähr und nicht für die Flugplanung bestimmt. Keine Haftung für Richtigkeit, Vollständigkeit und Aktualität. Die Nutzung erfolgt auf eigene Verantwortung. Maßgeblich sind das Flughandbuch und die amtlichen Quellen.',
@@ -308,6 +308,7 @@ export const de = {
     alt: 'Meteogramm Mainz',
     hint: 'Zum Vergrößern antippen. Vorhersage für Mainz, keine Flugwetterberatung. Wind in m/s (1 m/s ≈ 2 kt). Daten: MET Norway und NRK (Yr), CC BY 4.0.',
   },
+  info: { title: 'Info', source: 'Quellcode auf GitHub', back: 'Zurück' },
   settings: {
     title: 'Einstellungen',
     local: 'Gilt nur auf diesem Gerät.',

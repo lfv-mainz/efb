@@ -10,7 +10,7 @@ const chips = () => within(screen.getByRole('navigation', { name: 'Flugzeug' }))
 
 it('offers only the aircraft with a pattern sheet', () => {
   render(<SpeedsScreen />);
-  expect(chips()).toEqual(['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH', 'D-MMZI']);
+  expect(chips()).toEqual(['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH']);
 });
 it('shows the pattern and the reference speeds', () => {
   render(<SpeedsScreen registration="D-EUPS" />);
@@ -45,9 +45,9 @@ const power = (phase: string) =>
   within(screen.getByRole('table', { name: 'Platzrunde' })).getByRole('row', { name: new RegExp(`^${phase}`) }).firstChild!.textContent;
 
 it.each([
-  ['D-EWER', 'Rotieren', 'Max · 2200–2260 RPM'],
-  ['D-EQBK', 'Rotieren', 'Max · 2300–2385 RPM'],
-  ['D-EZHS', 'Rotieren', 'Max · 5600–5800 RPM'],
+  ['D-EWER', 'Rotieren', 'Max (2200–2260 RPM)'],
+  ['D-EQBK', 'Rotieren', 'Max (2300–2385 RPM)'],
+  ['D-EZHS', 'Rotieren', 'Max (5600–5800 RPM)'],
   ['D-EWER', 'Platzrundenhöhe', '24 inHg · 2050 RPM'],
   ['D-EQRS', 'Platzrundenhöhe', '≈ 25 inHg · 4800 RPM'],
   ['D-EUPS', 'Gegenanflug', '≈ 15 inHg'],
@@ -83,9 +83,13 @@ it('shows the FK9 speeds in km/h, by flap setting, from the manual', () => {
   expect(screen.getByText(/600 kg/)).toBeVisible();
   expect(screen.queryByText(/Standardplatzrunde/)).toBeNull();
 });
-it('says that the WT9 values come from a sample manual', () => {
+it('D-MMZI: has no speeds for now', () => {
   render(<SpeedsScreen registration="D-MMZI" />);
-  expect(speeds('Richtwerte', 'Vx')).toEqual([['104']]);
-  expect(speeds('Richtwerte', 'Vs0')).toEqual([['61']]);
-  expect(screen.getByText(/Musterhandbuch/)).toBeVisible();
+  expect(screen.getByText('Noch keine Speeds für dieses Flugzeug')).toBeVisible();
+  expect(screen.queryByRole('table')).toBeNull();
+});
+
+it('D-ETIK: names the RPM as the least to reach at full power, not as a second setting', () => {
+  render(<SpeedsScreen registration="D-ETIK" />);
+  expect(screen.getByText('Max (min. 2330 RPM)')).toBeVisible();
 });

@@ -27,13 +27,14 @@ export const profileFor = (registration: string) =>
 /** The data an aircraft's performance is read from: its loading profile's, or what names it. */
 export function typeFor(registration: string): string | undefined {
   const a = fleet.find((x) => x.registration === registration);
+  if (a?.withoutFigures) return undefined;
   const profile = a?.weighing ? profileFor(registration) : undefined;
   return profile?.id ?? unweighed(registration);
 }
 
 /** What the app can do for an aircraft, decided by the data there is for it. */
 export function featuresOf(a: (typeof fleet)[number]): string[] {
-  const profile = a.weighing ? profileFor(a.registration) : undefined;
+  const profile = a.weighing && !a.withoutFigures ? profileFor(a.registration) : undefined;
   const type = typeFor(a.registration);
   const hasCharts = type !== undefined && distancesFor(type) !== undefined;
   const hasCruise = type !== undefined && modelFor(type) !== undefined;

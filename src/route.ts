@@ -6,6 +6,7 @@ export type Route =
   | { screen: 'contacts' }
   | { screen: 'settings' }
   | { screen: 'emergency' }
+  | { screen: 'info' }
   | { screen: 'mb' | 'tl' | 'perf' | 'speeds'; registration?: string };
 
 // "flugzeuge" is the former name of the M&B tab; installed apps may still point there.
@@ -17,6 +18,7 @@ export function parseRoute(hash: string): Route {
   if (section === 'kontakte') return { screen: 'contacts' };
   if (section === 'einstellungen') return { screen: 'settings' };
   if (section === 'notfall') return { screen: 'emergency' };
+  if (section === 'info') return { screen: 'info' };
   const screen = AIRCRAFT_PAGES[section ?? ''];
   if (!screen) return { screen: 'weather' };
   return registration ? { screen, registration } : { screen };

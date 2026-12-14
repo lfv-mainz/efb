@@ -16,7 +16,7 @@ it('lists the aircraft with distances', () => {
   render(<TlScreen registration="D-EUMZ" />);
   const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
   expect(chips.map((c) => c.textContent)).toEqual(
-    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH', 'D-MMZI'],
+    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EUPS', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH'],
   );
 });
 it('DR400: shows the landing distance and why there is no take-off distance', async () => {
@@ -37,9 +37,7 @@ it('SR20 G6: says what the air conditioner adds to the take-off', () => {
   render(<TlScreen registration="D-ELHW" />);
   expect(screen.getByText(/Klimaanlage/)).toHaveTextContent('+92 m');
 });
-it('D-MMZI: works without a weighing and says that the manual is a sample', async () => {
+it('D-MMZI: has no take-off and landing figures for now', () => {
   render(<TlScreen registration="D-MMZI" />);
-  await fill('600');
-  expect(screen.queryByRole('button', { name: /M&B/ })).toBeNull();
-  expect(screen.getByText(/Musterhandbuch/)).toBeVisible();
+  expect(screen.getByText('Start- und Landestrecken noch nicht verfügbar')).toBeVisible();
 });

@@ -90,7 +90,7 @@ it('lists every aircraft with performance data', () => {
   render(<PerfScreen />);
   const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
   expect(chips.map((c) => c.textContent)).toEqual(
-    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH', 'D-MMZI'],
+    ['D-ELHW', 'D-EQBK', 'D-EQRS', 'D-ETIK', 'D-EUKS', 'D-EUMZ', 'D-EWER', 'D-EZHS', 'D-MMZG', 'D-MMZH'],
   );
 });
 it('PA-28: reads rpm and speed from the three cruise tables, p. 5-19 to 5-21', () => {
@@ -112,11 +112,9 @@ it('WT9: offers fuel flows and reads MAP and speed for them, p. 5-13', () => {
   ]);
   expect(at('wt9', 10000, -5).map((s) => s.name)).toEqual(['16 l/h', '18 l/h']);
 });
-it('D-MMZI: shows cruise without a weighing', async () => {
+it('D-MMZI: has no performance figures for now', () => {
   render(<PerfScreen registration="D-MMZI" />);
-  await flight();
-  expect(screen.getByRole('table', { name: 'Flugdauer und Reichweite' })).toBeVisible();
-  expect(screen.getByText(/Musterhandbuch/)).toBeVisible();
+  expect(screen.getByText('Leistungsdaten noch nicht verfügbar')).toBeVisible();
 });
 it('D-EZHS: shows the engine RPM alone, without the propeller’s', async () => {
   render(<PerfScreen registration="D-EZHS" />);

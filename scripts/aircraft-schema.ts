@@ -21,6 +21,8 @@ const aircraft = z.strictObject({
   websiteUrl: link.nullable(),
   pate: personName.nullable(),
   weighing: weighing.nullable(),
+  /** Keeps an aircraft's M&B, distances, performance and speeds off the pages, whatever data there is. */
+  withoutFigures: z.boolean().optional(),
 });
 
 export type Aircraft = z.infer<typeof aircraft>;

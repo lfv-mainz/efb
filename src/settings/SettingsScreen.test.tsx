@@ -37,9 +37,9 @@ it('lists all planes with what the app can do for each', () => {
   expect(within(item('D-EUPS')).getByText('M&B')).toHaveClass('flag');
   expect(within(item('D-ETIK')).getByText('Start/Ldg')).toHaveClass('flag');
   expect(within(item('D-ETIK')).getByText('Leistung')).toHaveClass('flag');
-  // The WT9 has no weighing yet, only its speeds.
-  expect(within(item('D-MMZI')).getByText('Speeds')).toHaveClass('flag');
-  expect(within(item('D-MMZI')).queryByText('M&B')).toBeNull();
+  // The WT9 is listed, but left out for now.
+  expect(item('D-MMZI').querySelector('.flag')).toBeNull();
+  expect(within(item('D-MMZI')).queryByRole('checkbox')).toBeNull();
 });
 it('lists the callsigns in alphabetical order', () => {
   render(<SettingsScreen />);
