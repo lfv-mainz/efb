@@ -25,8 +25,12 @@ body {
   background: var(--paper);
   color: var(--ink);
 }
+/* The room above the header; a home-screen app on iOS needs more, see .top-edge. */
+:root {
+  --top: env(safe-area-inset-top);
+}
 header {
-  padding-top: env(safe-area-inset-top);
+  padding-top: var(--top);
   border-bottom: 1px solid var(--line);
 }
 .brand {

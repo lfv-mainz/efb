@@ -86,6 +86,14 @@ test('has the menu down the left side of an iPad', async ({ page }) => {
   expect((await box(page, 'header h1')).x).toBeGreaterThanOrEqual(nav.width);
   expect(nav.y + nav.height).toBeLessThanOrEqual(744);
   expect((await box(page, 'main .fields')).x).toBeGreaterThanOrEqual(nav.width);
+  // The rail starts under the title row, so that the badge shows whole: also with the room a
+  // home-screen app on iOS adds above the header.
+  for (const top of ['0px', '12px']) {
+    await page.addStyleTag({ content: `:root { --top: ${top}; }` });
+    const gap = (await box(page, 'header nav')).y - (await bottom(page, '.brand'));
+    expect(gap).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(1);
+  }
 });
 
 test('has the refresh and clear buttons in the top bar', async ({ page }) => {

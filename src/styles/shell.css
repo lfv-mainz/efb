@@ -89,7 +89,8 @@ main {
   }
   header nav {
     flex-direction: column;
-    inset: calc(53px + env(safe-area-inset-top)) auto 0 0;
+    /* Below the title row, however much room the top of the screen takes. */
+    inset: calc(53px + var(--top)) auto 0 0;
     width: calc(4.75rem + env(safe-area-inset-left));
     padding: 0 0 0 env(safe-area-inset-left);
     border-top: 0;
