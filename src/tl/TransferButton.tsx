@@ -2,16 +2,15 @@ import { Icon, type IconName } from '../navigation/Icon';
 
 interface Props {
   icon: IconName;
-  short: string;
-  title: string;
+  label: string;
   onClick: () => void;
 }
 
-export function TransferButton({ icon, short, title, onClick }: Props) {
+/** A square icon button for the top bar, like the trash beside it; the label is for screen readers and on hover. */
+export function TransferButton({ icon, label, onClick }: Props) {
   return (
-    <button type="button" className="action tile" onClick={onClick} aria-label={title} title={title}>
+    <button type="button" onClick={onClick} aria-label={label} title={label}>
       <Icon name={icon} />
-      <span>{short}</span>
     </button>
   );
 }

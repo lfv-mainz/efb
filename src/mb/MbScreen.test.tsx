@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi, describe } from 'vitest';
 import { MbScreen } from './MbScreen';
@@ -9,34 +9,17 @@ import { EMPTY } from './savedInputs';
 import { toLoading } from './toLoading';
 
 describe('MbScreen', () => {
-  const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
-  const chips = () => within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
+  const empty = () => screen.getByText('Leer').nextElementSibling;
   const type = (label: RegExp, value: string) => userEvent.type(screen.getByRole('textbox', { name: label }), value);
   const status = () => screen.getByRole('status');
 
-  it('offers only the aircraft it can calculate, in callsign order', () => {
-    render(<MbScreen />);
-    expect(chips().map((c) => c.textContent)).toEqual([
-      'D-ELHW',
-      'D-EQBK',
-      'D-EQRS',
-      'D-ETIK',
-      'D-EUKS',
-      'D-EUMZ',
-      'D-EUPS',
-      'D-EWER',
-      'D-EZHS',
-      'D-MMZG',
-      'D-MMZH',
-    ]);
-  });
-  it('starts with an aircraft that can be calculated and remembers the last one', () => {
+  it('starts with the first aircraft and then keeps the one chosen last', () => {
     const first = render(<MbScreen />);
-    expect(heading()).toBe('D-ELHW');
+    expect(empty()).toHaveTextContent('959 kg'); // D-ELHW
     first.unmount();
     render(<MbScreen registration="D-EUKS" />).unmount();
     render(<MbScreen />);
-    expect(heading()).toBe('D-EUKS');
+    expect(empty()).toHaveTextContent('526 kg');
   });
   it('gives a verdict only once a pilot weight is entered', async () => {
     render(<MbScreen registration="D-EUKS" />);
@@ -88,16 +71,7 @@ describe('MbScreen', () => {
   it('follows the selection from the settings', () => {
     localStorage.setItem('efb.hidden.v1', JSON.stringify(['D-ELHW']));
     render(<MbScreen />);
-    expect(chips().map((c) => c.textContent)).not.toContain('D-ELHW');
-    expect(heading()).toBe('D-EQBK');
-  });
-  it('scrolls the picker to the current aircraft', () => {
-    const scroll = vi.fn();
-    Element.prototype.scrollIntoView = scroll;
-    render(<MbScreen registration="D-EZHS" />);
-    expect(scroll).toHaveBeenCalledWith({ inline: 'center', block: 'nearest' });
-    expect(scroll.mock.contexts[0]).toHaveTextContent('D-EZHS');
-    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    expect(empty()).toHaveTextContent('522 kg'); // D-EQBK, the first one not hidden
   });
   it('shows only mass and balance: the empty mass with its date, nothing else about the aircraft', () => {
     render(<MbScreen registration="D-EUKS" />);

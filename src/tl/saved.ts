@@ -1,3 +1,4 @@
+import { readStored } from '../storage';
 import { useStored } from '../useStored';
 
 export interface Masses {
@@ -34,6 +35,35 @@ const shapedLike =
     Object.entries(template).every(([key, value]) => typeof (raw as Record<string, unknown>)[key] === typeof value)
       ? (raw as T)
       : null;
+
+export const NO_MASSES: Masses = { takeoffKg: '', landingKg: '', fromMb: '' };
+export const START: Conditions = {
+  runway: '',
+  otherHeadingDeg: '',
+  otherLengthM: '',
+  otherElevationFt: '',
+  windDirectionDeg: '',
+  windKt: '',
+  gustKt: '',
+  tempC: '',
+  qnhHpa: '',
+  grass: false,
+  wet: false,
+  safety: true,
+  asOf: '',
+};
+export const massesKey = (registration: string) => `efb.tl.masses.v1.${registration}`;
+export const CONDITIONS_KEY = 'efb.tl.conditions.v4';
+
+/** What was last entered on the take-off and landing page for this aircraft. */
+export const readSavedTl = (registration: string) => ({
+  masses: readStored(massesKey(registration), shapedLike(NO_MASSES)) ?? NO_MASSES,
+  conditions: readStored(CONDITIONS_KEY, shapedLike(START)) ?? START,
+});
+
+/** What is stored under the key, or the template while nothing usable is. */
+export const readSaved = <T extends object>(key: string, initial: T): T =>
+  readStored(key, shapedLike(initial)) ?? initial;
 
 export function useSaved<T extends object>(key: string, initial: T) {
   const [value, setValue] = useStored(key, shapedLike(initial), initial);

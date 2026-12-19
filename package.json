@@ -11,6 +11,7 @@
     "lint": "oxlint && prettier --check .",
     "format": "prettier --write .",
     "build:data": "tsx scripts/build-data.ts",
+    "build:pack": "tsx --env-file-if-exists=.env.local scripts/build-contentpack.ts",
     "predev": "npm run build:data",
     "prebuild": "npm run build:data",
     "pretest": "npm run build:data",

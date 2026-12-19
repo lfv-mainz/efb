@@ -7,6 +7,12 @@ const section = z.record(z.string(), z.unknown()).optional();
 
 const typeData = z
   .strictObject({
+    /** ICAO Doc 8643 type designator, the same for every aircraft of the type. */
+    icao: z.string().regex(/^[A-Z][A-Z0-9]{1,3}$/),
+    /** Service ceiling from the flight manual, in feet. */
+    serviceCeilingFt: z.number().int().positive().optional(),
+    /** Best glide ratio from the flight manual, e.g. 14 for 1:14. */
+    glideRatio: z.number().positive().optional(),
     loading: section,
     // Take-off and landing: graphs read from the manual's drawings, or its tables and factors.
     graphs: section,
@@ -36,7 +42,10 @@ function checkTypes({ aircraft, types }: FleetFile): void {
 }
 
 /** One section of every type that has it; types with the same figures share an entry. */
-function shared(types: FleetFile['types'], key: keyof z.infer<typeof typeData>) {
+function shared(
+  types: FleetFile['types'],
+  key: Exclude<keyof z.infer<typeof typeData>, 'icao' | 'serviceCeilingFt' | 'glideRatio'>,
+) {
   const found = new Map<string, { names: string[]; value: Record<string, unknown> }>();
   for (const [name, data] of Object.entries(types)) {
     const value = data[key];
@@ -55,7 +64,10 @@ export function splitFleet(raw: unknown, runways: unknown) {
   const single = (key: 'loading' | 'cruise' | 'cruiseTable', nameKey: 'id' | 'profile') =>
     Object.entries(types).flatMap(([name, data]) => (data[key] ? [{ [nameKey]: name, ...data[key] }] : []));
   return {
-    aircraft: file.aircraft,
+    aircraft: file.aircraft.map((a) => {
+      const { icao, serviceCeilingFt, glideRatio } = types[a.dataType]!;
+      return { ...a, icaoType: icao, ...(serviceCeilingFt && { serviceCeilingFt }), ...(glideRatio && { glideRatio }) };
+    }),
     loading: single('loading', 'id'),
     cruise: single('cruise', 'profile'),
     cruiseTables: single('cruiseTable', 'profile'),

@@ -141,6 +141,60 @@ shared:
         - [450, 838]
     landing: *aquilaLanding
   ref: &ref { vx: 52, vy: 65, vfe: 90, vs0: 39 }
+  # Club factsheet "Aquila A210 – D-EQBK / D-EWER / D-EUKS".
+  aquilaFactsheet: &aquilaFactsheet { va: 112, vno: 130, vne: 165, vg: 78, vgTakeoff: 73, vref: 51 }
+  aquilaProcedures: &aquilaProcedures
+    - name: engineStart
+      steps:
+        - { de: 'Anlasser höchstens 10 s, dann 2 min Pause', en: 'Starter 10 s at most, then a 2 min pause' }
+        - { de: '800 RPM für 2 min', en: '800 RPM for 2 min' }
+        - { de: '1000 RPM bis 50 °C Öltemperatur', en: '1000 RPM until the oil is at 50 °C' }
+    - name: takeoff
+      steps:
+        - { de: 'Rotieren bei 50 kt', en: 'Rotate at 50 kt' }
+        - { de: 'Steigen mit 70 kt', en: 'Climb at 70 kt' }
+    - name: shortTakeoff
+      steps:
+        - { de: 'Rotieren bei 50 kt', en: 'Rotate at 50 kt' }
+        - { de: 'Steigen mit 57 kt', en: 'Climb at 57 kt' }
+    - name: safeAltitude
+      steps:
+        - { de: 'Steigen mit 70 kt', en: 'Climb at 70 kt' }
+        - { de: 'Kraftstoffpumpe aus', en: 'Fuel pump off' }
+        - { de: 'Klappen Reise', en: 'Flaps cruise' }
+        - { de: 'Leistung stehen lassen', en: 'Leave the power set' }
+        - { de: 'Drehzahl grüner Bereich (2260 RPM)', en: 'Propeller green arc (2260 RPM)' }
+    - name: cruise
+      steps:
+        - { de: '24 inHg · 2050 RPM (65 % Leistung)', en: '24 inHg · 2050 RPM (65 % power)' }
+    - name: downwind
+      steps:
+        - { de: 'Kraftstoffpumpe ein', en: 'Fuel pump on' }
+        - { de: 'Vergaservorwärmung ein', en: 'Carburettor heat on' }
+        - { de: 'Landescheinwerfer ein', en: 'Landing light on' }
+        - { de: 'Leistung 17–18 inHg', en: 'Power 17–18 inHg' }
+        - { de: 'Klappen Start', en: 'Flaps take-off' }
+        - { de: 'Vollsten Tank wählen', en: 'Fullest tank' }
+    - name: base
+      steps:
+        - { de: '70 kt', en: '70 kt' }
+        - { de: 'Leistung ca. 15 inHg', en: 'Power about 15 inHg' }
+    - name: final
+      steps:
+        - { de: 'Klappen Landung', en: 'Flaps landing' }
+        - { de: 'Drehzahl Max', en: 'Propeller max' }
+        - { de: '60 kt', en: '60 kt' }
+    - name: goAround
+      steps:
+        - { de: 'Leistung Max', en: 'Power max' }
+        - { de: 'Vergaservorwärmung aus', en: 'Carburettor heat off' }
+        - { de: '70–75 kt', en: '70–75 kt' }
+        - { de: 'Klappen Start', en: 'Flaps take-off' }
+    - name: touchAndGo
+      steps:
+        - { de: 'Vergaservorwärmung aus', en: 'Carburettor heat off' }
+        - { de: 'Klappen Start', en: 'Flaps take-off' }
+        - { de: 'Drehzahl Max, Leistung Max', en: 'Propeller max, power max' }
   # The A211 (AT01-100C) and A211i (AT01-300A) manuals print the same table, 5.2.2 on p. 5-4.
   aquilaStall: &aquilaStall
     source: Flughandbuch AT01-100C / AT01-300A, Abschnitt 5.2.2

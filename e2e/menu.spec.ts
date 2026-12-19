@@ -11,8 +11,8 @@ test('keeps the same height, whichever page is selected', async ({ page }) => {
     if (await accept.isVisible()) await accept.click();
     const height = async () => (await page.locator('header nav').boundingBox())!.height;
     const plain = await height();
-    for (const link of ['T/O & Ldg', 'Airfield', 'M&B']) {
-      await page.getByRole('link', { name: link }).click();
+    for (const link of ['Flight', 'Aircraft', 'Contacts', 'Briefing']) {
+      await page.locator('header nav').getByRole('link', { name: link }).click();
       await expect(page.locator('header nav a[aria-current="page"]')).toHaveText(link);
       expect(await height(), `${link} at ${width} px`).toBe(plain);
     }
@@ -27,15 +27,17 @@ const open = async (page: import('@playwright/test').Page, hash: string) => {
 const overflow = (page: import('@playwright/test').Page) =>
   page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 
-test('reaches the performance page from the menu without changing its height', async ({ page }) => {
+test('reaches the cruise page through the flight tabs, and keeps them within 320 px', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 600 });
   await open(page, '#/wetter');
-  const height = async () => (await page.locator('header nav').boundingBox())!.height;
-  const plain = await height();
-  await page.getByRole('button', { name: 'More' }).click();
-  await page.getByRole('link', { name: 'Perf' }).click();
-  await expect(page.getByRole('button', { name: 'More' })).toHaveAttribute('aria-current', 'true');
-  expect(await height()).toBe(plain);
+  await page.locator('header nav').getByRole('link', { name: 'Flight' }).click();
+  await page.locator('.subtabs').getByRole('link', { name: 'Cruise' }).click();
+  await expect(page.locator('.subtabs a[aria-current="page"]')).toHaveText('Cruise');
+  await expect(page.locator('header nav').getByRole('link', { name: 'Flight' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(await overflow(page)).toBe(0);
 });
 
 // D-EQRS has the longest entries: two rpm values, the ECO mark and the longest notes.
@@ -54,11 +56,14 @@ test('keeps the filled performance page within 320 px', async ({ page }) => {
   }
 });
 
-test('shows the performance tab beside the others on wide screens', async ({ page }) => {
+test('marks the flight in the menu on the cruise page of wide screens', async ({ page }) => {
   for (const width of [736, 1024]) {
     await page.setViewportSize({ width, height: 700 });
     await open(page, '#/leistung');
-    await expect(page.getByRole('link', { name: 'Perf' })).toHaveAttribute('aria-current', 'page');
+    await expect(page.locator('header nav').getByRole('link', { name: 'Flight' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
     expect(await overflow(page), `at ${width} px`).toBe(0);
     // Every label fits in its own tab.
     const clipped = await page

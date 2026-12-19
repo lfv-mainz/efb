@@ -10,5 +10,7 @@
 @import './styles/tables.css';
 @import './styles/day.css';
 @import './styles/shell.css';
+@import './styles/strip.css';
+@import './styles/sheet.css';
 /* Last, so that it wins over the rules it tightens. */
 @import './styles/phone.css';

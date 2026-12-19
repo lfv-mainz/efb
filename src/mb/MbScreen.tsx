@@ -1,17 +1,12 @@
 import { t } from '../i18n';
-import { useEffect, useState } from 'react';
-import { AircraftChips } from '../aircraft/AircraftChips';
-import { AircraftTitle } from '../aircraft/AircraftTitle';
-import { profileFor, rememberAircraft, useAircraft } from '../aircraft/selection';
+import { useState } from 'react';
+import { PageTitle } from '../PageTitle';
+import { profileFor, useAircraft } from '../aircraft/selection';
 import { Calculator } from './Calculator';
 
 export function MbScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration);
+  const { aircraft } = useAircraft(registration);
   const [titleAction, setTitleAction] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (registration) rememberAircraft(registration);
-  }, [registration]);
 
   if (!aircraft) {
     return <p>{registration ? t().aircraft.notFound : t().aircraft.noneSelected}</p>;
@@ -20,8 +15,9 @@ export function MbScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <AircraftTitle aircraft={aircraft} actionRef={setTitleAction} />
-      <AircraftChips screen="mb" listed={listed} current={aircraft.registration} />
+      <PageTitle title={t().nav.mb} actionRef={setTitleAction}>
+        {t().pageLine.mb}
+      </PageTitle>
       {profile && aircraft.weighing ? (
         <Calculator
           key={aircraft.registration}

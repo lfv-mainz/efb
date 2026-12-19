@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
-import { AircraftChips } from '../aircraft/AircraftChips';
-import { AircraftTitle } from '../aircraft/AircraftTitle';
+import { useState } from 'react';
+import { PageTitle } from '../PageTitle';
 import { ClearButton } from '../aircraft/ClearButton';
-import { fuelUnitFor, profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
+import { fuelUnitFor, profileFor, typeFor, useAircraft } from '../aircraft/selection';
 import { unitSuffix } from '../fuelUnits';
 import { t } from '../i18n';
 import { useSaved } from '../tl/saved';
@@ -10,7 +9,7 @@ import { evaluate } from './evaluate';
 import { modelFor, type Model } from './model';
 import { Inputs } from './Inputs';
 import { Results } from './Results';
-import { NEW_FLIGHT, NO_TANKS } from './saved';
+import { FLIGHT_KEY, NEW_FLIGHT, NO_TANKS, tanksKey } from './saved';
 
 interface PlannerProps {
   registration: string;
@@ -23,8 +22,8 @@ interface PlannerProps {
 function Planner({ registration, usableFuelL, hasMb, model, titleAction }: PlannerProps) {
   const unit = fuelUnitFor(registration);
   // Weather and altitude are the same whichever aircraft; the tanks are each aircraft's own.
-  const [flight, setFlight] = useSaved('efb.perf.flight.v1', NEW_FLIGHT);
-  const [tanks, setTanks] = useSaved(`efb.perf.tanks.v1.${registration}${unitSuffix(unit)}`, NO_TANKS);
+  const [flight, setFlight] = useSaved(FLIGHT_KEY, NEW_FLIGHT);
+  const [tanks, setTanks] = useSaved(tanksKey(registration, unitSuffix(unit)), NO_TANKS);
   const clear = () => {
     setFlight(NEW_FLIGHT);
     setTanks(NO_TANKS);
@@ -53,12 +52,8 @@ function Planner({ registration, usableFuelL, hasMb, model, titleAction }: Plann
 }
 
 export function PerfScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration, 'perf');
+  const { aircraft } = useAircraft(registration);
   const [titleAction, setTitleAction] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (registration) rememberAircraft(registration);
-  }, [registration]);
 
   if (!aircraft) {
     return <p>{registration ? t().aircraft.notFound : t().aircraft.noneSelected}</p>;
@@ -70,8 +65,9 @@ export function PerfScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <AircraftTitle aircraft={aircraft} actionRef={setTitleAction} />
-      <AircraftChips screen="leistung" listed={listed} current={aircraft.registration} />
+      <PageTitle title={t().nav.perf} actionRef={setTitleAction}>
+        {t().pageLine.perf}
+      </PageTitle>
       {model && usableFuelL !== undefined ? (
         <Planner
           key={aircraft.registration}

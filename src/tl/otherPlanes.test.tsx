@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { TlScreen } from './TlScreen';
@@ -12,23 +12,6 @@ const fill = async (mass = '1000') => {
 };
 const row = (start: string) => screen.getAllByRole('row', { name: new RegExp(`^${start}`) })[0]!;
 
-it('lists the aircraft with distances', () => {
-  render(<TlScreen registration="D-EUMZ" />);
-  const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
-  expect(chips.map((c) => c.textContent)).toEqual([
-    'D-ELHW',
-    'D-EQBK',
-    'D-EQRS',
-    'D-ETIK',
-    'D-EUKS',
-    'D-EUMZ',
-    'D-EUPS',
-    'D-EWER',
-    'D-EZHS',
-    'D-MMZG',
-    'D-MMZH',
-  ]);
-});
 it('DR400: shows take-off and landing distances and names the supplement', async () => {
   render(<TlScreen registration="D-EUPS" />);
   await fill();

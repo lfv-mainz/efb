@@ -1,0 +1,137 @@
+/* The aircraft of the whole app: a slim row under the title, on every page. */
+.aircraft-strip {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.aircraft-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 max(10px, env(safe-area-inset-left));
+  border: 0;
+  background: var(--surface);
+  color: var(--heading);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.aircraft-switch svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.aircraft-switch strong {
+  font: 600 1.05rem var(--display);
+}
+.aircraft-switch span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--quiet);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.aircraft-switch[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+/* The fleet, grouped by category, over the page. */
+.aircraft-picker {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: 0.25rem 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 15%);
+}
+.aircraft-picker h2 {
+  margin: 0.5rem max(10px, env(safe-area-inset-left)) 0.2rem;
+  color: var(--quiet);
+  font: 400 0.8rem var(--text);
+  text-transform: uppercase;
+}
+.aircraft-picker h2::before {
+  display: none;
+}
+.aircraft-picker ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aircraft-picker button {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.3rem max(10px, env(safe-area-inset-left));
+  border: 0;
+  border-left: 4px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.aircraft-picker button[aria-current] {
+  border-left-color: var(--sky);
+  background: var(--surface);
+}
+.aircraft-picker strong {
+  color: var(--heading);
+  font: 600 1.05rem var(--display);
+}
+.aircraft-picker em {
+  grid-column: 2;
+  color: var(--quiet);
+  font-size: 0.8rem;
+}
+/* The pages of a group, as tabs at the top of the page. */
+.subtabs {
+  display: flex;
+  max-width: none;
+  margin: 0 0 8px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.subtabs a {
+  flex: 1 0 auto;
+  display: grid;
+  place-content: center;
+  min-height: 40px;
+  padding: 0 0.6rem;
+  border-bottom: 3px solid transparent;
+  color: var(--heading);
+  font: 400 0.9rem var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.subtabs a[aria-current='page'] {
+  border-bottom-color: var(--sky);
+  font-weight: 600;
+}
+/* A tablet: the menu rail covers the left edge of the bar. */
+@media (min-width: 46rem) and (min-height: 34rem) {
+  .aircraft-switch {
+    padding-left: calc(4.75rem + 1rem + env(safe-area-inset-left));
+  }
+}
+/* Directly under the aircraft row, so that the page keeps its height. */
+main > .subtabs:first-child {
+  margin-top: -8px;
+}
+@media (max-width: 45.99rem) {
+  .subtabs a {
+    min-height: 36px;
+  }
+}

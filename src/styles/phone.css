@@ -1,8 +1,5 @@
 /* Phones: less height for the controls, so that results and graphs show without scrolling. */
 @media (max-width: 45.99rem) {
-  .chips a {
-    min-height: 40px;
-  }
   .fields {
     gap: 0.3rem 0.5rem;
   }

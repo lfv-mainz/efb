@@ -1,3 +1,6 @@
+icao: SR20 # ICAO Doc 8643 type designator, for flight plans and radio
+serviceCeilingFt: 17500 # AFM SR20 G6, p. 2-18: Maximum Operating Altitude (no service ceiling given)
+glideRatio: 9 # ibid. p. 3-16, Fig. 3-1: Maximum Glide Ratio ~ 9 : 1
 loading:
   source: Cirrus SR20 POH 11934-005 (p. 2-8, 2-11, 6-6)
   seatArmForeM: 3.6449 # FS 143.5 in
@@ -7,6 +10,8 @@ loading:
   maxBaggageKg: 59
   fuelArmM: 3.9345 # FS 154.9 in, as the figures in the loading table; its header says 153.8
   usableFuelL: 212
+  tankL: 221.4 # 58.5 US gal, club factsheet
+  tabsL: 98.4 # 2 × 13 US gal usable, club factsheet
   fuelKgPerL: 0.72
   taxiL: 5.678 # start-up and taxi, 1.5 US gal from the flight manual
   fuelUnit: gal
@@ -207,7 +212,63 @@ cruiseTable:
     - [14000, 53.2, 13.6, 96]
 speeds:
   source: Platzrunde SR20 G6, Rev. 1.0 (01.06.2021)
-  reference: { vx: 81, vy: 96, vfe: 110, vs0: 62 }
+  reference: { vx: 81, vy: 96, vfe: 110, vs0: 62, vfeTakeoff: 150, vno: 164, vne: 201, vpd: 135, vg: '100–92', vref: 80 }
+  # Vfe 150 kt (flaps 50 %) and 110 kt (100 %) confirmed against the POH by the club.
+  factsheet: Vereins-Factsheet D-ELHW
+  procedures:
+    - name: engineStart
+      steps:
+        - { de: 'Warm: nicht primen', en: 'Warm: no priming' }
+        - { de: 'Kalt: primen bis stabiler Kraftstofffluss, dann 3 s weiter', en: 'Cold: prime until the fuel flow is stable, then 3 s more' }
+        - { de: 'Anlasser höchstens 10 s, dann 30 s Pause', en: 'Starter 10 s at most, then a 30 s pause' }
+    - name: takeoff
+      steps:
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
+        - { de: 'Rotieren bei 65–71 kt', en: 'Rotate at 65–71 kt' }
+        - { de: 'Steigen mit 80–90 kt', en: 'Climb at 80–90 kt' }
+    - name: shortTakeoff
+      steps:
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
+        - { de: 'Rotieren bei 65–71 kt', en: 'Rotate at 65–71 kt' }
+        - { de: 'Steigen mit 80 kt', en: 'Climb at 80 kt' }
+    - name: safeAltitude
+      steps:
+        - { de: '600 ft AGL: „CAPS available“', en: '600 ft AGL: “CAPS available”' }
+        - { de: 'Steigen mit >85 kt', en: 'Climb at >85 kt' }
+        - { de: 'Klappen 0 %', en: 'Flaps 0 %' }
+        - { de: 'Drehzahl 2500 RPM', en: 'Propeller 2500 RPM' }
+    - name: cruise
+      steps:
+        - { de: '65 % Leistung', en: '65 % power' }
+        - { de: 'Kraftstoffpumpe aus', en: 'Fuel pump off' }
+        - { de: 'Gemisch magern', en: 'Mixture lean' }
+        - { de: 'Best Power: bei jeder Leistung magern zulässig. Best Economy: nur bei 75 % oder weniger. Für lange Lebensdauer höchstens 85 % bei Best Power.', en: 'Best power: may be leaned at any power setting. Best economy: 75 % power or less. For best durability, 85 % or less at best power.' }
+        - { de: 'Target Fuel Flow ist nur ein Richtwert und sichert keine ausreichende Zylinderkühlung. Bei CHT über 435 °F anreichern.', en: 'Target fuel flow is advisory only and does not guarantee sufficient cylinder cooling. Enrich if any CHT is above 435 °F.' }
+    - name: downwind
+      steps:
+        - { de: 'Kraftstoffpumpe ein', en: 'Fuel pump on' }
+        - { de: 'Gemisch reich', en: 'Mixture rich' }
+        - { de: 'Vollsten Tank wählen', en: 'Fullest tank' }
+        - { de: 'Leistung ca. 30–40 %', en: 'Power about 30–40 %' }
+        - { de: 'Unter 150 kt: Klappen 50 %', en: 'Below 150 kt: flaps 50 %' }
+    - name: base
+      steps:
+        - { de: '80–85 kt', en: '80–85 kt' }
+        - { de: 'Leistung ca. 20 %', en: 'Power about 20 %' }
+        - { de: 'Klappen 100 %', en: 'Flaps 100 %' }
+    - name: final
+      steps:
+        - { de: '71–78 kt + Windkorrektur', en: '71–78 kt + wind correction' }
+    - name: goAround
+      steps:
+        - { de: 'Leistung Max', en: 'Power max' }
+        - { de: '80–90 kt', en: '80–90 kt' }
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
+    - name: touchAndGo
+      steps:
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
+        - { de: 'Leistung Max', en: 'Power max' }
+        - { de: 'Rotieren bei 65–71 kt', en: 'Rotate at 65–71 kt' }
   stall:
     source: Flughandbuch SR20 G6, P/N 11934-005, p. 5-17
     massKg: 1428.8

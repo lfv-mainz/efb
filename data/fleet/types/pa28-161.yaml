@@ -1,3 +1,6 @@
+icao: P28A # ICAO Doc 8643 type designator, for flight plans and radio
+# No ceiling: the flight manual gives none.
+glideRatio: 11.5 # Flughandbuch D-ETIK, Abb. 5-33 Gleitflug-Reichweite: 5000 ft gives 9.5 NM at 73 KIAS (computed)
 loading:
   source: Flughandbuch Piper PA-28-161 (S. 2-4, 6-10)
   seatArmForeM: 2.04
@@ -7,6 +10,7 @@ loading:
   maxBaggageKg: 90
   fuelArmM: 2.41
   usableFuelL: 182
+  tankL: 190 # 2 × 95 l, club factsheet
   fuelKgPerL: 0.72
   taxiL: 4.2 # start-up and taxi, from the club loading sheet of D-ETIK
   # Normal category only.
@@ -186,7 +190,57 @@ cruiseTable:
         - { altitudeFt: 7000, isa: [-15], rpm: [2640], ktas: [114, 114] }
 speeds:
   source: Platzrunde PA28-161, Rev. 1.0 (01.04.2021)
-  reference: { vx: 63, vy: 79, vfe: 103, vs0: 44 }
+  reference: { vx: 63, vy: 79, vfe: 103, vs0: 44, va: '88–111', vno: 126, vne: 160, vg: 73, vref: 63 }
+  factsheet: Vereins-Factsheet D-ETIK
+  procedures:
+    - name: engineStart
+      steps:
+        - { de: 'Anlasser höchstens 10 s, dann 2 min Pause', en: 'Starter 10 s at most, then a 2 min pause' }
+        - { de: 'Springt ein kalter Motor nicht an: Anlasskraftstoff einspritzen', en: 'If a cold engine does not start: prime' }
+        - { de: '800–1200 RPM für 2 min', en: '800–1200 RPM for 2 min' }
+    - name: takeoff
+      steps:
+        - { de: 'Klappen eingefahren', en: 'Flaps up' }
+        - { de: 'Rotieren bei 55 kt', en: 'Rotate at 55 kt' }
+        - { de: 'Steigen mit 75–80 kt', en: 'Climb at 75–80 kt' }
+    - name: shortTakeoff
+      steps:
+        - { de: 'Klappen 2. Stufe', en: 'Flaps 2nd notch' }
+        - { de: 'Rotieren bei 55 kt', en: 'Rotate at 55 kt' }
+        - { de: 'Steigen mit 60 kt', en: 'Climb at 60 kt' }
+    - name: safeAltitude
+      steps:
+        - { de: '80 kt', en: '80 kt' }
+        - { de: 'Kraftstoffpumpe aus', en: 'Fuel pump off' }
+        - { de: 'Klappen eingefahren', en: 'Flaps up' }
+        - { de: 'Leistung 2500 RPM', en: 'Power 2500 RPM' }
+    - name: cruise
+      steps:
+        - { de: '2300 RPM (65 % Leistung)', en: '2300 RPM (65 % power)' }
+        - { de: 'Gemisch magern', en: 'Mixture lean' }
+    - name: downwind
+      steps:
+        - { de: 'Kraftstoffpumpe ein', en: 'Fuel pump on' }
+        - { de: 'Vergaservorwärmung ein', en: 'Carburettor heat on' }
+        - { de: 'Gemisch voll reich', en: 'Mixture full rich' }
+        - { de: 'Vollsten Tank wählen', en: 'Fullest tank' }
+        - { de: 'Leistung 2000 RPM', en: 'Power 2000 RPM' }
+        - { de: 'Klappen 1. Stufe', en: 'Flaps 1st notch' }
+    - name: base
+      steps:
+        - { de: '70–80 kt', en: '70–80 kt' }
+        - { de: 'Leistung ca. 1500 RPM', en: 'Power about 1500 RPM' }
+        - { de: 'Klappen 2. Stufe', en: 'Flaps 2nd notch' }
+    - name: final
+      steps:
+        - { de: 'Klappen 3. Stufe', en: 'Flaps 3rd notch' }
+        - { de: '60–65 kt + Windkorrektur', en: '60–65 kt + wind correction' }
+    - name: goAround
+      steps:
+        - { de: 'Vollgas', en: 'Full power' }
+        - { de: 'Vergaservorwärmung aus', en: 'Carburettor heat off' }
+        - { de: '75–80 kt', en: '75–80 kt' }
+        - { de: 'Klappen langsam einfahren', en: 'Retract the flaps slowly' }
   # Read from the drawing, which only has flaps 0 and 40 degrees.
   stall:
     source: Flughandbuch PA-28-161, Abb. 5-5, S. 5-11

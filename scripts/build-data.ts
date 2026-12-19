@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parse } from 'yaml';
-import { parseFleet } from './aircraft-schema';
+import { AIRCRAFT_SCHEMA, aircraftFileSchema, parseFleet } from './aircraft-schema';
 import { parseCruise } from './cruise-schema';
 import { parseDistances } from './distances-schema';
 import { parseLoading } from './loading-schema';
@@ -37,3 +37,7 @@ for (const [name, data] of Object.entries(targets)) {
   writeFileSync(`src/generated/${name}.json`, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`Wrote ${name}`);
 }
+
+// For editors: checks aircraft.yaml while typing (VS Code with the YAML extension).
+writeFileSync(AIRCRAFT_SCHEMA, `${JSON.stringify(aircraftFileSchema(), null, 2)}\n`);
+console.log(`Wrote ${AIRCRAFT_SCHEMA}`);

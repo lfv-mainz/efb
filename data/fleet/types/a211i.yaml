@@ -1,3 +1,7 @@
+# ICAO lists the A211i under A210 (Aquila AT01)
+icao: A210 # ICAO Doc 8643 type designator, for flight plans and radio
+serviceCeilingFt: 14500 # Flughandbuch AT01-300A Rev. A.01, 2.14: maximale Betriebshöhe
+glideRatio: 14 # ibid. 3.8: Beste Gleitzahl 14
 loading:
   source: POH AT01-300A, Rev. A.01
   seatArmForeM: 0.484

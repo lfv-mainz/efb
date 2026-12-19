@@ -88,11 +88,12 @@ test('has the menu down the left side of an iPad', async ({ page }) => {
   expect((await box(page, 'main .fields')).x).toBeGreaterThanOrEqual(nav.width);
 });
 
-test('has the aircraft page, copy and clear buttons in the top bar', async ({ page }) => {
+test('has the refresh and clear buttons in the top bar', async ({ page }) => {
   for (const [hash, names] of [
-    ['#/tl/D-ETIK', ['Steckbrief D-ETIK', 'Massen aus M&B übernehmen', 'Wetter übernehmen']],
-    ['#/leistung/D-ETIK', ['Steckbrief D-ETIK', 'Eingaben leeren']],
-    ['#/mb/D-ETIK', ['Steckbrief D-ETIK', 'Eingaben leeren']],
+    ['#/mb/D-ETIK', ['Eingaben leeren']],
+    ['#/tl/D-ETIK', ['Massen aus M&B und Wetter neu übernehmen', 'Eingaben leeren']],
+    ['#/leistung/D-ETIK', ['Kraftstoff aus M&B und Wetter neu übernehmen', 'Eingaben leeren']],
+    ['#/blatt/D-ETIK', ['Alle Eingaben dieses Flugs löschen']],
   ] as const) {
     await open(page, hash);
     for (const name of names) {
@@ -112,7 +113,7 @@ test('puts the buttons of the top bar on whole pixels, so that they line up on s
   ] as const) {
     await page.setViewportSize({ width, height });
     // A type that takes two lines in the bar, and a page with one line under its title.
-    for (const hash of ['#/tl/D-ETIK', '#/mb/D-ELHW', '#/wetter']) {
+    for (const hash of ['#/tl/D-ETIK', '#/leistung/D-ETIK', '#/blatt/D-ETIK', '#/mb/D-ELHW', '#/wetter']) {
       await open(page, hash);
       const boxes = await page
         .locator(width < 700 ? '.brand :is(a, button)' : '.title-action :is(a, button)')
@@ -165,24 +166,20 @@ test('centres the disclaimer of the start on the screen', async ({ page }) => {
   }
 });
 
-test('lines up the edges and spaces the plane row evenly', async ({ page }) => {
+test('lines up the edges of the tabs with the bar', async ({ page }) => {
   for (const [width, height] of [
     [393, 790],
     [1133, 744],
   ] as const) {
     await page.setViewportSize({ width, height });
     await open(page, '#/mb/D-MMZH');
-    const chips = await box(page, '.chips');
-    const fields = await box(page, '.fields');
+    const tabs = await box(page, '.subtabs');
     const last = await box(page, width < 700 ? 'header .emergency' : '.title-action button');
-    expect(Math.abs(last.x + last.width - (chips.x + chips.width)), `${width} right edge`).toBeLessThanOrEqual(1);
-    if (width < 700) expect((await box(page, '.brand img')).x, 'left edge').toBeCloseTo(chips.x, 0);
-    // As much room above the row of planes as below it, and no scroll bar in between.
-    const header = await box(page, 'header');
-    const bar = width < 700 ? header.y + header.height : 52;
-    expect(chips.y - bar, `${width} above`).toBeCloseTo(8, -0.5);
-    expect(fields.y - (chips.y + chips.height), `${width} below`).toBeCloseTo(8, -0.5);
-    await expect(page.locator('.chips')).toHaveCSS('scrollbar-width', 'none');
+    expect(Math.abs(last.x + last.width - (tabs.x + tabs.width)), `${width} right edge`).toBeLessThanOrEqual(1);
+    if (width < 700) expect((await box(page, '.brand img')).x, 'left edge').toBeCloseTo(tabs.x, 0);
+    // Right under the aircraft row.
+    const strip = await box(page, '.aircraft-strip');
+    expect(tabs.y - (strip.y + strip.height), `${width} above`).toBeLessThanOrEqual(1);
   }
 });
 
@@ -257,11 +254,11 @@ test('draws lines only between the weather values, none above or below the table
 test('gives the top bar of a phone room above and below its buttons', async ({ page }) => {
   for (const hash of ['#/wetter', '#/tl/D-ETIK']) {
     await open(page, hash);
-    const header = await box(page, 'header');
+    const bar = await box(page, '.brand');
     const button = await box(page, 'header .emergency');
-    expect(button.y - header.y, `${hash} above`).toBe(8);
-    // The line under the bar is its one extra pixel.
-    expect(header.y + header.height - (button.y + button.height), `${hash} below`).toBe(9);
+    expect(button.y - bar.y, `${hash} above`).toBe(8);
+    // The aircraft row below draws the line under the bar.
+    expect(bar.y + bar.height - (button.y + button.height), `${hash} below`).toBe(8);
   }
 });
 
@@ -276,6 +273,6 @@ test('has the same space on every side of the emergency button of a phone', asyn
       hash,
     ).toEqual([8, 8, 8]);
     // The page keeps the same edges as the bar.
-    expect((await box(page, '.chips')).x, hash).toBe(8);
+    expect((await box(page, '.subtabs')).x, hash).toBe(8);
   }
 });

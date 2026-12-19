@@ -26,6 +26,10 @@ const profile = z
     fuelArmM: positive,
     fuelKgPerL: positive,
     usableFuelL: positive,
+    /** What the tanks hold, the unusable fuel included. */
+    tankL: positive.optional(),
+    /** Usable when filled to the tabs (Cirrus). */
+    tabsL: positive.optional(),
     /** Fuel burnt on the ground before take-off. */
     taxiL: positive,
     secondTank: z.strictObject({ armM: positive, usableFuelL: positive }).optional(),
@@ -38,6 +42,9 @@ const profile = z
     fuelUnit: z.enum(['l', 'gal']).optional(),
     /** Where the diagram starts, where not simply below the empty mass. */
     diagramFromKg: positive.optional(),
+  })
+  .refine((p) => !p.tankL || p.tankL > p.usableFuelL + (p.secondTank?.usableFuelL ?? 0), {
+    message: 'the tanks hold less than the usable fuel',
   })
   .refine((p) => Math.min(...arms(p.cgAftM)) > Math.min(...arms(p.cgForeM)) && p.seatArmAftM >= p.seatArmForeM, {
     message: 'fore and aft values are reversed',

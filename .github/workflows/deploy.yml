@@ -39,6 +39,15 @@ jobs:
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
           VITE_METAR_URL: https://raw.githubusercontent.com/${{ github.repository }}/metar-data/metar.json
+      # The ForeFlight content pack: the aircraft pages of the built app, printed to PDF.
+      - run: npx playwright install --with-deps chromium
+      # With the club cloud login set as repository secrets, the club's pattern sheets,
+      # factsheets and checklists go into the pack too (scripts/club-documents.ts).
+      - run: npm run build:pack
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}/
+          NEXTCLOUD_USER: ${{ secrets.NEXTCLOUD_USER }}
+          NEXTCLOUD_TOKEN: ${{ secrets.NEXTCLOUD_TOKEN }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

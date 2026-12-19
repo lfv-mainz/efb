@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=./aircraft.schema.json
 # All club aircraft.
 # documentsUrl: any https link. For the club cloud, paste the folder's internal
 # link, never a public share link (this repository is public).
@@ -11,6 +12,12 @@
   fuel: AVGAS 100LL
   oil: SAE 15W-50
   dataType: sr20g6
+  # Flight plan item 10, from the club cloud documents: generic AFM G6: Perspective+, GTX 335/345 ADS-B Out; BRNAV/PRNAV, LNAV/VNAV, LPV. Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGRY
+    surveillance: EB1
+    pbn: B2D2S1
+  colours: WHITE RED BLACK # flight plan item 19 A/
   type: Cirrus SR20 G6
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Cirrus%20SR20%20G6%20-%20D-ELHW
@@ -26,10 +33,18 @@
   engine: Rotax 912 S3
   fuel: Super Plus
   oil: XPS 5W50
+  coolant: EVANS NPG+ (100 % Konzentrat, kein Wasser)
   servicingNotes:
     - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
       en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
+    - de: 'Mit Winterkit: Start nur bis 15 °C Außentemperatur.'
+      en: 'With the winter kit fitted: take off only up to 15 °C outside air temperature.'
   dataType: a211
+  # Flight plan item 10, from the club cloud documents: GTN 650, GTX 335; from the supplements in the folder, no equipment list. GPS feeds the transponder, ADS-B Out approved and active (club, 2026-12-19; AS-21 in the cloud is out of date). Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGY
+    surveillance: EB1
+  colours: WHITE BLUE # flight plan item 19 A/
   type: Aquila A211 GX
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211%20GX%20-%20D-EQBK
@@ -49,6 +64,11 @@
     - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
       en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a211i
+  # Flight plan item 10, from the club cloud documents: POH 9.2 and radio licence 2026-07-29: GNC 255A, GTX 335. GPS feeds the transponder, ADS-B Out approved and active (club, 2026-12-19; AS-21 in the cloud is out of date). GNSS: the G3X (VFR navigation only, G3X flight manual), which also feeds the transponder (club, 2026-12-19). Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGY
+    surveillance: EB1
+  colours: WHITE RED # flight plan item 19 A/
   type: Aquila A211i
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211i%20-%20D-EQRS
@@ -65,6 +85,11 @@
   fuel: AVGAS 100LL
   oil: SAE 15W-50
   dataType: pa28-161
+  # Flight plan item 10, from the club cloud documents: GNC 255, GPS 400, GTX 328; from cockpit photo and guides, no equipment list. Transponder: no ES, confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGY
+    surveillance: S
+  colours: WHITE RED BLUE # flight plan item 19 A/
   type: Piper PA-28-161 Warrior III
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Piper%20P28A-161%20-%20D-ETIK
@@ -80,10 +105,18 @@
   engine: Rotax 912 S3
   fuel: Super Plus
   oil: XPS 5W50
+  coolant: EVANS NPG+ (100 % Konzentrat, kein Wasser)
   servicingNotes:
     - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
       en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
+    - de: 'Mit Winterkit: Start nur bis 15 °C Außentemperatur.'
+      en: 'With the winter kit fitted: take off only up to 15 °C outside air temperature.'
   dataType: a211
+  # Flight plan item 10, from the club cloud documents: equipment list AQF-10-01-i 2022-08-18: GTN 650, GTX 335. GPS feeds the transponder, ADS-B Out approved and active (club, 2026-12-19; AS-21 in the cloud is out of date). Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGY
+    surveillance: EB1
+  colours: WHITE BLUE # flight plan item 19 A/
   type: Aquila A211 GX
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211%20GX%20-%20D-EUKS
@@ -100,6 +133,12 @@
   fuel: AVGAS 100LL
   oil: SAE 15W-50
   dataType: sr20g1
+  # Flight plan item 10, from the club cloud documents: radio licence 2022-03-03: 2x IFD440, GTX 330 (no ES documented); IFD AFMS: RNP approaches. Transponder: no ES, confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGRY
+    surveillance: S
+    pbn: S1
+  colours: WHITE BLUE # flight plan item 19 A/
   type: Cirrus SR20 G1
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Cirrus%20SR20%20-%20D-EUMZ
@@ -116,6 +155,11 @@
   fuel: AVGAS 100LL
   oil: SAE 15W-50
   dataType: dr400
+  # Flight plan item 10, from the club cloud documents: Flughandbuch 9: GTN 650Xi, GTX 335 with ADS-B supplement 1002867; night VFR only. Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGY
+    surveillance: EB1
+  colours: WHITE RED # flight plan item 19 A/
   type: Robin DR 401
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Robin%20DR400-180%20-%20D-EUPS
@@ -131,10 +175,18 @@
   engine: Rotax 912 S3
   fuel: Super Plus
   oil: XPS 5W50
+  coolant: EVANS NPG+ (100 % Konzentrat, kein Wasser)
   servicingNotes:
     - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
       en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
+    - de: 'Mit Winterkit: Start nur bis 15 °C Außentemperatur.'
+      en: 'With the winter kit fitted: take off only up to 15 °C outside air temperature.'
   dataType: a210
+  # Flight plan item 10, from the club cloud documents: GNC 255A (8.33 kHz, VOR/LOC/GS), GTX 328; radio licence 2022-09-01. Transponder: no ES, no GPS feed, confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SY
+    surveillance: S
+  colours: WHITE BLUE # flight plan item 19 A/
   type: Aquila A210
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A210%20-%20D-EWER
@@ -154,6 +206,12 @@
     - de: 'Ausschließlich neues Motoröl XPS 5W50 verwenden. Nicht mit AeroShell Plus 4 mischen.'
       en: 'Use only new XPS 5W50 engine oil. Do not mix with AeroShell Plus 4.'
   dataType: a211i
+  # Flight plan item 10, from the club (2026-12-19): GTN 650 (not only the G3X), GTX 335 fed by GPS,
+  # ADS-B Out approved and active. No equipment list in the club cloud yet. Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: SGY
+    surveillance: EB1
+  colours: WHITE RED # flight plan item 19 A/
   type: Aquila A211i
   category: motor
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Motorflug/Aquila%20A211i%20-%20D-EZHS
@@ -170,6 +228,11 @@
   fuel: Super Plus
   oil: AeroShell Sport Plus 4
   dataType: fk9-ft
+  # Flight plan item 10, from the club cloud documents: Ausrüstungsverzeichnis 2024-10-29: ATR 833, TRT800H (no ADS-B Out source documented). Transponder: no ES, confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: VY
+    surveillance: S
+  colours: WHITE RED # flight plan item 19 A/
   type: FK9 Mk VI
   category: ul
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Ultraleicht/Flugzeuge/B%26F%20FK-9%20D-MMZG
@@ -186,6 +249,11 @@
   fuel: Super Plus
   oil: AeroShell Sport Plus 4
   dataType: fk9-wt
+  # Flight plan item 10, from the club cloud documents: Ausrüstungsverzeichnis 2023-11-21: ATR833-II, TRT800H. Transponder: ES confirmed by the club (2026-12-19). A second person checks.
+  equipment:
+    codes: VY
+    surveillance: EB1
+  colours: WHITE RED # flight plan item 19 A/
   type: FK9 Mk VI
   category: ul
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Ultraleicht/Flugzeuge/B%26F%20FK-9%20D-MMZH
@@ -202,6 +270,10 @@
   fuel: Super Plus
   oil: null
   dataType: wt9
+  # Flight plan item 10, from the club cloud documents: radio licence: TY91, TT23 (no ADS-B Out source documented). Transponder: no ES for now (club, 2026-12-19). A second person checks.
+  equipment:
+    codes: VY
+    surveillance: S
   type: Dynamic WT-9
   category: ul
   documentsUrl: https://lfv-mainz.cloud/apps/files/?dir=/Ultraleicht/Flugzeuge/Dynamic%20WT9%20D-MMZI

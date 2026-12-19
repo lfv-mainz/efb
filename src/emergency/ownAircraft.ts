@@ -1,8 +1,8 @@
-import { pickedAircraft, useAircraft } from '../aircraft/selection';
+import { useAircraft, usePicked } from '../aircraft/selection';
 
-/** The plane last tapped in M&B or Start/Ldg. No guessing: a wrong callsign is worse than a gap. */
+/** The aircraft chosen in the top bar. No guessing: a wrong callsign is worse than a gap. */
 export function useOwnAircraft() {
-  const { listed } = useAircraft(undefined);
-  const picked = pickedAircraft();
+  const { listed } = useAircraft();
+  const picked = usePicked();
   return listed.find((a) => a.registration === picked);
 }

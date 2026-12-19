@@ -60,14 +60,4 @@ describe('PageTitle', () => {
     expect(line).toHaveClass('subtitle');
     expect(line!.textContent).not.toBe('');
   });
-
-  it.each([
-    ['M&B', <MbScreen registration="D-EUKS" />],
-    ['Start/Ldg', <TlScreen registration="D-EUKS" />],
-  ])('has the plane selection below the title on %s', (_page, screenElement) => {
-    render(screenElement);
-    const title = screen.getByRole('heading', { level: 1 });
-    const chips = screen.getByRole('navigation', { name: 'Flugzeug' });
-    expect(title.compareDocumentPosition(chips) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
 });

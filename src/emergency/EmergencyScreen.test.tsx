@@ -38,7 +38,7 @@ it('writes out the call with the chosen callsign and the position', () => {
     '7700',
     '7600',
     'MAYDAY MAYDAY MAYDAY',
-    'D-EUKS, Aquila A211 GX',
+    'D-EUKS, A210',
     'bei Flugplatz Mainz-Finthen (EDFZ)',
     'Personen an Bord',
     'PAN PAN',

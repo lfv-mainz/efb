@@ -3,12 +3,12 @@ import { fleet, loadingProfiles, speedSheets, type Aircraft } from '../data';
 import { modelFor } from '../perf/model';
 import { distancesFor } from '../tl/models';
 import { readStored, writeStored } from '../storage';
+import { useEffect, useSyncExternalStore } from 'react';
 import { useHidden } from '../useHidden';
 
 /** The pages that need an aircraft, named like their tabs. */
 export type Feature = 'mb' | 'tl' | 'perf' | 'speeds';
 
-// The aircraft picked last, shared by the M&B and the take-off and landing page.
 const LAST_KEY = 'efb.mb.aircraft.v1';
 const sorted = fleet.toSorted((a, b) => a.registration.localeCompare(b.registration));
 const parseText = (raw: unknown) => (typeof raw === 'string' ? raw : null);
@@ -45,22 +45,46 @@ export function featuresOf(a: Aircraft): Feature[] {
   return (Object.keys(has) as Feature[]).filter((feature) => has[feature]);
 }
 
-/** The whole fleet, and the part of it that can be calculated, both by callsign. */
+/** The whole fleet, by callsign. */
 export const allAircraft = sorted;
-const calculable = sorted.filter((a) => featuresOf(a).length > 0);
 
-export const rememberAircraft = (registration: string) => writeStored(LAST_KEY, registration);
+// One aircraft for the whole app, chosen in the top bar. The key is the one M&B always used,
+// so the choice of installed apps carries over.
+const listeners = new Set<() => void>();
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+};
 
-/** The aircraft the pilot tapped last, or null before the first tap. */
+/** Makes this the aircraft of every page. */
+export function chooseAircraft(registration: string) {
+  if (pickedAircraft() === registration) return;
+  writeStored(LAST_KEY, registration);
+  listeners.forEach((listener) => listener());
+}
+/** Kept for pages that take the callsign from the address. */
+export const rememberAircraft = chooseAircraft;
+
+/** The aircraft chosen last, or null before the first choice. */
 export const pickedAircraft = () => readStored(LAST_KEY, parseText);
 
-/** The aircraft to offer, and the one to show for the given address. */
-export function useAircraft(registration: string | undefined, feature: Feature = 'mb') {
+/** The callsign chosen, kept up to date wherever it is changed. */
+export const usePicked = () => useSyncExternalStore(subscribe, pickedAircraft);
+
+/**
+ * The aircraft of the app and the ones to choose from. A callsign in the address wins and becomes
+ * the choice; without one, the last choice, else the first aircraft shown.
+ */
+export function useAircraft(registration?: string) {
   const { hidden } = useHidden('efb.hidden.v1');
-  // Only aircraft with loading data can be calculated, so only those are offered.
-  const listed = calculable.filter((a) => !hidden.includes(a.registration) && featuresOf(a).includes(feature));
-  const last = pickedAircraft();
-  const fallback = listed.find((a) => a.registration === last) ?? listed[0];
-  const aircraft = registration ? fleet.find((a) => a.registration === registration) : fallback;
+  const picked = usePicked();
+  const listed = sorted.filter((a) => !hidden.includes(a.registration));
+  // An aircraft hidden in the settings is not kept as the choice.
+  const aircraft = registration
+    ? fleet.find((a) => a.registration === registration)
+    : (listed.find((a) => a.registration === picked) ?? listed[0]);
+  useEffect(() => {
+    if (registration && fleet.some((a) => a.registration === registration)) chooseAircraft(registration);
+  }, [registration]);
   return { listed, aircraft };
 }

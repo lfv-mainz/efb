@@ -64,20 +64,30 @@ it('starts with 30 minutes of reserve, which the pilot can change', async () => 
   expect(screen.getByText(/weniger als im Flughandbuch/)).toBeInTheDocument();
 });
 
-it('takes the fuel over from M&B and notices a later change', async () => {
+it('takes the fuel over from M&B on opening and follows a later change', () => {
   saveLoading('80');
   const first = render(<PerfScreen registration="D-EWER" />);
-  await userEvent.click(screen.getByRole('button', { name: 'Kraftstoff aus M&B übernehmen' }));
   expect(box(/Kraftstoff an Bord/)).toHaveValue('80');
   first.unmount();
   saveLoading('60');
   render(<PerfScreen registration="D-EWER" />);
+  expect(box(/Kraftstoff an Bord/)).toHaveValue('60');
+});
+it('keeps fuel typed by the pilot and says that M&B differs', async () => {
+  saveLoading('80');
+  const first = render(<PerfScreen registration="D-EWER" />);
+  await userEvent.clear(box(/Kraftstoff an Bord/));
+  await type(/Kraftstoff an Bord/, '70');
+  first.unmount();
+  saveLoading('60');
+  render(<PerfScreen registration="D-EWER" />);
+  expect(box(/Kraftstoff an Bord/)).toHaveValue('70');
   expect(screen.getByText('M&B hat sich geändert')).toBeInTheDocument();
 });
 
 it('says so when M&B has no fuel yet', async () => {
   render(<PerfScreen registration="D-EWER" />);
-  await userEvent.click(screen.getByRole('button', { name: 'Kraftstoff aus M&B übernehmen' }));
+  await userEvent.click(screen.getByRole('button', { name: 'Kraftstoff aus M&B und Wetter neu übernehmen' }));
   expect(screen.getByText('In M&B ist noch kein Kraftstoff eingegeben')).toBeInTheDocument();
 });
 
@@ -125,4 +135,40 @@ it('forgets the entries on request', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Eingaben leeren' }));
   expect(box(/Reiseflughöhe/)).toHaveValue('');
   expect(box(/Reserve/)).toHaveValue('30');
+});
+
+const saveWeather = (groundC: number, qnh: number) =>
+  localStorage.setItem(
+    'efb.weather.v1',
+    JSON.stringify({
+      observedAt: '2026-12-19T09:00:00.000Z',
+      fetchedAt: '2026-12-19T09:00:00.000Z',
+      temperatureC: { value: groundC, station: 'x', distanceM: 1 },
+      dewPointC: null,
+      windDirectionDeg: null,
+      windSpeedKt: null,
+      gustKt: null,
+      pressureMslHpa: { value: qnh, station: 'x', distanceM: 1 },
+    }),
+  );
+
+it('takes QNH from the weather and estimates the temperature at cruise altitude', async () => {
+  saveWeather(12, 1018.4);
+  render(<PerfScreen registration="D-EWER" />);
+  expect(box(/QNH/)).toHaveValue('1018');
+  expect(box(/Temp/)).toHaveValue('');
+  // 4760 ft above EDFZ at 760 ft: 4000 ft higher, 8 °C colder than on the ground.
+  await type(/Reiseflughöhe/, '4760');
+  expect(box(/Temp/)).toHaveValue('4');
+  expect(screen.getByText(/Temperatur in der Höhe ist geschätzt/)).toBeInTheDocument();
+});
+it('keeps a temperature aloft typed by the pilot', async () => {
+  saveWeather(12, 1018);
+  render(<PerfScreen registration="D-EWER" />);
+  await type(/Reiseflughöhe/, '4760');
+  await userEvent.clear(box(/Temp/));
+  await type(/Temp/, '-2');
+  await userEvent.clear(box(/Reiseflughöhe/));
+  await type(/Reiseflughöhe/, '6760');
+  expect(box(/Temp/)).toHaveValue('-2');
 });

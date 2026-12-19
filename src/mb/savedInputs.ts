@@ -41,7 +41,8 @@ const parseInputs =
     return { ...empty, ...former, ...(stored as Partial<Inputs>) };
   };
 
-const keyFor = (registration: string) => `efb.mb.loading.v1.${registration}${unitSuffix(fuelUnitFor(registration))}`;
+export const keyFor = (registration: string) =>
+  `efb.mb.loading.v1.${registration}${unitSuffix(fuelUnitFor(registration))}`;
 
 export const readInputs = (registration: string) =>
   readStored(keyFor(registration), parseInputs(emptyFor(registration)));

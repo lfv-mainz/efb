@@ -24,7 +24,13 @@ describe('route', () => {
   it('knows the performance page', () => {
     expect(parseRoute('#/leistung/D-EUKS')).toEqual({ screen: 'perf', registration: 'D-EUKS' });
     expect(parseRoute('#/leistung')).toEqual({ screen: 'perf' });
-    expect(parseRoute('#/speeds/D-EUPS')).toEqual({ screen: 'speeds', registration: 'D-EUPS' });
+    // The speeds became part of the aircraft page.
+    expect(parseRoute('#/speeds/D-EUPS')).toEqual({ screen: 'aircraft', registration: 'D-EUPS' });
+    expect(parseRoute('#/blatt')).toEqual({ screen: 'sheet' });
+  });
+
+  it('knows the export page', () => {
+    expect(parseRoute('#/export')).toEqual({ screen: 'export' });
   });
 });
 

@@ -1,9 +1,15 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
+import { afterEach, beforeEach, vi } from 'vitest';
+
+// No test reaches the network; a test that needs an answer stubs fetch itself.
+beforeEach(() => {
+  vi.stubGlobal('fetch', () => Promise.reject(new Error('no network in tests')));
+});
 
 afterEach(() => {
   cleanup();
+  vi.unstubAllGlobals();
   vi.restoreAllMocks();
   localStorage.clear();
 });
