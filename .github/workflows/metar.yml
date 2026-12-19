@@ -5,8 +5,16 @@ on:
     # UTC, matched to publication: EDDF, EDFH and EDFM report at :20 and :50 and arrive within
     # about 7 minutes (:28, :58). ETOU reports at :55 and arrives about 20 minutes later (:18).
     # The hours cover summer and winter; the script checks German time.
+    # GitHub runs these late or not at all when busy (a few runs a day instead of 51), so they are
+    # only the fallback. The real clock is an outside cron that starts this workflow through the API
+    # with always=false, at the same minutes (see README, "Weather").
     - cron: '18,28,58 3-19 * * *'
   workflow_dispatch:
+    inputs:
+      always:
+        description: Fetch outside the service hours too
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -29,9 +37,9 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: mkdir -p "$RUNNER_TEMP/metar"
       - run: npx tsx scripts/fetch-metar.ts "$RUNNER_TEMP/metar/metar.json"
-        if: github.event_name == 'schedule'
+        if: github.event_name == 'schedule' || !inputs.always
       - run: npx tsx scripts/fetch-metar.ts "$RUNNER_TEMP/metar/metar.json" --always
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'workflow_dispatch' && inputs.always
       - name: Publish to the data branch
         run: |
           cd "$RUNNER_TEMP/metar"
