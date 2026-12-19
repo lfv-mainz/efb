@@ -47,9 +47,23 @@ settings set Pages > Source to "GitHub Actions" and the custom domain to
 
 Stations are listed in `data/metar.yaml`; pilots can hide any of them under Settings.
 `.github/workflows/metar.yml` fetches them shortly after each publication, between 06:00 and
-20:00 local time in Germany, and replaces the single file on the `metar-data` branch. GitHub may
-start it late, and switches schedules off after 60 days without repository activity
-(re-enable it under Actions). Locally: `npx tsx scripts/fetch-metar.ts public/metar.json --always`.
+20:00 local time in Germany, and replaces the single file on the `metar-data` branch.
+
+GitHub's own schedule runs only a few times a day when it is busy, so an outside cron starts the
+workflow at minutes 18, 28 and 58 of every hour from 03 to 19 UTC (the script itself skips the
+hours outside the service window):
+
+```sh
+curl -fsS -X POST \
+  -H "Authorization: Bearer $METAR_TOKEN" -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/lfv-mainz/efb/actions/workflows/metar.yml/dispatches \
+  -d '{"ref":"main","inputs":{"always":"false"}}'
+```
+
+`METAR_TOKEN` is a fine-grained token for this repository only, with the permission
+"Actions: read and write" and nothing else: it can start workflows, not change code. It lives
+only in the cron's settings. GitHub's schedule stays as the fallback.
+Locally: `npx tsx scripts/fetch-metar.ts public/metar.json --always`.
 
 ## Install on iPhone or iPad
 
