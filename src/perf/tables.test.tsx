@@ -86,23 +86,6 @@ it('shows climb but no descent for the SR20', async () => {
   expect(within(table).queryByRole('row', { name: /^Sinkflug/ })).toBeNull();
   expect(screen.getByText(/Sinkflug ist wie Reiseflug gerechnet/)).toBeVisible();
 });
-it('lists every aircraft with performance data', () => {
-  render(<PerfScreen />);
-  const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
-  expect(chips.map((c) => c.textContent)).toEqual([
-    'D-ELHW',
-    'D-EQBK',
-    'D-EQRS',
-    'D-ETIK',
-    'D-EUKS',
-    'D-EUMZ',
-    'D-EUPS',
-    'D-EWER',
-    'D-EZHS',
-    'D-MMZG',
-    'D-MMZH',
-  ]);
-});
 it('PA-28: reads rpm and speed from the three cruise tables, p. 5-19 to 5-21', () => {
   expect(at('pa28-161', 4000, 7).map((s) => [s.name, s.rpm, s.ktas, s.mpInHg])).toEqual([
     ['55 %', 2340, 98, null],

@@ -38,24 +38,19 @@ function Choices({ storageKey, groups }: Props) {
       <ul>
         {options.map(({ id, label, flags = [], unavailable }) => (
           <li key={id}>
-            {unavailable ? (
-              <p className="row plain">
-                {label}
-                <span className="flags hint">{unavailable}</span>
-              </p>
-            ) : (
-              <label className="row">
-                <input type="checkbox" checked={!hidden.includes(id)} onChange={() => toggle(id)} />
-                {label}
-                <span className="flags">
-                  {flags.map((flag) => (
+            <label className="row">
+              <input type="checkbox" checked={!hidden.includes(id)} onChange={() => toggle(id)} />
+              {label}
+              {/* Without figures an aircraft still has its page, so it can be hidden too. */}
+              <span className={unavailable ? 'flags hint' : 'flags'}>
+                {unavailable ??
+                  flags.map((flag) => (
                     <span key={flag} className="flag">
                       {t().nav[flag]}
                     </span>
                   ))}
-                </span>
-              </label>
-            )}
+              </span>
+            </label>
           </li>
         ))}
       </ul>

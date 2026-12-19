@@ -1,3 +1,6 @@
+icao: WT9 # ICAO Doc 8643 type designator, for flight plans and radio
+# No ceiling yet: Flughandbuch WT9 2.8 gives it per engine and propeller, D-MMZI's are not documented.
+glideRatio: 11 # Flughandbuch WT9 (16.01.24), p. 3-13: Gleitzahl ca. 11 with windmilling propeller, 70 KIAS (ca. 15 stopped)
 distances:
   # WT 9 600 FG, Rotax 912 iS, Woodcomp
   # propeller (noise certificate 2026-11-02). The club's copy of the manual is marked as a sample.

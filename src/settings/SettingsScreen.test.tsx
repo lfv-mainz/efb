@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it } from 'vitest';
 import { fleet } from '../data';
@@ -35,13 +35,15 @@ it('lists all planes with what the app can do for each', () => {
   const item = (call: string) => planes().find((li) => li.textContent!.startsWith(call))!;
   expect(within(item('D-EUKS')).getByText('M&B')).toHaveClass('flag');
   expect(within(item('D-EUKS')).getByText('Start/Ldg')).toHaveClass('flag');
-  expect(within(item('D-EUKS')).getByText('Perf')).toHaveClass('flag');
+  expect(within(item('D-EUKS')).getByText('Reiseflug')).toHaveClass('flag');
   expect(within(item('D-EUPS')).getByText('M&B')).toHaveClass('flag');
   expect(within(item('D-ETIK')).getByText('Start/Ldg')).toHaveClass('flag');
-  expect(within(item('D-ETIK')).getByText('Perf')).toHaveClass('flag');
-  // The WT9 is listed, but left out for now.
+  expect(within(item('D-ETIK')).getByText('Reiseflug')).toHaveClass('flag');
+  // The WT9 has no figures yet, but its page, so it can be hidden like the others.
   expect(item('D-MMZI').querySelector('.flag')).toBeNull();
-  expect(within(item('D-MMZI')).queryByRole('checkbox')).toBeNull();
+  expect(item('D-MMZI')).toHaveTextContent('keine Daten');
+  fireEvent.click(within(item('D-MMZI')).getByRole('checkbox'));
+  expect(JSON.parse(localStorage.getItem('efb.hidden.v1')!)).toEqual(['D-MMZI']);
 });
 it('has a section for planes and one for microlights, each by callsign', () => {
   render(<SettingsScreen />);
@@ -60,7 +62,7 @@ it('keeps what was deselected in one section when something is deselected in the
 it('names the pages in English on an English device', () => {
   Object.defineProperty(navigator, 'language', { get: () => 'en-GB', configurable: true });
   render(<SettingsScreen />);
-  expect(screen.getAllByText('Perf').length).toBeGreaterThan(0);
+  expect(screen.getAllByText('Cruise').length).toBeGreaterThan(0);
   expect(screen.queryByText('Leistung')).toBeNull();
   Object.defineProperty(navigator, 'language', { get: () => 'de-DE', configurable: true });
 });

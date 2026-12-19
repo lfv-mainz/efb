@@ -1,31 +1,9 @@
-/* M&B: aircraft picker, inputs, result and chart. */
+/* M&B: inputs, result and chart. */
 :root {
   --bad: #b3261e;
   --good: #1b6e3c;
   --good-bg: #e3f3e9;
   --bad-bg: #fbe9e7;
-}
-.chips {
-  display: flex;
-  max-width: none;
-  gap: 0.35rem;
-  overflow-x: auto;
-  padding-bottom: 0.25rem;
-}
-.chips a {
-  display: grid;
-  place-content: center;
-  color: var(--heading);
-  text-decoration: none;
-  flex: none;
-  min-height: 44px;
-  padding: 0 0.6rem;
-  border: 1px solid var(--line);
-  font-size: 0.9rem;
-}
-.chips a[aria-current='page'] {
-  background: var(--action);
-  color: #ffffff;
 }
 .fields {
   display: grid;

@@ -1,34 +1,17 @@
 import { t } from '../i18n';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import type { LoadingProfile } from '../../scripts/loading-schema';
-import { AircraftChips } from '../aircraft/AircraftChips';
-import { AircraftTitle } from '../aircraft/AircraftTitle';
+import { PageTitle } from '../PageTitle';
 import type { Aircraft } from '../data';
-import { profileFor, rememberAircraft, typeFor, useAircraft } from '../aircraft/selection';
+import { profileFor, typeFor, useAircraft } from '../aircraft/selection';
 import { ConditionFields } from './ConditionFields';
 import { Distances } from './Distances';
 import { evaluate } from './evaluate';
 import { MassFields } from './MassFields';
 import { Prefill } from './Prefill';
-import { useSaved, type Conditions, type Masses } from './saved';
+import { CONDITIONS_KEY, massesKey, NO_MASSES, START, useSaved } from './saved';
 import { SmallPrint } from '../SmallPrint';
-
-const NO_MASSES: Masses = { takeoffKg: '', landingKg: '', fromMb: '' };
-const START: Conditions = {
-  runway: '',
-  otherHeadingDeg: '',
-  otherLengthM: '',
-  otherElevationFt: '',
-  windDirectionDeg: '',
-  windKt: '',
-  gustKt: '',
-  tempC: '',
-  qnhHpa: '',
-  grass: false,
-  wet: false,
-  safety: true,
-  asOf: '',
-};
+import { ClearButton } from '../aircraft/ClearButton';
 
 interface PlannerProps {
   aircraft: Aircraft;
@@ -38,8 +21,8 @@ interface PlannerProps {
 }
 
 function Planner({ aircraft, type, profile, titleAction }: PlannerProps) {
-  const [masses, setMasses] = useSaved(`efb.tl.masses.v1.${aircraft.registration}`, NO_MASSES);
-  const [conditions, setConditions] = useSaved('efb.tl.conditions.v4', START);
+  const [masses, setMasses] = useSaved(massesKey(aircraft.registration), NO_MASSES);
+  const [conditions, setConditions] = useSaved(CONDITIONS_KEY, START);
 
   const evaluation = evaluate(type, masses, conditions, aircraft.weighing?.emptyMassKg);
 
@@ -56,6 +39,14 @@ function Planner({ aircraft, type, profile, titleAction }: PlannerProps) {
           onConditions={setConditions}
           titleAction={titleAction}
         />
+        {/* Masses then follow M&B again; the weather comes with the refresh button. */}
+        <ClearButton
+          into={titleAction}
+          onClear={() => {
+            setMasses(NO_MASSES);
+            setConditions(START);
+          }}
+        />
         <MassFields masses={masses} onChange={setMasses} />
         <ConditionFields conditions={conditions} onChange={setConditions} />
       </div>
@@ -70,12 +61,8 @@ function Planner({ aircraft, type, profile, titleAction }: PlannerProps) {
 }
 
 export function TlScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration, 'tl');
+  const { aircraft } = useAircraft(registration);
   const [titleAction, setTitleAction] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    if (registration) rememberAircraft(registration);
-  }, [registration]);
 
   if (!aircraft) {
     return <p>{registration ? t().aircraft.notFound : t().aircraft.noneWithCharts}</p>;
@@ -85,8 +72,9 @@ export function TlScreen({ registration }: { registration?: string }) {
 
   return (
     <>
-      <AircraftTitle aircraft={aircraft} actionRef={setTitleAction} />
-      <AircraftChips screen="tl" listed={listed} current={aircraft.registration} />
+      <PageTitle title={t().nav.tl} actionRef={setTitleAction}>
+        {t().pageLine.tl}
+      </PageTitle>
       {type ? (
         <Planner
           key={aircraft.registration}

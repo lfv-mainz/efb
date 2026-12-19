@@ -22,3 +22,6 @@ export const NEW_FLIGHT: Flight = {
   reserveMin: String(cruise[0]!.fuel.reserveMin),
 };
 export const NO_TANKS: Tanks = { fuelL: '', fromMb: '' };
+
+export const FLIGHT_KEY = 'efb.perf.flight.v1';
+export const tanksKey = (registration: string, unitSuffix: string) => `efb.perf.tanks.v1.${registration}${unitSuffix}`;

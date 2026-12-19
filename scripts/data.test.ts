@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseFleet } from './aircraft-schema';
+import { AIRCRAFT_SCHEMA, aircraftFileSchema, parseFleet } from './aircraft-schema';
 import { readFileSync } from 'node:fs';
 import { parse } from 'yaml';
 import { parseLoading } from './loading-schema';
@@ -17,6 +17,20 @@ const file = (name: string) => parse(readFileSync(`data/${name}.yaml`, 'utf8'));
 const parts = () => splitFleet(readFleet(), file('airport').runways) as Record<string, any>;
 
 describe('aircraft-schema', () => {
+  it("keeps the editors' schema of aircraft.yaml current (npm run build:data writes it)", () => {
+    expect(JSON.parse(readFileSync(AIRCRAFT_SCHEMA, 'utf8'))).toEqual(aircraftFileSchema());
+  });
+  it('checks the flight plan equipment against ICAO', () => {
+    const fleetWith = (equipment: unknown) => () => parseFleet([{ ...ok, equipment }]);
+    expect(fleetWith({ codes: 'SGY', surveillance: 'EB1' })).not.toThrow();
+    expect(fleetWith({ codes: 'SGRY', surveillance: 'S', pbn: 'B2D2S1' })).not.toThrow();
+    // Q is no item 10a indicator; B3 no item 10b one.
+    expect(fleetWith({ codes: 'SQY', surveillance: 'S' })).toThrow();
+    expect(fleetWith({ codes: 'SY', surveillance: 'B3' })).toThrow();
+    // R and PBN/ come together.
+    expect(fleetWith({ codes: 'SGRY', surveillance: 'S' })).toThrow(/R in the codes/);
+    expect(fleetWith({ codes: 'SGY', surveillance: 'S', pbn: 'B2' })).toThrow(/R in the codes/);
+  });
   const ok = {
     registration: 'D-EUPS',
     type: 'Robin DR 401',
@@ -25,6 +39,7 @@ describe('aircraft-schema', () => {
     websiteUrl: null,
     pate: null,
     dataType: 'dr400',
+    icaoType: 'DR40',
     weighing: null,
     engine: 'x',
     fuel: 'AVGAS 100LL',

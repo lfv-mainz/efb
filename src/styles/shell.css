@@ -197,21 +197,12 @@ main.disclaimer {
 .disclaimer h1::before {
   display: none;
 }
-/* The chosen aircraft is a plain blue square, like the other buttons. */
-.chips a[aria-current='page'] {
-  border-color: var(--action);
-}
-/* One margin left and right, in the bar and below it, and the same room around the row of planes. */
+/* One margin left and right, in the bar and below it. */
 .brand {
   padding-right: max(1rem, env(safe-area-inset-right));
 }
 main {
   padding-top: 8px;
-}
-.chips {
-  margin: 0 0 8px;
-  padding: 0;
-  scrollbar-width: none;
 }
 @media (max-width: 45.99rem), (max-height: 33.99rem) {
   .brand {
@@ -249,4 +240,15 @@ main {
   main {
     padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
   }
+}
+/* The page you are on stands out in the menu: the others are grey, it has its colour and a tint. */
+header nav a,
+header nav .more {
+  color: var(--quiet);
+}
+header nav a[aria-current='page'],
+header nav .more[aria-current],
+header nav .rest a[aria-current='page'] {
+  background: color-mix(in srgb, var(--sky) 14%, var(--paper));
+  color: var(--heading);
 }

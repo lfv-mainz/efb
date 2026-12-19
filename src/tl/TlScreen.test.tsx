@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { TlScreen } from './TlScreen';
@@ -20,24 +20,6 @@ const saveLoading = (pilot: string) =>
     JSON.stringify({ pilotKg: pilot, passengerKg: '', baggageKg: '5', fuelL: '80', tripL: '30' }),
   );
 
-it('offers only the aircraft whose distances are known', () => {
-  render(<TlScreen />);
-  const chips = within(screen.getByRole('navigation', { name: 'Flugzeug' })).getAllByRole('link');
-  expect(chips.map((c) => c.textContent)).toEqual([
-    'D-ELHW',
-    'D-EQBK',
-    'D-EQRS',
-    'D-ETIK',
-    'D-EUKS',
-    'D-EUMZ',
-    'D-EUPS',
-    'D-EWER',
-    'D-EZHS',
-    'D-MMZG',
-    'D-MMZH',
-  ]);
-  expect(chips[1]).toHaveAttribute('href', '#/tl/D-EQBK');
-});
 it('says what is missing before it shows a number', () => {
   render(<TlScreen registration="D-EUKS" />);
   expect(row('Start')).toHaveTextContent('Masse eingeben');
@@ -116,23 +98,39 @@ it('asks for the wind direction instead of guessing', async () => {
   await type(/Wind aus/, '250');
   expect(screen.getByRole('status')).toHaveTextContent('Gegenwind 8 kt');
 });
-it('takes the masses over from M&B on request and notices later changes', async () => {
+it('takes the masses over from M&B on opening and follows later changes', async () => {
   saveLoading('80');
   const first = render(<TlScreen registration="D-EUKS" />);
-  expect(box(/Startmasse/)).toHaveValue('');
-  await click('Massen aus M&B übernehmen');
   expect(box(/Startmasse/)).toHaveValue('668');
   expect(box(/Landemasse/)).toHaveValue('646');
   expect(screen.queryByText('M&B hat sich geändert')).toBeNull();
   first.unmount();
   saveLoading('90');
   render(<TlScreen registration="D-EUKS" />);
-  expect(box(/Startmasse/)).toHaveValue('668');
+  expect(box(/Startmasse/)).toHaveValue('678');
+});
+it('keeps masses typed by the pilot, says that M&B differs and links again on request', async () => {
+  saveLoading('80');
+  const first = render(<TlScreen registration="D-EUKS" />);
+  await userEvent.clear(box(/Startmasse/));
+  await type(/Startmasse/, '700');
+  first.unmount();
+  saveLoading('90');
+  render(<TlScreen registration="D-EUKS" />);
+  expect(box(/Startmasse/)).toHaveValue('700');
   expect(screen.getByText('M&B hat sich geändert')).toBeVisible();
+  await click('Massen aus M&B und Wetter neu übernehmen');
+  expect(box(/Startmasse/)).toHaveValue('678');
+});
+it('takes no masses from a loading M&B does not accept', () => {
+  saveLoading('300');
+  render(<TlScreen registration="D-EUKS" />);
+  expect(box(/Startmasse/)).toHaveValue('');
+  expect(screen.getByText(/Nicht übernommen – M&B meldet/)).toBeVisible();
 });
 it('says when M&B has nothing to hand over', async () => {
   render(<TlScreen registration="D-EUKS" />);
-  await click('Massen aus M&B übernehmen');
+  await click('Massen aus M&B und Wetter neu übernehmen');
   expect(screen.getByText('In M&B ist noch keine Beladung eingegeben')).toBeVisible();
 });
 it('takes over the last known weather when there is no network', async () => {
@@ -153,7 +151,7 @@ it('takes over the last known weather when there is no network', async () => {
   vi.stubGlobal('fetch', () => Promise.reject(new Error('offline')));
   vi.spyOn(console, 'warn').mockImplementation(() => {});
   render(<TlScreen registration="D-EUKS" />);
-  await click('Wetter übernehmen');
+  await click('Massen aus M&B und Wetter neu übernehmen');
   expect(box(/Temp\./)).toHaveValue('-3');
   expect(box(/QNH/)).toHaveValue('1021');
   expect(box(/Wind aus/)).toHaveValue('240');
@@ -181,12 +179,18 @@ it('gives heights in feet with their reference', async () => {
   await userEvent.click(other());
   expect(box(/Höhe \(ft MSL\)/)).toBeVisible();
 });
-it('has both prefill buttons side by side above the fields', () => {
+it('has one button in the top bar to take M&B and the weather again, beside the trash', () => {
   render(<TlScreen registration="D-EUKS" />);
-  const mb = screen.getByRole('button', { name: 'Massen aus M&B übernehmen' });
-  const weather = screen.getByRole('button', { name: 'Wetter übernehmen' });
-  expect(weather.parentElement).toBe(mb.parentElement);
-  expect(mb.compareDocumentPosition(box(/Startmasse/))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  const refresh = screen.getByRole('button', { name: 'Massen aus M&B und Wetter neu übernehmen' });
+  const trash = screen.getByRole('button', { name: 'Eingaben leeren' });
+  expect(refresh.parentElement).toBe(trash.parentElement);
+  expect(refresh.compareDocumentPosition(trash)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+});
+it('empties the page with the trash', async () => {
+  render(<TlScreen registration="D-EUKS" />);
+  await type(/Startmasse/, '700');
+  await userEvent.click(screen.getByRole('button', { name: 'Eingaben leeren' }));
+  expect(box(/Startmasse/)).toHaveValue('');
 });
 it('counts a tailwind at 150 percent and says so', async () => {
   render(<TlScreen registration="D-EUKS" />);
@@ -217,11 +221,6 @@ it('shows how much runway is left, or missing', async () => {
   await type(/Länge/, '300');
   await type(/Höhe/, '760');
   expect(screen.getByText(/^Start: \d{3} von 300 m, es fehlen \d+ m$/)).toBeVisible();
-});
-it('labels the two prefill buttons Copy M&B and Copy Wetter', () => {
-  render(<TlScreen registration="D-EUKS" />);
-  expect(screen.getByRole('button', { name: 'Massen aus M&B übernehmen' })).toHaveTextContent('Copy M&B');
-  expect(screen.getByRole('button', { name: 'Wetter übernehmen' })).toHaveTextContent('Copy Wetter');
 });
 it('shows the value from the graph and, on its own row, the value with the safety supplement', async () => {
   render(<TlScreen registration="D-EUKS" />);
@@ -272,7 +271,7 @@ it('does not take over a loading that M&B rejects', async () => {
     JSON.stringify({ pilotKg: '80', passengerKg: '', baggageKg: '', fuelL: '20', tripL: '30' }),
   );
   render(<TlScreen registration="D-EUKS" />);
-  await click('Massen aus M&B übernehmen');
+  await click('Massen aus M&B und Wetter neu übernehmen');
   expect(box(/Startmasse/)).toHaveValue('');
   expect(screen.getByText(/Nicht übernommen.*Verbrauch größer als Kraftstoff/)).toBeVisible();
 });
@@ -321,4 +320,40 @@ it('states the pressure altitude the distances are worked out for, with its sour
   // 760 ft field elevation, 20 hPa below standard
   // The source stands beside it, in the same line.
   expect(screen.getByText(/Druckhöhe 1\d{3} ft/).parentElement).toHaveTextContent('Platz 760 ft MSL, QNH 993');
+});
+
+it('takes over the weather on opening, but not for another airfield', async () => {
+  const measure = (value: number) => ({ value, station: 'x', distanceM: 1 });
+  localStorage.setItem(
+    'efb.weather.v1',
+    JSON.stringify({
+      observedAt: '2026-12-19T09:00:00.000Z',
+      fetchedAt: '2026-12-19T09:00:00.000Z',
+      temperatureC: measure(7),
+      dewPointC: null,
+      windDirectionDeg: measure(250),
+      windSpeedKt: measure(8),
+      gustKt: null,
+      pressureMslHpa: measure(1015),
+    }),
+  );
+  vi.spyOn(console, 'warn').mockImplementation(() => {});
+  const first = render(<TlScreen registration="D-EUKS" />);
+  expect(await screen.findByDisplayValue('1015')).toBe(box(/QNH/));
+  expect(box(/Wind aus/)).toHaveValue('250');
+  first.unmount();
+  localStorage.setItem(
+    'efb.tl.conditions.v4',
+    JSON.stringify({
+      ...JSON.parse(localStorage.getItem('efb.tl.conditions.v4')!),
+      runway: 'other',
+      qnhHpa: '',
+      tempC: '',
+      windKt: '',
+      windDirectionDeg: '',
+    }),
+  );
+  render(<TlScreen registration="D-EUKS" />);
+  await new Promise((done) => setTimeout(done, 20));
+  expect(box(/QNH/)).toHaveValue('');
 });

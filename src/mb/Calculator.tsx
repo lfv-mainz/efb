@@ -22,7 +22,7 @@ const fieldsFor = (profile: LoadingProfile) => {
     { key: 'passengerKg', label: words.passenger, shown: true },
     { key: 'rearLeftKg', label: words.rearLeft, shown: rear },
     { key: 'rearRightKg', label: words.rearRight, shown: rear },
-    { key: 'baggageKg', label: words.baggage, shown: true },
+    { key: 'baggageKg', label: words.baggage(profile.maxBaggageKg), shown: true },
     { key: 'fuelL', label: two ? words.mainFuel : words.fuel(unit), shown: true },
     { key: 'fuel2L', label: words.secondFuel, shown: two },
     { key: 'taxiL', label: words.taxi(unit), shown: true },

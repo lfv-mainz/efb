@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { bilingual } from './fields';
 
 // Knots, or km/h where the manual uses that.
 const knots = z.number().int().min(30).max(300);
@@ -54,6 +55,20 @@ const stall = z.strictObject({
     .min(2),
 });
 
+// The club factsheets' procedures, in their order.
+const procedure = z.enum([
+  'engineStart',
+  'takeoff',
+  'shortTakeoff',
+  'safeAltitude',
+  'cruise',
+  'downwind',
+  'base',
+  'final',
+  'goAround',
+  'touchAndGo',
+]);
+
 const sheet = z
   .strictObject({
     dataTypes: z.array(z.string().min(1)).min(1),
@@ -66,9 +81,22 @@ const sheet = z
       vy: knots,
       vfe: knots,
       vs0: knots,
-      va: knots.optional(),
+      // Below: from the club factsheet where the pattern sheet has none.
+      // With the first flap setting, where it differs from vfe.
+      vfeTakeoff: knots.optional(),
+      // A range from light to heavy where the manual gives one, so it may fall.
+      va: z.union([knots, printed]).optional(),
+      vno: knots.optional(),
       vne: knots.optional(),
+      // Cirrus: highest speed for pulling the parachute.
+      vpd: knots.optional(),
+      vg: z.union([knots, printed]).optional(),
+      vgTakeoff: knots.optional(),
+      vref: knots.optional(),
     }),
+    /** The club factsheet the further reference speeds and the procedures come from. */
+    factsheet: z.string().min(1).optional(),
+    procedures: z.array(z.strictObject({ name: procedure, steps: z.array(bilingual).min(1) })).optional(),
     remark: z.enum(['arcAboveStall', 'sampleManual', 'vneAtAltitude']).optional(),
     stall: stall.optional(),
     power: z.partialRecord(phase, z.string().min(1)),
@@ -93,6 +121,7 @@ const sheet = z
     { message: 'the landing stall speed does not match Vs0' },
   );
 
+export type Procedure = z.infer<typeof procedure>;
 export type SpeedSheet = z.infer<typeof sheet>;
 
 export function parseSpeeds(input: unknown): SpeedSheet[] {

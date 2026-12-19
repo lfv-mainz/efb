@@ -1,22 +1,26 @@
-import { useEffect } from 'react';
 import type { SpeedSheet } from '../../scripts/speeds-schema';
-import { AircraftChips } from '../aircraft/AircraftChips';
-import { AircraftTitle } from '../aircraft/AircraftTitle';
-import { rememberAircraft, sheetFor, useAircraft } from '../aircraft/selection';
 import { fromData, t } from '../i18n';
+import { language } from '../i18n/language';
 import { SmallPrint } from '../SmallPrint';
 import { StallTable } from './StallTable';
 
 const REFERENCE = [
   ['vx', 'Vx'],
   ['vy', 'Vy'],
+  ['vfeTakeoff', 'Vfe'],
   ['vfe', 'Vfe'],
   ['vs0', 'Vs0'],
+  ['vref', 'Vref'],
+  ['vg', 'Vg'],
+  ['vgTakeoff', 'Vg'],
   ['va', 'Va'],
+  ['vno', 'Vno'],
   ['vne', 'Vne'],
+  ['vpd', 'Vpd'],
 ] as const;
 
-function Sheet({ sheet }: { sheet: SpeedSheet }) {
+/** The speeds for the pattern, the reference speeds and the stall speeds of one aircraft. */
+export function SpeedsSheet({ sheet }: { sheet: SpeedSheet }) {
   const words = t().speeds;
   const title = sheet.basis === 'manual' ? words.recommended : words.pattern;
   return (
@@ -70,29 +74,28 @@ function Sheet({ sheet }: { sheet: SpeedSheet }) {
             {sheet.basis === 'manual' ? words.manualSource(sheet.source) : words.source(sheet.source)}
           </p>
           {sheet.stall && <p className="hint">{words.stallSource(sheet.stall.source)}</p>}
+          {sheet.factsheet && <p className="hint">{words.factsheetSource(sheet.factsheet)}</p>}
         </SmallPrint>
       </div>
     </div>
   );
 }
 
-export function SpeedsScreen({ registration }: { registration?: string }) {
-  const { listed, aircraft } = useAircraft(registration, 'speeds');
-
-  useEffect(() => {
-    if (registration) rememberAircraft(registration);
-  }, [registration]);
-
-  if (!aircraft) {
-    return <p>{registration ? t().aircraft.notFound : t().aircraft.noneSelected}</p>;
-  }
-  const sheet = sheetFor(aircraft.registration);
-
+/** The club factsheet's procedures, step by step. */
+export function Procedures({ sheet }: { sheet: SpeedSheet }) {
+  const words = t().speeds;
   return (
-    <>
-      <AircraftTitle aircraft={aircraft} />
-      <AircraftChips screen="speeds" listed={listed} current={aircraft.registration} />
-      {sheet ? <Sheet sheet={sheet} /> : <p>{t().speeds.unavailable}</p>}
-    </>
+    <div className="procedures">
+      {sheet.procedures?.map(({ name, steps }) => (
+        <section key={name}>
+          <h3>{words.procedureNames[name]}</h3>
+          <ul>
+            {steps.map((step) => (
+              <li key={step.de}>{step[language()]}</li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
   );
 }

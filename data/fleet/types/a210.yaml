@@ -1,3 +1,6 @@
+icao: A210 # ICAO Doc 8643 type designator, for flight plans and radio
+serviceCeilingFt: 13000 # Flughandbuch A210 Rev. B.25, 5.2.6: Dienstgipfelhöhe (ISA) at 750 kg; 16 000 ft at 600 kg
+glideRatio: 14 # ibid. 3.8: Sichere Gleitzahl 14, 78 kt
 loading:
   source: Flughandbuch AT01, Rev. B.25
   seatArmForeM: 0.515 # the seats have one position
@@ -8,6 +11,7 @@ loading:
   fuelKgPerL: 0.72
   taxiL: 2 # start-up and taxi, flight manual section 5
   usableFuelL: 109.6
+  tankL: 120 # 2 × 60 l, club factsheet
   cgForeM: 0.427
   cgAftM: 0.523
   maxLandingKg: 750
@@ -144,7 +148,9 @@ speeds:
   source: Platzrunde AT01 Aquila, Rev. 1.0 (01.04.2021)
   # A210: 39 kt is the measured stall with landing flaps (p. 5-4); the white arc on the airspeed
   # indicator starts at 44 kt, the higher and therefore the one shown.
-  reference: { vx: 52, vy: 65, vfe: 90, vs0: 44 }
+  reference: { <<: *aquilaFactsheet, vx: 52, vy: 65, vfe: 90, vs0: 44 }
+  factsheet: Vereins-Factsheet Aquila A210 (D-EQBK, D-EWER, D-EUKS)
+  procedures: *aquilaProcedures
   remark: arcAboveStall
   # Straight flight only in this manual (measured at 31 % MAC).
   stall:

@@ -2,12 +2,18 @@
 
 | File | Holds |
 |---|---|
-| `aircraft.yaml` | one entry per aircraft: registration, links, Pate, weighing, `dataType` |
-| `types/<dataType>.yaml` | the figures: `loading`, `graphs` or `distances`, `cruise` or `cruiseTable`, `speeds` |
+| `aircraft.yaml` | one entry per aircraft: registration, links, Pate, weighing, `dataType`, and optionally `colours` (flight plan item 19 A/) and `equipment` (flight plan item 10: `codes`, `surveillance`, `pbn`) |
+| `types/<dataType>.yaml` | `icao` (the ICAO Doc 8643 type designator, used in the distress call), optionally `serviceCeilingFt` and `glideRatio` from the flight manual, and the figures: `loading`, `graphs` or `distances`, `cruise` or `cruiseTable`, `speeds` |
 | `shared.yaml` | figures that several types use: `*name` takes the block as it is, `<<: *name` takes it and lets the type add or replace values |
 | `chart-axes.yaml` | the axes shared by all graphs |
 
 A second person checks every change against the source document.
+
+`npm run build:data` checks every file against its schema (`scripts/*-schema.ts`) and stops at the first
+error; the checks on every pull request run it too. While editing, VS Code with the YAML extension
+(suggested when the folder is opened) checks `aircraft.yaml` as you type, from `aircraft.schema.json`,
+which `npm run build:data` writes. Flight plan codes are checked against ICAO Doc 4444: item 10a and 10b
+letters, item 18 PBN/, and R only together with PBN/.
 
 ## Sources and how to read the figures
 

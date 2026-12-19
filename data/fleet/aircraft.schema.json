@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "registration": {
+        "type": "string",
+        "pattern": "^D-([A-Z]{4}|\\d{4})$"
+      },
+      "type": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "enum": [
+          "motor",
+          "ul"
+        ]
+      },
+      "documentsUrl": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "websiteUrl": {
+        "anyOf": [
+          {
+            "type": "string",
+            "format": "uri"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "pate": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[^0-9@]+$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "engine": {
+        "type": "string",
+        "minLength": 1
+      },
+      "fuel": {
+        "type": "string",
+        "minLength": 1
+      },
+      "oil": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "coolant": {
+        "type": "string",
+        "minLength": 1
+      },
+      "servicingNotes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "de": {
+              "type": "string",
+              "minLength": 1
+            },
+            "en": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "de",
+            "en"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "dataType": {
+        "type": "string",
+        "minLength": 1
+      },
+      "colours": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z ]*$",
+        "description": "Colour and markings, flight plan item 19 A/, in capitals, e.g. WHITE BLUE"
+      },
+      "equipment": {
+        "type": "object",
+        "properties": {
+          "codes": {
+            "type": "string",
+            "pattern": "^(N|(S|A|B|C|D|E[123]|F|G|H|I|J[1-7]|K|L|M[123]|O|P[1-9]|R|T|U|V|W|X|Y|Z)+)$",
+            "description": "Item 10a, e.g. SGY: S = VHF, VOR and ILS; G = GNSS; Y = 8.33 kHz"
+          },
+          "surveillance": {
+            "type": "string",
+            "pattern": "^(N|(A|C|E|H|I|L|P|S|X|B[12]|U[12]|V[12]|D1|G1)+)$",
+            "description": "Item 10b, e.g. S (Mode S) or EB1 (with ADS-B Out)"
+          },
+          "pbn": {
+            "type": "string",
+            "pattern": "^(A1|B[1-6]|C[1-4]|D[1-4]|L1|O[1-4]|S[12]|T[12]){1,8}$",
+            "description": "Item 18 PBN/, e.g. B2D2S1; only with R in the codes"
+          }
+        },
+        "required": [
+          "codes",
+          "surveillance"
+        ],
+        "additionalProperties": false
+      },
+      "weighing": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+              },
+              "emptyMassKg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "armM": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 10
+              },
+              "maxTakeoffKg": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            },
+            "required": [
+              "date",
+              "emptyMassKg",
+              "armM",
+              "maxTakeoffKg"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "withoutFigures": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "registration",
+      "type",
+      "category",
+      "documentsUrl",
+      "websiteUrl",
+      "pate",
+      "engine",
+      "fuel",
+      "oil",
+      "dataType",
+      "weighing"
+    ],
+    "additionalProperties": false
+  }
+}

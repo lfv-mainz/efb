@@ -7,19 +7,17 @@ it('gives every tab a decorative icon next to its label', () => {
   render(<Navigation route={{ screen: 'mb', registration: 'D-EUPS' }} />);
   const tabs = screen.getAllByRole('link');
   expect(tabs.map((tab) => tab.textContent)).toEqual([
-    'Wetter',
-    'Flugplatz',
-    'M&B',
-    'Start/Ldg',
-    'Perf',
-    'Speeds',
-    'Flugzeuge',
+    'Briefing',
+    'Flug',
+    'Flugzeug',
     'Kontakte',
+    'Export',
     'Einstellungen',
     'Info',
   ]);
   for (const tab of tabs) expect(tab.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
-  expect(screen.getByRole('link', { name: 'M&B' })).toHaveAttribute('aria-current', 'page');
+  // M&B is one of the pages of the flight.
+  expect(screen.getByRole('link', { name: 'Flug' })).toHaveAttribute('aria-current', 'page');
 });
 
 it('opens the rest of the pages as a list from the more button, and closes it again', async () => {

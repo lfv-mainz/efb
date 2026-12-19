@@ -5,7 +5,8 @@ const sheet = { source: 'x' };
 const file = (types: object, registrations: Record<string, string>) => ({
   aircraft: Object.entries(registrations).map(([registration, dataType]) => ({ registration, dataType })),
   chartAxes: { tempsC: [0, 10] },
-  types,
+  // Every type has its ICAO designator; the tests are about the other sections.
+  types: Object.fromEntries(Object.entries(types).map(([name, data]) => [name, { icao: 'FK9', ...data }])),
 });
 const two = { 'D-MMZG': 'fuselage', 'D-MMZH': 'wing' };
 
@@ -32,3 +33,12 @@ it.each([
 ])('rejects %j flown by %j', (types, registrations, message) =>
   expect(() => splitFleet(file(types, registrations), [])).toThrow(message),
 );
+
+it('gives every aircraft the ICAO designator of its type', () => {
+  const parts = splitFleet(file({ fuselage: { icao: 'A210' } }, { 'D-MMZG': 'fuselage' }), []);
+  expect(parts.aircraft).toEqual([{ registration: 'D-MMZG', dataType: 'fuselage', icaoType: 'A210' }]);
+});
+it('needs the ICAO designator', () =>
+  expect(() =>
+    splitFleet({ aircraft: [{ registration: 'D-MMZG', dataType: 'x' }], chartAxes: {}, types: { x: {} } }, []),
+  ).toThrow('icao'));

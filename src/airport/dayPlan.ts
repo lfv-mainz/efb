@@ -19,7 +19,7 @@ const inGermany = new Intl.DateTimeFormat('sv-SE', {
   timeStyle: 'short',
 });
 const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3));
-const localMinutes = (date: Date) => minutes(inGermany.format(date).slice(11));
+export const localMinutes = (date: Date) => minutes(inGermany.format(date).slice(11));
 /** German summer time: noon UTC is 14:00 there, in winter 13:00. */
 const isSummer = (isoDate: string) => localMinutes(new Date(`${isoDate}T12:00:00Z`)) === 14 * 60;
 

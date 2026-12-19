@@ -25,7 +25,7 @@ it('switches the whole app from the settings and remembers it', async () => {
   await userEvent.click(screen.getByRole('button', { name: 'Verstanden' }));
   await userEvent.click(screen.getByRole('radio', { name: 'English' }));
   expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeVisible();
-  expect(screen.getByRole('link', { name: 'Weather' })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Flight' })).toBeVisible();
   expect(document.documentElement.lang).toBe('en');
   expect(language()).toBe('en');
 });

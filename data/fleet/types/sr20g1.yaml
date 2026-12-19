@@ -1,3 +1,6 @@
+icao: SR20 # ICAO Doc 8643 type designator, for flight plans and radio
+serviceCeilingFt: 17500 # POH SR20 Rev. A10, p. 2-16: Maximum Operating Altitude (no service ceiling given)
+glideRatio: 10.9 # ibid. p. 3-10: Maximum Glide Ratio ~ 10.9 : 1
 loading:
   source: Cirrus SR20 POH 11934-003 (p. 2-7, 2-9, 6-15)
   seatArmForeM: 3.6449 # FS 143.5 in
@@ -7,6 +10,8 @@ loading:
   maxBaggageKg: 59
   fuelArmM: 3.9065 # FS 153.8 in
   usableFuelL: 212
+  tankL: 229 # 2 × 114.5 l, club factsheet
+  tabsL: 98.4 # 2 × 13 US gal usable, club factsheet ("Tank-Taps 13 GL bzw. 49 Liter")
   fuelKgPerL: 0.72 # 6 lb per US gallon
   taxiL: 3.785 # start-up and taxi, 1 US gal from the flight manual
   fuelUnit: gal
@@ -200,7 +205,57 @@ cruiseTable:
 speeds:
   # the sheet names N211MZ, which is D-EUMZ
   source: Platzrunde SR20 (N211MZ), Rev. 1.0 (01.06.2021)
-  reference: { vx: 81, vy: 96, vfe: 100, vs0: 56 }
+  reference: { vx: 81, vy: 96, vfe: 100, vs0: 56, vfeTakeoff: 120, va: '131–111', vno: 165, vne: 200, vpd: 135, vg: '96–87', vref: 72 }
+  factsheet: Vereins-Factsheet N211MZ (D-EUMZ)
+  procedures:
+    - name: engineStart
+      steps:
+        - { de: 'Lichtmaschinen erst bei laufendem Motor ein', en: 'Alternators on only once the engine runs' }
+        - { de: 'Anlasser höchstens 20 s, dann 20 s Pause', en: 'Starter 20 s at most, then a 20 s pause' }
+        - { de: 'Kalt: Gemisch und Gas voll, 4 s primen (Boost), Gas ¼ Zoll, Anlasser', en: 'Cold: mixture and throttle full, prime 4 s (boost), throttle ¼ inch, starter' }
+        - { de: 'Warm: Gemisch Cut-off, Gas Leerlauf, 30 s primen; Gemisch voll reich, Gas voll, kurz primen, Gemisch Cut-off', en: 'Warm: mixture cut-off, throttle idle, prime 30 s; mixture full rich, throttle full, prime briefly, mixture cut-off' }
+        - { de: '1000 RPM bis 38 °C Öltemperatur', en: '1000 RPM until the oil is at 38 °C' }
+        - { de: 'Gemisch leicht magern', en: 'Lean the mixture slightly' }
+    - name: takeoff
+      steps:
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
+        - { de: 'Rotieren bei 65–70 kt', en: 'Rotate at 65–70 kt' }
+        - { de: 'Steigen mit 80–90 kt', en: 'Climb at 80–90 kt' }
+    - name: shortTakeoff
+      steps:
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
+        - { de: 'Rotieren bei 65–70 kt', en: 'Rotate at 65–70 kt' }
+        - { de: 'Steigen mit 80 kt', en: 'Climb at 80 kt' }
+    - name: safeAltitude
+      steps:
+        - { de: '600 ft AGL: „CAPS available“', en: '600 ft AGL: “CAPS available”' }
+        - { de: 'Steigen mit >85 kt', en: 'Climb at >85 kt' }
+        - { de: 'Kraftstoffpumpe aus', en: 'Fuel pump off' }
+        - { de: 'Klappen 0 %', en: 'Flaps 0 %' }
+        - { de: 'Drehzahl 2500 RPM', en: 'Propeller 2500 RPM' }
+    - name: cruise
+      steps:
+        - { de: '22 inHg (65 % Leistung)', en: '22 inHg (65 % power)' }
+    - name: downwind
+      steps:
+        - { de: 'Kraftstoffpumpe ein', en: 'Fuel pump on' }
+        - { de: 'Gemisch voll reich', en: 'Mixture full rich' }
+        - { de: 'Vollsten Tank wählen', en: 'Fullest tank' }
+        - { de: 'Leistung 20 inHg', en: 'Power 20 inHg' }
+        - { de: 'Unter 120 kt: Klappen 50 %', en: 'Below 120 kt: flaps 50 %' }
+    - name: base
+      steps:
+        - { de: '80–90 kt', en: '80–90 kt' }
+        - { de: 'Leistung ca. 15 inHg', en: 'Power about 15 inHg' }
+        - { de: 'Klappen 100 %', en: 'Flaps 100 %' }
+    - name: final
+      steps:
+        - { de: '70–75 kt + Windkorrektur', en: '70–75 kt + wind correction' }
+    - name: goAround
+      steps:
+        - { de: 'Leistung Max', en: 'Power max' }
+        - { de: '80–90 kt', en: '80–90 kt' }
+        - { de: 'Klappen 50 %', en: 'Flaps 50 %' }
   stall:
     source: Pilot Manual SR20, rev. A10, figure 5-7
     massKg: 1361

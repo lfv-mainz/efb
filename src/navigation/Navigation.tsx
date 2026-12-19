@@ -2,23 +2,32 @@ import { useEffect, useState } from 'react';
 import { t } from '../i18n';
 import type { Route } from '../route';
 import { Icon } from './Icon';
+import { groupOf, hrefOf } from './groups';
 
+// Main entries; the pages of a group are tabs at the top of the page.
 const TABS = [
-  { screen: 'weather', href: '#/wetter' },
-  { screen: 'airport', href: '#/flugplatz' },
-  { screen: 'mb', href: '#/mb' },
-  { screen: 'tl', href: '#/tl' },
+  { id: 'briefing', icon: 'weather', group: 'briefing' },
+  { id: 'flight', icon: 'form', group: 'flight' },
+  { id: 'aircraft', icon: 'aircraft', screen: 'aircraft', href: '#/steckbrief' },
+  { id: 'contacts', icon: 'contacts', screen: 'contacts', href: '#/kontakte' },
 ] as const;
 
-// Pages that do not fit beside each other on a phone. Wide screens show them as tabs too.
 const REST = [
-  { screen: 'perf', href: '#/leistung' },
-  { screen: 'speeds', href: '#/speeds' },
-  { screen: 'aircraft', href: '#/steckbrief' },
-  { screen: 'contacts', href: '#/kontakte' },
+  { screen: 'export', href: '#/export' },
   { screen: 'settings', href: '#/einstellungen' },
   { screen: 'info', href: '#/info' },
 ] as const;
+
+function Entry({ entry, route, onClick }: { entry: (typeof TABS)[number]; route: Route; onClick: () => void }) {
+  const here = 'group' in entry ? groupOf(route.screen) === entry.group : route.screen === entry.screen;
+  const href = 'group' in entry ? hrefOf(entry.group) : entry.href;
+  return (
+    <a href={href} aria-current={here ? 'page' : undefined} onClick={onClick}>
+      <Icon name={entry.icon} />
+      {t().nav[entry.id]}
+    </a>
+  );
+}
 
 function Tab({
   screen,
@@ -57,8 +66,8 @@ export function Navigation({ route }: { route: Route }) {
 
   return (
     <nav>
-      {TABS.map((tab) => (
-        <Tab key={tab.screen} {...tab} route={route} onClick={close} />
+      {TABS.map((entry) => (
+        <Entry key={entry.id} entry={entry} route={route} onClick={close} />
       ))}
       <button
         type="button"

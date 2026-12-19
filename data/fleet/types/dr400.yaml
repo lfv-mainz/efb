@@ -1,3 +1,7 @@
+# ICAO DR40: the Robin DR400 family; the DR401 is not named on its own
+icao: DR40 # ICAO Doc 8643 type designator, for flight plans and radio
+serviceCeilingFt: 14720 # Flughandbuch DR400/180 Ed. 0 Rev. 1, p. 2-2: practical ceiling (1000 ft less per 10 °C above ISA)
+glideRatio: 9 # ibid. p. 5-6: glides 9 times its height at 81 KIAS
 loading:
   source: Flight manual DR400/180, 1002875 Issue O Rev. 1 (p. 2-3 to 2-5, 7-16)
   seatArmForeM: 0.36 # front seats are adjustable

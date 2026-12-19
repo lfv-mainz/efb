@@ -1,3 +1,7 @@
+# ICAO lists the A211 under A210 (Aquila AT01)
+icao: A210 # ICAO Doc 8643 type designator, for flight plans and radio
+serviceCeilingFt: 14500 # Flughandbuch AT01-100C Rev. A09, 2.14: maximale Betriebshöhe
+glideRatio: 14 # ibid. 3.8: Beste Gleitzahl 14, 78 kt
 loading:
   source: Flughandbuch AT01-100C, Rev. A09
   seatArmForeM: 0.484
@@ -8,6 +12,7 @@ loading:
   fuelKgPerL: 0.72
   taxiL: 2 # start-up and taxi, flight manual section 5
   usableFuelL: 109.6
+  tankL: 120 # 2 × 60 l, club factsheet
   cgForeM: 0.427
   cgAftM: 0.523
   maxLandingKg: 750
@@ -104,7 +109,9 @@ cruise:
     curves: *enduranceCurves
 speeds:
   source: Platzrunde AT01 Aquila, Rev. 1.0 (01.04.2021)
-  reference: *ref
+  reference: { <<: [*ref, *aquilaFactsheet] }
+  factsheet: Vereins-Factsheet Aquila A210 (D-EQBK, D-EWER, D-EUKS)
+  procedures: *aquilaProcedures
   stall: *aquilaStall
   pattern: *aquila
   power:

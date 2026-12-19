@@ -13,7 +13,7 @@ function Mayday({ position }: { position: Position }) {
     position.state === 'found' && !position.stale
       ? fromAirfield(position.latitude, position.longitude)
       : words.fillPosition;
-  const callsign = aircraft ? `${aircraft.registration}, ${aircraft.type}` : words.fillCallsign;
+  const callsign = aircraft ? `${aircraft.registration}, ${aircraft.icaoType}` : words.fillCallsign;
   // The pilot fills in what starts with an ellipsis.
   const lines = [words.fillStation, callsign, words.fillNature, where, words.fillHeight, words.fillPersons];
   return (

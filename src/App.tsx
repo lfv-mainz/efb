@@ -6,16 +6,19 @@ import { TitleSlot } from './TitleBar';
 import { OfflineStart } from './pwa/OfflineStart';
 import { RefreshButton } from './pwa/RefreshButton';
 import { InfoScreen } from './info/InfoScreen';
+import { ExportScreen } from './export/ExportScreen';
 import { AirportScreen } from './airport/AirportScreen';
 import { EmergencyScreen } from './emergency/EmergencyScreen';
 import { ContactsScreen } from './contacts/ContactsScreen';
 import { Icon } from './navigation/Icon';
 import { SettingsScreen } from './settings/SettingsScreen';
 import { Navigation } from './navigation/Navigation';
+import { SubTabs } from './navigation/SubTabs';
+import { AircraftStrip } from './aircraft/AircraftStrip';
 import { MbScreen } from './mb/MbScreen';
 import { TlScreen } from './tl/TlScreen';
 import { PerfScreen } from './perf/PerfScreen';
-import { SpeedsScreen } from './speeds/SpeedsScreen';
+import { SheetScreen } from './sheet/SheetScreen';
 import { Disclaimer } from './disclaimer/Disclaimer';
 import { type Route, useRoute } from './route';
 import { WeatherScreen } from './weather/WeatherScreen';
@@ -24,12 +27,13 @@ function Screen({ route }: { route: Route }) {
   if (route.screen === 'mb') return <MbScreen registration={route.registration} />;
   if (route.screen === 'tl') return <TlScreen registration={route.registration} />;
   if (route.screen === 'perf') return <PerfScreen registration={route.registration} />;
-  if (route.screen === 'speeds') return <SpeedsScreen registration={route.registration} />;
+  if (route.screen === 'sheet') return <SheetScreen registration={route.registration} />;
   if (route.screen === 'aircraft') return <AircraftScreen registration={route.registration} />;
   if (route.screen === 'airport') return <AirportScreen />;
   if (route.screen === 'contacts') return <ContactsScreen />;
   if (route.screen === 'settings') return <SettingsScreen />;
   if (route.screen === 'info') return <InfoScreen />;
+  if (route.screen === 'export') return <ExportScreen />;
   if (route.screen === 'emergency') return <EmergencyScreen />;
   return <WeatherScreen />;
 }
@@ -51,6 +55,7 @@ function Header({ route, titleRef }: { route: Route; titleRef: (slot: HTMLElemen
           <span className="label">{t().emergency.title}</span>
         </a>
       </div>
+      <AircraftStrip route={route} />
       <Navigation route={route} />
     </header>
   );
@@ -74,6 +79,7 @@ export function App() {
           <Header route={route} titleRef={setTitleSlot} />
           <main>
             <TitleSlot.Provider value={titleSlot}>
+              <SubTabs route={route} />
               <Screen route={route} />
             </TitleSlot.Provider>
           </main>

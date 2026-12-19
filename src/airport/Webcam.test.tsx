@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { Webcam } from './Webcam';
 
 const URL_AT = 'https://edfz.de/wp-content/uploads/2023/Kamera/current.jpg?upd=';
@@ -19,14 +19,26 @@ it('offers reload as a symbol on the picture, without an age note', () => {
   expect(button.parentElement).toContainElement(picture());
   expect(screen.queryByText(/Alter des Bildes/)).toBeNull();
 });
-it('replaces the old picture on reload', async () => {
+it('asks for a new picture on reload, with the time in the address', async () => {
   let time = 1000;
   render(<Webcam now={() => new Date(time)} />);
-  const old = picture();
   time = 2000;
   await reload();
-  expect(old).not.toBeInTheDocument();
   expect(picture()).toHaveAttribute('src', `${URL_AT}2000`);
+});
+it('fetches a new picture every minute, and keeps an enlarged view open', () => {
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+  let time = 1000;
+  render(<Webcam now={() => new Date(time)} />);
+  fireEvent.click(screen.getByRole('button', { name: 'Webcam Flugplatz Mainz-Finthen vergrößern' }));
+  time = 61_000;
+  act(() => vi.advanceTimersByTime(60_000));
+  // The picture on the page and the enlarged one.
+  for (const image of screen.getAllByRole('img', { name: 'Webcam Flugplatz Mainz-Finthen' })) {
+    expect(image).toHaveAttribute('src', `${URL_AT}61000`);
+  }
+  expect(screen.getByRole('dialog', { name: 'Webcam Flugplatz Mainz-Finthen' })).toBeVisible();
+  vi.useRealTimers();
 });
 it('says when the picture cannot be loaded and lets the pilot retry', async () => {
   let time = 1000;

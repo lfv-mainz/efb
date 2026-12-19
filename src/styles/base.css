@@ -125,7 +125,7 @@ h2 {
   display: contents;
 }
 /* Every button beside the callsign: the same square, icon over at most one word. */
-.title-action > a,
+.title-action a,
 .title-action button {
   box-sizing: border-box;
   display: flex;
@@ -143,11 +143,13 @@ h2 {
   width: 26px;
   height: 26px;
 }
+.title-action a span,
 .title-action button span {
   text-align: center;
   font-size: 0.52rem;
   line-height: 1.1;
 }
+.title-action a:has(span) svg,
 .title-action button:has(span) svg {
   width: 20px;
   height: 20px;

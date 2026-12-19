@@ -1,32 +1,12 @@
 import { render, screen, within } from '@testing-library/react';
 import { expect, it } from 'vitest';
-import { SpeedsScreen } from './SpeedsScreen';
+import { AircraftScreen as SpeedsScreen } from '../aircraft/AircraftScreen';
 
 const value = (table: string, row: string) =>
   within(within(screen.getByRole('table', { name: table })).getByRole('row', { name: new RegExp(`^${row}`) }))
     .getAllByRole('cell')
     .map((cell) => cell.textContent);
-const chips = () =>
-  within(screen.getByRole('navigation', { name: 'Flugzeug' }))
-    .getAllByRole('link')
-    .map((c) => c.textContent);
 
-it('offers only the aircraft with a pattern sheet', () => {
-  render(<SpeedsScreen />);
-  expect(chips()).toEqual([
-    'D-ELHW',
-    'D-EQBK',
-    'D-EQRS',
-    'D-ETIK',
-    'D-EUKS',
-    'D-EUMZ',
-    'D-EUPS',
-    'D-EWER',
-    'D-EZHS',
-    'D-MMZG',
-    'D-MMZH',
-  ]);
-});
 it('shows the pattern and the reference speeds', () => {
   render(<SpeedsScreen registration="D-EUPS" />);
   expect(value('Platzrunde', 'Rotieren')).toEqual(['54', '']);
@@ -213,4 +193,23 @@ it('has no * note where the manual gives every figure', () => {
 it('names the stall table where it can be seen', () => {
   render(<SpeedsScreen registration="D-EUPS" />);
   expect(within(stall()).getAllByRole('columnheader')[0]).toHaveTextContent('Überziehen');
+});
+
+it.each([
+  ['D-ELHW', 'Vpd', '135'],
+  ['D-ELHW', 'Vref', '80'],
+  ['D-EUMZ', 'Va', '131–111'],
+  ['D-ETIK', 'Vno', '126'],
+  ['D-EQBK', 'Vne', '165'],
+])('%s: %s from the club factsheet', (registration, name, expected) => {
+  render(<SpeedsScreen registration={registration} />);
+  expect(value('Richtwerte', name)).toEqual([expected]);
+});
+it('gives the take-off flaps their own Vfe', () => {
+  render(<SpeedsScreen registration="D-EUMZ" />);
+  const rows = within(screen.getByRole('table', { name: 'Richtwerte' })).getAllByRole('row', { name: /^Vfe/ });
+  expect(rows.map((row) => row.textContent)).toEqual([
+    'Vfehöchstens mit Startklappen120',
+    'Vfehöchstens mit Klappen100',
+  ]);
 });

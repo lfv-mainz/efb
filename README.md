@@ -29,6 +29,14 @@ document before merging. This repository is public: **no private phone numbers,
 e-mail addresses, passwords or source documents.** Local copies of documents
 belong in `docs-private/`, which is ignored by Git.
 
+The ForeFlight content pack (`npm run build:pack`) is public as well. Besides the
+aircraft pages it takes the club's own sheets – pattern sheets (Platzrunde),
+factsheets and checklists – from each aircraft's folder in the club cloud
+(`scripts/club-documents.ts`). They are fetched at build time and never committed.
+Flight manuals, weighing reports and other documents stay out. The login is set as
+repository secrets `NEXTCLOUD_USER` and `NEXTCLOUD_TOKEN` (an app password of a user
+who can only read); without them the pack is built without these sheets.
+
 ## Publish
 
 A push to `main` runs the tests and deploys to GitHub Pages. In the repository
