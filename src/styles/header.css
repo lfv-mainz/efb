@@ -88,11 +88,11 @@ header nav {
       display: block;
       position: fixed;
       inset: 0 0 auto;
-      height: max(12px, env(safe-area-inset-top));
+      height: var(--top);
       background: var(--paper);
     }
-    header {
-      padding-top: max(12px, env(safe-area-inset-top));
+    :root {
+      --top: max(12px, env(safe-area-inset-top));
     }
   }
 }
